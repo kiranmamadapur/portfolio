@@ -44,6 +44,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://kiranmamadapur.github.io/portfolio/"><meta property="og:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://kiranmamadapur.github.io/portfolio/">
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
@@ -474,17 +475,132 @@ nav a{position:relative;padding:8px 0;color:var(--ink);transition:opacity .3s}na
 @media(max-width:850px){.hero h1{font-size:clamp(55px,8vw,85px)}.hero .ph{height:430px;box-shadow:14px 14px 0 var(--accent-soft)}}@media(max-width:620px){.hero{padding-top:80px}.hero:before{top:20px}.hero h1{font-size:clamp(54px,14vw,76px);line-height:.95}.hero .ph{height:auto;max-height:440px;aspect-ratio:4/5;box-shadow:12px 12px 0 var(--accent-soft)}.hero-proof>div{padding:14px 10px}.hero-proof strong{font-size:24px}.hero-proof span{font-size:10px}.s{padding:72px 0}.t{font-size:clamp(38px,11vw,50px)}.btn{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){.reveal,.reveal.in,.reveal-child,.hero-copy>* ,.hero .ph,.hero h1 span{opacity:1;transform:none;filter:none;animation:none!important;clip-path:none;transition:none!important}}
 
+
+/* Reference-match pass: cloud-like monochrome atmosphere, editorial typography, and fluid motion */
+:root{--paper:#f4f4f2;--surface:#fbfbfa;--ink:#101112;--muted:#6e7073;--line:#d9dadd;--accent:#111214;--accent-soft:#e5e6e7;--olive:#43464a;--dark:#101112;--shadow:0 24px 70px rgba(10,12,15,.12)}
+body{background-color:#e7e8e9;background-image:radial-gradient(ellipse at 16% 5%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 42%),radial-gradient(ellipse at 80% 15%,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 38%),radial-gradient(ellipse at 42% 42%,rgba(255,255,255,.78) 0,rgba(255,255,255,0) 43%),radial-gradient(ellipse at 92% 60%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 38%),linear-gradient(180deg,#d9dbdd,#f4f4f2 45%,#e0e2e3);background-attachment:fixed;}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 30%,#fff8 0%,transparent 42%),radial-gradient(ellipse at 70% 65%,#fff7 0%,transparent 35%);filter:blur(35px);animation:cloudDrift 24s ease-in-out infinite alternate}
+@keyframes cloudDrift{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(2%,1.5%,0)}}
+header{background:rgba(244,244,242,.72);border-color:#cfd1d4;backdrop-filter:blur(22px)}
+.logo b{background:#111;color:#fff}
+nav a{color:#444;letter-spacing:.07em;text-transform:uppercase;font-size:10px}
+.hero{min-height:75vh;padding:clamp(55px,8vw,112px) 0;position:relative}
+.hero h1{font-size:clamp(54px,8.5vw,116px);line-height:.92;letter-spacing:-.09em;text-transform:uppercase;font-weight:800}
+.hero h1 span{font-family:var(--sans);font-style:normal;color:transparent;-webkit-text-stroke:1px #161719}
+.hero p{color:#515356;font-size:clamp(15px,1.7vw,19px)}
+.hero .ph{filter:grayscale(1);border-radius:0;box-shadow:0 25px 80px #0002}
+.s{border-top:1px solid #bfc2c5;background:transparent!important;padding:clamp(65px,9vw,120px) 0}
+.t{font-size:clamp(38px,6vw,76px);font-weight:800;letter-spacing:-.075em;text-transform:uppercase}
+.eyebrow{color:#292b2e;letter-spacing:.2em}
+.eyebrow:before{background:#111}
+.card,.mini,.sk .card,.cr .card{border-radius:0;background:rgba(250,250,249,.78);border-color:#c9cbce;backdrop-filter:blur(8px)}
+.card:hover{transform:translateY(-7px);box-shadow:0 24px 60px #1011121c;border-color:#111}
+.cv,.ph{border-radius:0}
+.feat{background:#111;color:#f5f5f5;border-radius:0}
+.feat .cv{filter:grayscale(.18)}
+.btn{border-radius:0;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.btn.p{background:#111;border-color:#111}
+.btn.p:hover{background:#555;border-color:#555}
+footer{background:#111;color:#eee;padding:35px 0;letter-spacing:.05em}
+.reveal{opacity:0;transform:translateY(36px);filter:blur(5px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+.reveal-child{transition-delay:calc(var(--reveal-index,0)*70ms)}
+.grid>.card:nth-child(1){--reveal-index:1}.grid>.card:nth-child(2){--reveal-index:2}.grid>.card:nth-child(3){--reveal-index:3}.grid>.card:nth-child(4){--reveal-index:4}.grid>.card:nth-child(5){--reveal-index:5}.grid>.card:nth-child(6){--reveal-index:6}
+@media(max-width:620px){body{background-attachment:scroll}.hero h1{font-size:clamp(48px,14vw,76px)}.hero .ph{filter:grayscale(1);max-height:none}.s{padding:65px 0}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}.reveal{opacity:1;transform:none;filter:none}}
+</style>
+
+/* v28: video-reference inspired framed editorial portfolio */
+<style id="reference-style">
+:root{--paper:#f7f7f4;--surface:#fff;--ink:#161616;--muted:#707070;--line:#e5e5e2;--accent:#555;--accent-soft:#ececea;--dark:#171717;--olive:#555}
+body{background-color:#b9b9b6;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.25),transparent 35%),radial-gradient(circle at 80% 70%,rgba(60,60,60,.12),transparent 40%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);padding:clamp(12px,4vw,54px) 0 42px}
+header,#app,footer{width:min(1240px,92vw);margin-inline:auto;background:#fff}header{position:relative;top:auto;border:0}header .bar{width:calc(100% - 72px);min-height:76px;border-bottom:1px solid #eee}#app{padding:0 clamp(24px,5vw,78px);overflow:hidden;min-height:70vh}footer{padding:20px clamp(24px,5vw,78px);border:0;color:#666}footer .w{width:100%;margin:0}
+.logo b{border-radius:3px;background:#111}nav a{color:#777;font-size:11px;text-transform:uppercase;letter-spacing:.1em}nav a:after{content:'';display:block;height:1px;width:0;background:#111;transition:width .35s}nav a:hover:after{width:100%}.nav-cv,.btn{border-radius:99px}.btn{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,color .3s;}.btn:hover{transform:translateY(-4px) scale(1.02)}
+.hero{position:relative;display:block;padding:clamp(72px,11vw,145px) 0 50px;min-height:0}.hero:before{content:'KIRAN';position:absolute;left:-1%;top:25px;font-size:clamp(100px,18vw,230px);font-weight:800;letter-spacing:-.09em;line-height:.8;color:transparent;-webkit-text-stroke:1px #ececec;white-space:nowrap;pointer-events:none;animation:ghostSlide 1.4s cubic-bezier(.2,.7,.2,1) both}.hero-copy{max-width:850px;position:relative;z-index:2}.hero-kicker{font-size:11px!important;letter-spacing:.18em!important;color:#777!important}.hero h1{font-size:clamp(44px,8vw,105px)!important;line-height:.94!important;letter-spacing:-.075em!important;max-width:950px;margin-top:22px}.hero h1 span{color:#777!important}.hero>img.ph{position:absolute;right:0;bottom:18px;width:min(26%,260px);height:auto;max-height:300px;object-fit:cover;border-radius:4px;filter:grayscale(15%);box-shadow:0 20px 55px rgba(0,0,0,.12);transform:rotate(2deg);animation:photoIn 1s .5s both}.hero-copy>p:not(.hero-kicker){max-width:650px}.hero-proof{margin-top:40px;border-color:#ddd}.hero-proof strong{color:#111}.s{padding:clamp(55px,8vw,100px) 0}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px}.t{font-size:clamp(34px,5vw,66px);letter-spacing:-.06em;line-height:1.02}.grid>.card,.feat,.sk>.card{border-radius:4px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}.grid>.card:hover,.sk>.card:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(0,0,0,.12)}.cv{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.card:hover .cv{transform:scale(1.025)}.cta{border-radius:4px}.reveal{transform:translateY(35px);filter:blur(3px);opacity:0;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}.reveal.in{opacity:1;transform:none;filter:none}
+@keyframes ghostSlide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes photoIn{from{opacity:0;transform:translateY(25px) rotate(5deg)}to{opacity:1;transform:rotate(2deg)}}
+@media(max-width:850px){header .bar{width:calc(100% - 40px)}.hero{padding-top:95px}.hero>img.ph{width:30%;bottom:0}.hero h1{max-width:80%}}@media(max-width:620px){body{padding:10px 0}header,#app,footer{width:calc(100% - 20px)}header .bar{width:calc(100% - 28px)}#app{padding:0 18px}.hero{padding:85px 0 38px}.hero:before{font-size:clamp(76px,21vw,120px);top:15px}.hero h1{max-width:100%;font-size:clamp(42px,12vw,64px)!important}.hero>img.ph{position:relative;display:block;width:70%;max-height:300px;margin:34px 0 0 auto;right:auto;bottom:auto}.hero-proof{margin-top:25px}.s{padding:55px 0}footer{padding:20px 18px}}
+@media(prefers-reduced-motion:reduce){.reveal,.hero:before,.hero>img.ph{animation:none;opacity:1;transform:none;filter:none}}
+</style>
+
+<style id="rf-hero-style">
+/* Step 1 of the reference redesign: outlined name + cut-out photo hero */
+.rf-hero{position:relative;min-height:min(86vh,740px);padding:70px 40px 0;overflow:hidden;background:var(--surface)}
+.rf-name{margin:18px 0 0;display:flex;justify-content:center;gap:.26em;white-space:nowrap;font:800 clamp(28px,9.2vw,128px)/1 "Manrope","DM Sans",Arial,sans-serif;letter-spacing:-.035em;text-transform:uppercase;max-width:none}
+.rf-name .o{color:transparent;-webkit-text-stroke:2px var(--ink)}.rf-name .b{color:var(--ink)}
+.rf-photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(60vh,520px);width:auto;z-index:2;pointer-events:none}
+.rf-role{position:absolute;left:40px;bottom:46px;z-index:3;max-width:300px}
+.rf-role h2{font:700 20px/1.25 "Manrope","DM Sans",Arial,sans-serif;margin:0 0 8px;color:var(--ink)}.rf-role p{font:400 13px/1.65 "DM Sans",Arial,sans-serif;color:var(--muted);margin:0 0 16px}
+.rf-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--surface);border-radius:999px;padding:12px 20px;font:700 13px "Manrope","DM Sans",Arial,sans-serif;text-decoration:none;transition:transform .25s,box-shadow .25s}.rf-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.rf-soc{position:absolute;right:40px;bottom:46px;z-index:3;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.rf-soc a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:600 12px "Manrope","DM Sans",Arial,sans-serif;color:var(--ink);text-decoration:none;min-width:132px;text-align:center;transition:background .2s,color .2s}.rf-soc a:hover{background:var(--ink);color:var(--surface)}
+@keyframes rfUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes rfRise{from{opacity:0;transform:translate(-50%,54px)}to{opacity:1;transform:translateX(-50%)}}
+.rf-name .o{animation:rfUp .9s .1s both}.rf-name .b{animation:rfUp .9s .25s both}.rf-photo{animation:rfRise 1s .35s both}.rf-role,.rf-soc{animation:rfUp .9s .65s both}
+html[data-theme=dark] .rf-photo{filter:brightness(.92)}
+@media(max-width:860px){.rf-hero{display:flex;flex-direction:column;align-items:center;padding:54px 20px 0;min-height:0}.rf-name{font-size:clamp(24px,9.4vw,60px)}.rf-photo{position:relative;left:auto;bottom:auto;transform:none;height:320px;margin-top:6px;order:2;animation:rfUp 1s .35s both}.rf-role{position:static;max-width:none;order:3;padding:10px 0 14px;text-align:center}.rf-soc{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;order:4;padding-bottom:26px}.rf-soc a{min-width:0}}
+@media(prefers-reduced-motion:reduce){.rf-name .o,.rf-name .b,.rf-photo,.rf-role,.rf-soc{animation:none}}
+</style>
+<style id="rf-work-style">
+/* Step 2 of the reference redesign: Selected Work */
+.rf-sec{position:relative;padding:92px 40px;background:var(--paper,#f4f4f4);overflow:hidden}
+.rf-wm{position:absolute;top:10px;left:34px;right:34px;font:800 clamp(56px,12vw,170px)/1 "Manrope","DM Sans",Arial,sans-serif;letter-spacing:-.04em;color:rgba(127,127,127,.09);pointer-events:none;user-select:none;white-space:nowrap;overflow:hidden}
+.rf-h{position:relative;font:700 clamp(22px,3vw,32px)/1.2 "Manrope","DM Sans",Arial,sans-serif;margin:0 0 34px;letter-spacing:-.02em;color:var(--ink)}
+.rf-filter{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.rf-filter .pf{display:flex;flex-wrap:wrap;gap:0 4px}
+.rf-filter .pf button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;font:600 13px "Manrope","DM Sans",Arial,sans-serif;padding:6px 2px;margin-right:18px;color:var(--muted);cursor:pointer;min-height:38px}
+.rf-filter .pf button.on{color:var(--ink);background:none;border-bottom-color:var(--ink)}
+.rf-btn2{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:11px 18px;font:700 12px "Manrope","DM Sans",Arial,sans-serif;color:var(--ink);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:background .2s,color .2s}.rf-btn2:hover{background:var(--ink);color:var(--surface)}
+.rf-grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.rf-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 12px 20px;text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.06);transition:transform .35s,box-shadow .35s;display:block}
+.rf-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.16)}.rf-card[hidden]{display:none}
+.rf-img{position:relative;border-radius:10px;overflow:hidden;background:var(--paper,#eee);margin-bottom:14px}.rf-img .cv{display:block}
+.rf-badge{position:absolute;left:10px;top:10px;z-index:3;background:var(--surface);color:var(--ink);border-radius:6px;padding:4px 8px;font:800 10px "Manrope","DM Sans",Arial,sans-serif;letter-spacing:.06em}
+.rf-card h3{font:700 17px/1.35 "Manrope","DM Sans",Arial,sans-serif;margin:0 6px 10px}
+.rf-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 6px}.rf-tags span{background:var(--accent-soft,#f1f1f1);border-radius:6px;padding:4px 10px;font:600 11.5px "Manrope","DM Sans",Arial,sans-serif;color:var(--ink)}
+.rf-fine{position:relative;margin:22px 0 0;font-size:13px;color:var(--muted);max-width:720px}
+@media(max-width:860px){.rf-sec{padding:70px 20px 56px}.rf-grid{grid-template-columns:1fr}}
+</style>
+<style id="rf-service-style">
+/* Step 3 of the reference redesign: Service accordion */
+.rf-sec.rf-light{background:var(--surface)}
+.rf-sv{position:relative;list-style:none;margin:0;padding:0}
+.rf-sv li{border-bottom:1px solid var(--line);transition:background .3s}
+.rf-sv button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-radius:0;box-shadow:none;padding:26px 6px;font:500 clamp(22px,4vw,38px) "Manrope","DM Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.01em;cursor:pointer;color:var(--ink);text-align:left;transition:padding .3s}
+.rf-sv button:hover{padding-left:16px}.rf-sv .ar{font-size:22px;transition:transform .3s}
+.rf-sv li.open{background:#161616;border-radius:12px;border-bottom-color:transparent;margin:6px 0}
+.rf-sv li.open button{color:#fff;padding-left:22px}.rf-sv li.open .ar{transform:rotate(45deg)}
+.rf-sv .pn{max-height:0;overflow:hidden;transition:max-height .5s ease}.rf-sv li.open .pn{max-height:380px}
+.rf-sv .pn>div{padding:0 26px 26px;display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:center}
+.rf-sv p{margin:0 0 14px;color:#cfcfcf;font-size:14px;max-width:420px}
+.rf-sv .ch span{display:inline-block;border:1px solid #444;border-radius:999px;padding:5px 12px;font-size:11.5px;margin:0 6px 6px 0;color:#eee}
+.rf-more{display:inline-block;margin-top:8px;color:#fff;font:700 12px "Manrope","DM Sans",Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.rf-sv img{width:200px;border-radius:10px;transform:rotate(5deg);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+@media(max-width:860px){.rf-sv .pn>div{grid-template-columns:1fr}.rf-sv img{display:none}}
+</style>
+<style id="rf-exp-style">
+/* Step 4 of the reference redesign: dark Experience list with hover previews */
+.rf-dark{background:#1b1b1b;color:#fff}.rf-dark .rf-wm{color:rgba(255,255,255,.05)}.rf-dark .rf-h{color:#fff}
+.rf-top2{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.rf-top2 span{font-size:13px;color:#aaa}.rf-top2 .rf-h{margin:0}
+.rf-exp{position:relative;list-style:none;margin:0;padding:0}
+.rf-exp li{position:relative;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:24px 6px;border-bottom:1px solid #333;transition:padding .3s,background .3s}
+.rf-exp li:hover,.rf-exp li:focus-within{padding-left:16px;background:#232323}
+.rf-exp b{display:block;font:700 16px "Manrope","DM Sans",Arial,sans-serif;color:#fff}.rf-exp b a{color:#fff;text-decoration:none}.rf-exp b a:hover{text-decoration:underline;text-underline-offset:4px}
+.rf-exp li span{display:block;font-size:13px;color:#a8a8a8;margin-top:4px;max-width:560px;line-height:1.55}.rf-exp time{font-size:13px;color:#a8a8a8;white-space:nowrap}
+.rf-exp .rf-prev{position:absolute;right:22%;top:-34px;width:210px;border-radius:10px;opacity:0;transform:rotate(-6deg) scale(.92);transition:opacity .35s,transform .35s;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:4}
+.rf-exp li:hover .rf-prev,.rf-exp li:focus-within .rf-prev{opacity:1;transform:rotate(5deg) scale(1)}
+.rf-fine-dark{color:#8d8d8d}
+@media(max-width:860px){.rf-exp li{flex-direction:column;gap:6px}.rf-exp .rf-prev{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">Skip to content</a>
 <header><div class="w bar"><a class="logo" href="#top" aria-label="Kiran Mamadapur, home"><b aria-hidden="true"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16 3.5 19.1 12.9 28.5 16 19.1 19.1 16 28.5 12.9 19.1 3.5 16 12.9 12.9 16 3.5Z" fill="white"/><circle cx="16" cy="16" r="3.1" fill="#6A3DF0"/><path d="M21.5 10.5 25.5 6.5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></b><span>Kiran Mamadapur</span></a>
 <button id="mb" aria-label="Open menu" aria-expanded="false">☰</button>
-<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#projects" data-f="ba">BA Work</a><a href="#projects" data-f="ux">UI/UX Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#projects" data-f="ba">BA Work</a><a href="#projects" data-f="ux">UI/UX Work</a><a href="#service">Service</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="tools"><button id="tt" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn p rs" data-cv href="Kiran-Mamadapur-Resume.pdf">Download Resume</a></div></div></header>
 <main id="app" tabindex="-1"></main>
-<footer><div class="w">© 2026 Kiran Mamadapur · Business Analyst · UI/UX Designer · Bangalore, India</div></footer>
-<script>
+<footer><div class="w">© 2026 Kiran Mamadapur · Business Analyst · UI/UX Designer · Ba<script>
 /* Paste real URLs between the quotes. An empty one hides its button. */
 const LINKS={offgrid:{live:"https://the-off-grid-neon.vercel.app/",figma:"",repo:""},urbanthread:{proto:"https://kiranmamadapur.github.io/ba-ux-case-studies/urbanthread/prototype/",figma:"",repo:""},medicare:{proto:"https://kiranmamadapur.github.io/ba-ux-case-studies/medicare/prototype/",figma:"",repo:""},novabank:{proto:"https://kiranmamadapur.github.io/ba-ux-case-studies/novabank/prototype/",figma:"",repo:""},talentbridge:{proto:"https://kiranmamadapur.github.io/ba-ux-case-studies/talentbridge/prototype/",figma:"",repo:""},quickbite:{proto:"https://kiranmamadapur.github.io/ba-ux-case-studies/quickbite/prototype/",figma:"",repo:""}};
 const LIVE=LINKS.offgrid.live;
@@ -710,20 +826,18 @@ function bars(p){const r=p.kp.map(x=>x.split("|"));if(!r[0][1])return"";let s='<
 function chips(p){return `<span class="chip">Business Analysis</span><span class="chip">UI/UX Design</span>${p.real?'<span class="chip r">Paid client project</span>':'<span class="chip sim">Simulated case study</span>'}`}
 const SK=[["Business Analysis","Requirements Elicitation,Stakeholder Analysis,BRD,FRD,User Stories,Acceptance Criteria,RTM,BPMN,Gap Analysis,UAT,Agile / Scrum,Jira"],["UI/UX Design","User Research,Personas,User Journeys,Information Architecture,User Flows,Wireframing,Figma,Prototyping,Responsive Design,Usability"],["Data & Reporting","SQL,Excel,Power BI,DAX,Power Query"],["Technical Collaboration","HTML,CSS,JavaScript,React,Git / GitHub,PostgreSQL"]];
 const BP=[["Discover","Understand the business and its users"],["Elicit","Interviews, workshops, observation"],["Analyse","Gaps, rules and process"],["Document","BRD, FRD, user stories"],["Design","Flows, wireframes, UI"],["Validate","Acceptance criteria and UAT"],["Measure","KPIs and review"]];
+const RFT={offgrid:["Website","Mobile app","E-commerce"],urbanthread:["Fashion","E-commerce","UX flows"],medicare:["Healthcare","BPMN","Booking UX"],novabank:["Fintech","Requirements","UAT"],talentbridge:["HR tech","Pipeline UX","Reporting"],quickbite:["Food delivery","KPIs","Tracking"]};
+const RFTG={offgrid:"real ba ux",urbanthread:"concept ux",medicare:"concept ba",novabank:"concept ba",talentbridge:"concept ux",quickbite:"concept ba"};
+const RFS=[["Business Analysis","Requirements, process maps and documentation that connect business goals to what gets built.",["BRD","FRD","RTM","User stories","BPMN","UAT"],"assets/covers/medicare.webp","ba","See BA projects"],["UI/UX Design","User flows, wireframes, high-fidelity screens and clickable prototypes.",["Wireframes","Hi-fi UI","Prototypes","Journeys","Figma"],"assets/covers/urbanthread.webp","ux","See UI/UX projects"],["Web & App Development","Working React and React Native products, from the API to deployment.",["React","React Native","Node.js","PostgreSQL","Deployment"],"assets/covers/offgrid.webp","real","See the live product"]];
+document.addEventListener("click",e=>{const sv=e.target.closest("[data-sv]");if(!sv)return;const li=sv.parentElement,open=li.classList.contains("open");document.querySelectorAll(".rf-sv li").forEach(x=>{x.classList.remove("open");x.querySelector("button").setAttribute("aria-expanded","false")});if(!open){li.classList.add("open");sv.setAttribute("aria-expanded","true")}});
 function home(){const f=P[0];return `
-<div class="w" id="top">
-<div class="hero">
- <div class="hero-copy">
-  <span class="chip">Business Analyst & UI/UX Designer · Open to opportunities</span>
-  <p class="hero-kicker">BUSINESS ANALYSIS · UI/UX DESIGN</p>
-  <h1>Bridging business needs with <span>intuitive user experiences.</span></h1>
-  <p>I'm a Business Analyst and UI/UX Designer who turns business needs into clear requirements, effective workflows and intuitive digital experiences. I work across the full journey—from BRD/FRD and process mapping to wireframes, prototypes and validation. MBA in IT & Marketing and IBM Certified Business Analyst.</p>
-  <div class="hero-skills">${["BRD / FRD","BPMN & process mapping","Figma","SQL","Power BI","Agile / Scrum"].map(x=>`<span class="chip">${x}</span>`).join("")}</div>
-  <div class="row hero-actions"><a class="btn p" data-cv href="${CV}">↓ Download Resume</a><a class="btn" href="#projects">Explore Projects ↘</a><a class="btn" href="${LI}" aria-label="LinkedIn profile">LinkedIn ↗</a></div>
-  <p class="hero-contact">Interested in Business Analyst, Associate Business Analyst and UI/UX Designer opportunities.</p>
- </div>
- <img class="ph" src="kiran-profile.webp" alt="Portrait of Kiran Mamadapur" width="720" height="525">
-</div>
+<section class="rf-hero" id="top" aria-label="Introduction">
+ <h1 class="rf-name split" aria-label="Kiran Mamadapur"><span class="o">KIRAN</span><span class="b">MAMADAPUR</span></h1>
+ <img class="rf-photo" src="assets/kiran-cutout.webp" alt="Portrait of Kiran Mamadapur" width="680" height="704" onerror="this.style.display='none'">
+ <div class="rf-role"><h2>Business Analyst &amp; UI/UX Designer</h2><p>Bridging business needs with intuitive user experiences. MBA in IT &amp; Marketing and IBM Certified Business Analyst, open to Business Analyst, Associate BA and UI/UX Designer roles.</p><a class="rf-btn" href="${MAIL}">Let's collaborate ↗</a></div>
+ <div class="rf-soc"><a href="${LI}">LinkedIn ↗</a><a href="${MAIL}">Email ↗</a><a href="#projects">Projects ↘</a><a data-cv href="${CV}">Resume ↓</a></div>
+</section>
+<div class="w">
 <div class="hero-proof" aria-label="Portfolio highlights">
  <div><strong>8.02</strong><span>MBA CGPA (81%)</span></div>
  <div><strong>6</strong><span>Portfolio case studies</span></div>
@@ -750,10 +864,6 @@ function home(){const f=P[0];return `
 <p class="note" style="margin-top:16px">Business analysis templates (BRD, FRD and RTM) remain available inside each project case study.</p>
 </div></section>
 <section class="s" id="process" aria-labelledby="bp"><div class="w"><div class="eyebrow">Business analysis & design workflow</div><h2 class="t" id="bp">From understanding the problem to validating the experience.</h2><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${BP.map((b,i)=>`<div class="mini"><b>0${i+1} ${b[0]}</b>${b[1]}</div>`).join("")}</div></div></section>
-<section class="s" id="experience" aria-labelledby="ex"><div class="w"><div class="eyebrow">Professional experience</div><h2 class="t" id="ex">Business analysis, UX design and delivery.</h2><div class="tl">
-<div><b>Freelance Business Analyst & UI/UX Designer · THE OFF GRID</b><br><span style="color:var(--muted)">Paid freelance project, D2C clothing brand · Mar 2026 · Current</span><p style="margin:8px 0 0">Delivered the work for the client from requirements through UX and implementation: documented scope and acceptance criteria, mapped shopper/admin flows, designed interfaces, built the React storefront and Node/Express + PostgreSQL backend, and developed a separate Expo mobile app using the shared API. Features include product discovery, size/stock handling, delivery estimation, returns and exchanges, gift cards and admin workflows.</p><p class="note">Paid client project; outcome metrics and user-testing results are not yet claimed.</p></div>
-<div><b>Independent BA & UI/UX Projects</b><br><span style="color:var(--muted)">Concept work with fictional clients · 2026</span><p style="margin:8px 0 0">Five case studies with BRD, FRD, RTM, UAT scenarios and working prototypes.</p></div>
-<div><b>Girias Investment Pvt. Ltd. · Intern</b><br><span style="color:var(--muted)">CRM workflow analysis</span><p style="margin:8px 0 0">Analysed CRM workflows, captured requirements and helped improve the process. Result: 24% efficiency improvement.</p></div></div></div></section>
 <section class="s" id="evidence" aria-labelledby="ev"><div class="w"><div class="eyebrow">Recruiter quick index</div><h2 class="t" id="ev">Find the evidence behind each case study.</h2><p style="max-width:48em">Use this index to jump straight to the analysis and design artefacts. Each project case study contains its own worked examples; the independent concepts are simulated, while THE OFF GRID is paid client work.</p>
 <div class="sk" style="margin-top:22px">
 <div class="card"><h3>01 · Discover & define</h3><p>Business problem, objectives, scope, stakeholders, assumptions, constraints, business rules and risks.</p><span class="chip">Problem framing</span><span class="chip">BRD summary</span><span class="chip">Stakeholder analysis</span></div>
@@ -768,11 +878,25 @@ function home(){const f=P[0];return `
 <div class="tw" style="margin-top:22px"><table><thead><tr><th>Project</th><th>Business context</th><th>Project type</th><th>BA focus · example requirements</th><th>UX evidence</th></tr></thead><tbody>${P.map(p=>`<tr><td><a href="#case-${p.id}" style="font-weight:700;color:var(--accent)">${p.n} ↗</a></td><td>${p.t}</td><td>${p.real?'Paid client project':'Simulated concept'}</td><td>${p.fr.slice(0,2).join('; ')}</td><td>${p.sr.join(', ')}</td></tr>`).join("")}</tbody></table></div>
 <p class="note" style="margin-top:14px">The five independent concept projects use fictional clients and data. THE OFF GRID is paid client work; its commercial outcomes and user-testing results are not claimed as validated.</p>
 </div></section>
-<section class="s" id="projects" aria-labelledby="pj"><div class="w"><div class="eyebrow">Selected BA & UI/UX work</div><h2 class="t" id="pj">Business analysis and user experience in practice.</h2>
-<div class="feat card"><div>${cvw(f,"feat")}</div><div class="bd"><span class="chip r">Paid client project</span><span class="chip">Flagship</span><h3 style="font-size:30px">${f.n}</h3><p style="color:var(--muted)">${f.ov}</p><div style="margin-bottom:16px">${["React / Vite","Node.js / Express","PostgreSQL","Vercel + Render","Admin 2FA","PWA"].map(x=>`<span class="chip">${x}</span>`).join("")}</div><div class="row"><a class="btn p" href="#case-${f.id}">View Case Study →</a>${lk(f,1)}</div></div></div>
-<h3 style="margin-top:48px">Independent Business Analysis & UI/UX case studies</h3><p class="note" style="margin:0 0 18px">Independent projects that show my BA and UI/UX method. The clients and data are fictional.</p>
-<div class="row pf" role="group" aria-label="Filter case studies by emphasis" style="margin-bottom:14px"><button class="btn on" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="ba" aria-pressed="false">Business Analysis</button><button class="btn" data-f="ux" aria-pressed="false">UI/UX Design</button></div><p class="note" style="margin:0 0 18px">Every case study has both BA documents and UX screens. The filter shows where each one leans.</p>
-<div class="grid">${P.slice(1).map(p=>`<article class="card" data-tags="${TG[p.id]}">${cvw(p)}<div class="bd">${chips(p)}<h3>${p.n}</h3><p>${p.t}. ${p.ov}</p><a class="go" href="#case-${p.id}" aria-label="View case study: ${p.n}">View Case Study →</a></div></article>`).join("")}</div></div></section>
+<section class="rf-sec" id="projects" aria-labelledby="pj"><div class="rf-wm" aria-hidden="true">PORTFOLIO</div>
+ <h2 class="rf-h" id="pj">/SELECTED WORK</h2>
+ <div class="rf-filter"><div class="pf" role="group" aria-label="Filter case studies"><button class="on" data-f="all" aria-pressed="true">All</button><button data-f="real" aria-pressed="false">Real Project</button><button data-f="ba" aria-pressed="false">Business Analysis</button><button data-f="ux" aria-pressed="false">UI/UX Design</button></div><a class="rf-btn2" href="#contact">Let's talk ↗</a></div>
+ <div class="rf-grid">${P.map(p=>`<a class="rf-card" href="#case-${p.id}" data-tags="${RFTG[p.id]}" aria-label="Open case study: ${p.n}"><div class="rf-img"><span class="rf-badge">${p.real?"REAL PROJECT":"CONCEPT"}</span>${cvw(p)}</div><h3>${p.n} · ${p.t}</h3><div class="rf-tags">${RFT[p.id].map(x=>`<span>${x}</span>`).join("")}</div></a>`).join("")}</div>
+ <p class="rf-fine">THE OFF GRID is paid client work. The other five are concept projects with fictional clients and data. Every case study has both BA documents and UX screens; the filters show where each one leans.</p>
+</section>
+<section class="rf-sec rf-light" id="service" aria-labelledby="sv"><div class="rf-wm" aria-hidden="true">SERVICE</div>
+ <h2 class="rf-h" id="sv">/SERVICE</h2>
+ <ul class="rf-sv">${RFS.map((x,i)=>`<li class="${i==0?"open":""}"><button data-sv aria-expanded="${i==0}"><span>${x[0]}</span><span class="ar" aria-hidden="true">↗</span></button><div class="pn"><div><div><p>${x[1]}</p><div class="ch">${x[2].map(t=>`<span>${t}</span>`).join("")}</div><a class="rf-more" href="#projects" data-f="${x[4]}">${x[5]} ↗</a></div><img src="${x[3]}" alt="" loading="lazy" onerror="this.style.display='none'"></div></div></li>`).join("")}</ul>
+</section>
+<section class="rf-sec rf-dark" id="experience" aria-labelledby="ex"><div class="rf-wm" aria-hidden="true">EXPERIENCE</div>
+ <div class="rf-top2"><h2 class="rf-h" id="ex">/EXPERIENCE</h2><span>1+ year of experience</span></div>
+ <ul class="rf-exp">
+  <li><div><b><a href="#case-offgrid">THE OFF GRID</a></b><span>Freelance Business Analyst &amp; UI/UX Designer · requirements, UX, React storefront, Node/PostgreSQL backend and an Expo mobile app</span></div><time>Mar 2026 - Now</time><img class="rf-prev" src="assets/screenshots/offgrid-1.webp" alt="" loading="lazy" onerror="this.remove()"></li>
+  <li><div><b><a href="#projects">Independent BA &amp; UI/UX Projects</a></b><span>Five concept case studies with BRD, FRD, RTM, UAT scenarios and working prototypes</span></div><time>2026</time><img class="rf-prev" src="assets/covers/talentbridge.webp" alt="" loading="lazy" onerror="this.remove()"></li>
+  <li><div><b>Girias Investment Pvt. Ltd.</b><span>Business Analyst Intern · CRM workflow analysis, 24% efficiency improvement</span></div><time>Jan 2025 - Jun 2025</time></li>
+ </ul>
+ <p class="rf-fine rf-fine-dark">THE OFF GRID is a paid client project; outcome metrics and user-testing results are not claimed.</p>
+</section>
 <section class="s" id="skills" aria-labelledby="sk"><div class="w"><div class="eyebrow">Core capabilities</div><h2 class="t" id="sk">Business Analysis and UI/UX Design skills.</h2><div class="sk">${SK.map(s=>`<div class="card"><h3>${s[0]}</h3><div>${s[1].split(",").map(x=>`<span class="chip">${x}</span>`).join("")}</div></div>`).join("")}</div></div></section>
 <section class="s" id="credentials" aria-labelledby="cr"><div class="w"><div class="eyebrow">Education and certifications</div><h2 class="t" id="cr">Proof behind the work.</h2><div class="cr">
 <div class="card"><b>MBA, IT & Marketing</b><p>CGPA 8.02 (81%)</p></div><div class="card"><b>BBA</b><p>CGPA 8.10</p></div><div class="card"><b>IBM Certified Business Analyst</b><p>Requirements and process foundations</p></div><div class="card"><b>Deloitte Australia</b><p>Data Analytics Job Simulation</p></div><div class="card"><b>McKinsey Forward Program</b><p>Problem solving and business skills</p></div></div></div></section>
@@ -847,7 +971,7 @@ const e=h&&document.getElementById(h);setTimeout(()=>e?e.scrollIntoView({behavio
 let cvOk=1;function cv(){if(!cvOk)document.querySelectorAll("[data-cv]").forEach(a=>a.style.display="none")}
 const _r=route;route=function(){_r();cv()};
 const TG={urbanthread:"ux",talentbridge:"ux",medicare:"ba",novabank:"ba",quickbite:"ba"};
-function pfilter(f){document.querySelectorAll(".pf [data-f]").forEach(b=>{const on=b.dataset.f==f;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});document.querySelectorAll("#projects .grid .card[data-tags]").forEach(c=>{c.hidden=!(f=="all"||c.dataset.tags.includes(f))})}
+function pfilter(f){document.querySelectorAll(".pf [data-f]").forEach(b=>{const on=b.dataset.f==f;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});document.querySelectorAll("#projects .card[data-tags],#projects .rf-card[data-tags]").forEach(c=>{c.hidden=!(f=="all"||c.dataset.tags.includes(f))})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){const f=b.dataset.f;setTimeout(()=>pfilter(f),80)}});
 addEventListener("hashchange",route);route();
 if(location.protocol.startsWith("http"))fetch(CV,{method:"HEAD"}).then(r=>{if(!r.ok){cvOk=0;cv()}}).catch(()=>{});
@@ -953,6 +1077,7 @@ new MutationObserver(arm).observe(app,{childList:true});arm();
 
 // Motion: gentle scroll reveals, cascading project tiles, no external libraries.
 (()=>{const targets=document.querySelectorAll('main .s .w, .hero-proof, .feat, .grid>.card, .sk>.card, .mini, .tl>div, .cr>.card, .cta');targets.forEach(el=>{el.classList.add('reveal');if(el.matches('.grid>.card,.sk>.card,.tl>div,.cr>.card'))el.classList.add('reveal-child')});const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -60px 0px'});targets.forEach(el=>io.observe(el));})();
+</script>o.observe(el));})();
 </script>
 </body>
 </html>
