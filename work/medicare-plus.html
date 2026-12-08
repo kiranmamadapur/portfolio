@@ -26,6 +26,29 @@
 .journey-note{margin-top:16px}
 @media(max-width:620px){.journey-explorer-head,.journey-demo{grid-template-columns:1fr}.journey-explorer-head{gap:10px}.journey-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-step{padding:11px 9px;gap:7px;font-size:11px}.journey-detail{min-height:185px}}
 @media(prefers-reduced-motion:reduce){.journey-step,.journey-progress i{transition:none}}
+
+/* Immersive concept gallery */
+.artifact-gallery{gap:clamp(12px,2vw,22px)}
+.artifact-card .artifact-image{position:relative;padding:0;border-radius:15px;box-shadow:0 8px 22px rgba(35,38,31,.06);transition:transform .28s ease,box-shadow .28s ease}
+.artifact-card .artifact-image:hover,.artifact-card .artifact-image:focus-visible{transform:translateY(-5px);box-shadow:0 18px 36px rgba(35,38,31,.13)}
+.artifact-card .artifact-image:after{content:'VIEW SCREEN ↗';position:absolute;right:12px;bottom:12px;padding:7px 10px;background:rgba(37,40,32,.88);color:#fff;border-radius:999px;font:9px monospace;letter-spacing:.08em;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.artifact-card .artifact-image:hover:after,.artifact-card .artifact-image:focus-visible:after{opacity:1;transform:none}
+.artifact-card img{transition:transform .45s ease;transform-origin:center}
+.artifact-card .artifact-image:hover img{transform:scale(1.025)}
+.artifact-card figcaption{font-size:.9rem}
+.artifact-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:clamp(14px,4vw,48px);background:rgba(15,17,15,.94);color:#fff;backdrop-filter:blur(12px)}
+.artifact-lightbox.is-open{display:flex}
+.artifact-lightbox-dialog{position:relative;width:min(1120px,100%);max-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
+.artifact-lightbox-head,.artifact-lightbox-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;font:10px monospace;letter-spacing:.1em;text-transform:uppercase;color:#d4d7cd}
+.artifact-lightbox-image-wrap{min-height:0;display:flex;align-items:center;justify-content:center;background:#f3f0e8;border-radius:14px;overflow:auto;padding:clamp(10px,2vw,24px)}
+.artifact-lightbox-image{display:block;max-width:100%;max-height:min(72vh,820px);width:auto;height:auto;object-fit:contain}
+.artifact-lightbox-controls{display:flex;gap:8px}
+.artifact-lightbox button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;padding:10px 14px;border-radius:999px;font:10px monospace;letter-spacing:.08em;cursor:pointer}
+.artifact-lightbox button:hover,.artifact-lightbox button:focus-visible{background:#fff;color:#171a18;outline:2px solid #c5f36b;outline-offset:3px}
+.artifact-lightbox button:disabled{opacity:.35;cursor:not-allowed}
+.artifact-lightbox-caption{font:12px/1.5 Manrope,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+@media(max-width:700px){.artifact-lightbox{padding:12px}.artifact-lightbox-dialog{gap:10px}.artifact-lightbox-image{max-height:68vh}.artifact-lightbox-head,.artifact-lightbox-foot{font-size:9px}.artifact-lightbox button{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.artifact-card .artifact-image,.artifact-card img,.artifact-card .artifact-image:after{transition:none}.artifact-card .artifact-image:hover,.artifact-card .artifact-image:focus-visible,.artifact-card .artifact-image:hover img{transform:none}}
 </style></head>
 <body><header class="nav"><div class="wrap"><a href="../index.html#work">← Back to selected work</a></div></header>
 <section class="journey-explorer" id="journey-explorer" aria-labelledby="journey-title">
@@ -88,4 +111,22 @@
 </main><footer><div class="wrap">© Kiran Mamadapur · Business Analyst & UI/UX Designer</div></footer>
 <script>
 (()=>{const data={"labels":["Find care","Book","Attend","Follow-up"],"content":["The patient finds a suitable service or clinician and understands available options.","Appointment slots and visit details are presented before booking is confirmed.","Visit information helps the patient prepare and understand what to expect.","After-visit guidance makes follow-up actions and next steps easier to find."]};const root=document.querySelector('.journey-demo');if(!root)return;const buttons=[...root.querySelectorAll('.journey-step')],kicker=root.querySelector('.journey-kicker'),title=root.querySelector('.journey-detail h3'),copy=root.querySelector('.journey-detail p'),bar=root.querySelector('.journey-progress i');buttons.forEach((button,index)=>button.addEventListener('click',()=>{buttons.forEach((item,i)=>{const active=i===index;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active))});kicker.textContent='STAGE 0'+(index+1)+' / 04';title.textContent=data.labels[index];copy.textContent=data.content[index];bar.style.width=((index+1)*25)+'%'}))})();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const gallery=document.querySelector('.project-artifacts .artifact-gallery');if(!gallery)return;
+ const cards=[...gallery.querySelectorAll('.artifact-card')],links=cards.map(card=>card.querySelector('.artifact-image'));
+ const labels=cards.map(card=>card.querySelector('figcaption')?.innerText.replace(/\\s+/g,' ').trim()||'Design screen');let active=0,returnFocus=null;
+ const overlay=document.createElement('div');overlay.className='artifact-lightbox';overlay.setAttribute('aria-hidden','true');overlay.innerHTML='<div class="artifact-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Design screen viewer"><div class="artifact-lightbox-head"><span>DESIGN EXPLORATION / FULL SCREEN</span><button type="button" data-close>✕ CLOSE</button></div><div class="artifact-lightbox-image-wrap"><img class="artifact-lightbox-image" alt=""></div><div class="artifact-lightbox-foot"><span class="artifact-lightbox-caption" aria-live="polite"></span><div class="artifact-lightbox-controls"><button type="button" data-prev>← PREVIOUS</button><button type="button" data-next>NEXT →</button></div></div></div>';
+ document.body.appendChild(overlay);
+ const img=overlay.querySelector('img'),caption=overlay.querySelector('.artifact-lightbox-caption'),prev=overlay.querySelector('[data-prev]'),next=overlay.querySelector('[data-next]'),close=overlay.querySelector('[data-close]');
+ function show(index){active=(index+links.length)%links.length;img.src=links[active].href;img.alt=links[active].querySelector('img')?.alt||labels[active];caption.textContent=labels[active]+' · '+String(active+1).padStart(2,'0')+' / '+String(links.length).padStart(2,'0');prev.disabled=links.length<2;next.disabled=links.length<2}
+ function open(index){returnFocus=document.activeElement;show(index);overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus()}
+ function dismiss(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(returnFocus)returnFocus.focus()}
+ links.forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();open(index)}));
+ prev.addEventListener('click',()=>show(active-1));next.addEventListener('click',()=>show(active+1));close.addEventListener('click',dismiss);
+ overlay.addEventListener('click',event=>{if(event.target===overlay)dismiss()});
+ document.addEventListener('keydown',event=>{if(!overlay.classList.contains('is-open'))return;if(event.key==='Escape'){event.preventDefault();dismiss()}else if(event.key==='ArrowRight'){event.preventDefault();show(active+1)}else if(event.key==='ArrowLeft'){event.preventDefault();show(active-1)}else if(event.key==='Tab'){const focusable=[close,prev,next].filter(el=>!el.disabled);if(event.shiftKey&&document.activeElement===focusable[0]){event.preventDefault();focusable.at(-1).focus()}else if(!event.shiftKey&&document.activeElement===focusable.at(-1)){event.preventDefault();focusable[0].focus()}}});
+})();
+</script>
+</body></html>
