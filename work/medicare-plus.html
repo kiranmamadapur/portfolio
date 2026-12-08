@@ -116,7 +116,7 @@
 (()=>{
  const gallery=document.querySelector('.project-artifacts .artifact-gallery');if(!gallery)return;
  const cards=[...gallery.querySelectorAll('.artifact-card')],links=cards.map(card=>card.querySelector('.artifact-image'));
- const labels=cards.map(card=>card.querySelector('figcaption')?.innerText.replace(/\\s+/g,' ').trim()||'Design screen');let active=0,returnFocus=null;
+ const labels=cards.map(card=>card.querySelector('figcaption')?.innerText.replace(/\s+/g,' ').trim()||'Design screen');let active=0,returnFocus=null;
  const overlay=document.createElement('div');overlay.className='artifact-lightbox';overlay.setAttribute('aria-hidden','true');overlay.innerHTML='<div class="artifact-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Design screen viewer"><div class="artifact-lightbox-head"><span>DESIGN EXPLORATION / FULL SCREEN</span><button type="button" data-close>✕ CLOSE</button></div><div class="artifact-lightbox-image-wrap"><img class="artifact-lightbox-image" alt=""></div><div class="artifact-lightbox-foot"><span class="artifact-lightbox-caption" aria-live="polite"></span><div class="artifact-lightbox-controls"><button type="button" data-prev>← PREVIOUS</button><button type="button" data-next>NEXT →</button></div></div></div>';
  document.body.appendChild(overlay);
  const img=overlay.querySelector('img'),caption=overlay.querySelector('.artifact-lightbox-caption'),prev=overlay.querySelector('[data-prev]'),next=overlay.querySelector('[data-next]'),close=overlay.querySelector('[data-close]');
