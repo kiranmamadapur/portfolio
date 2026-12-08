@@ -72,6 +72,16 @@
 @media(max-width:850px){.portraitDepth{width:76%;height:84%}.portraitBadgeTop{left:0}.portraitBadgeBottom{right:0}}
 @media(max-width:620px){.portraitStage{height:420px;margin-top:24px}.portraitDepth{width:67%;height:84%}.portraitBadge{font-size:8px;padding:10px 11px}.portraitBadgeTop{top:10%;left:1%}.portraitBadgeBottom{right:1%;bottom:12%}.portraitCaption{bottom:0}}
 @media(prefers-reduced-motion:reduce){.portraitStage .portraitAura,.portraitOrbit,.portraitDepth{animation:none!important;transition:none!important}}
+
+/* Interactive 3D navigation and section-aware active state. */
+.navlinks a{position:relative;transform-style:preserve-3d;will-change:transform;transition:color .22s,transform .22s cubic-bezier(.2,.7,.2,1),background .22s}
+.navlinks a:not(.navcta)::after{content:"";position:absolute;left:0;right:100%;bottom:7px;height:1px;background:var(--orange);transition:right .25s ease}
+.navlinks a:not(.navcta):hover::after,.navlinks a:not(.navcta).is-current::after{right:0}
+.navlinks a:not(.navcta).is-current{color:var(--orange)}
+.navlinks .navcta{box-shadow:0 7px 18px #171a1815;transform:translateZ(0)}
+.navlinks .navcta:hover{box-shadow:0 12px 24px #171a1825}
+@media(max-width:620px){.navlinks a:not(.navcta)::after{bottom:5px}.navlinks a{transform:none!important;will-change:auto}}
+@media(prefers-reduced-motion:reduce){.navlinks a,.navlinks a::after{transition:none!important;transform:none!important}}
 </style>
 <style>
 /* Three.js showcase layers — CSS artwork remains as a no-WebGL fallback */
@@ -200,6 +210,39 @@ const stage=document.getElementById('artStage'),portraitDepth=document.getElemen
    function tick(){raf=requestAnimationFrame(tick);if(!active)return;const t=clock.getElapsedTime();group.rotation.y=t*.22;group.rotation.x=Math.sin(t*.45)*.13;const mesh=group.children[0];if(mesh)mesh.rotation.z=Math.sin(t*.3)*.12;renderer.render(scene,camera)}tick();
    addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect();ro.disconnect();renderer.dispose();mats.forEach(m=>m.dispose())},{once:true});
   }catch(error){console.warn('Project 3D fallback active.',error)}
+ }
+})();
+</script>
+
+<script>
+(()=> {
+ const nav=document.getElementById('primary-navigation');
+ if(!nav)return;
+ const links=[...nav.querySelectorAll('a[href^="#"]')];
+ const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(finePointer&&!reduced){
+  links.forEach(link=>{
+   link.addEventListener('pointermove',event=>{
+    const r=link.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;
+    link.style.transform='perspective(500px) rotateX('+(-y*9)+'deg) rotateY('+(x*12)+'deg) translateZ(5px)';
+   });
+   link.addEventListener('pointerleave',()=>link.style.removeProperty('transform'));
+  });
+ }
+ const sections=links.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver'in window&&sections.length){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    links.forEach(link=>{
+     const current=link.getAttribute('href')==='#'+entry.target.id;
+     if(current)link.classList.add('is-current');else link.classList.remove('is-current');
+     if(current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+    });
+   });
+  },{rootMargin:'-22% 0px -65% 0px',threshold:0});
+  sections.forEach(section=>observer.observe(section));
  }
 })();
 </script>
