@@ -1,1 +1,43 @@
-# portfolio
+# Kiran Mamadapur | Portfolio
+
+**Business Analyst | UI/UX Designer | Product Thinker**
+IBM Certified Business Analyst · MBA · Bangalore, India
+
+**Live site:** https://kiranmamadapur.github.io/portfolio/
+**Resume:** [Kiran-Mamadapur-Resume.pdf](Kiran-Mamadapur-Resume.pdf)
+
+## About
+
+Business Analyst with UI/UX design skills. I turn business requirements into clear documentation, process flows and usable interfaces.
+
+**Core skills:** BRD / RTM documentation · BPMN · SQL · Power BI · Agile / Scrum · Stakeholder management · Figma · Balsamiq
+
+## Case Studies
+
+| Project | Type |
+|---|---|
+| **THE OFF GRID** | Flagship. Website and mobile app for a D2C clothing brand (paid freelance work for the brand owner). [Live store](https://the-off-grid-neon.vercel.app/) |
+| UrbanThread | Independent / simulated case study |
+| MediCare Plus | Independent / simulated case study |
+| NovaBank | Independent / simulated case study |
+| TalentBridge | Independent / simulated case study |
+| QuickBite | Independent / simulated case study |
+
+More documentation and prototypes for the concept projects: [ba-ux-case-studies](https://github.com/kiranmamadapur/ba-ux-case-studies)
+
+> Projected or target results in the case studies are labelled as such and are not production results.
+
+## Repository Structure
+
+```
+index.html                    Portfolio homepage
+work/                         Case study pages
+assets/                       Images and static assets
+Kiran-Mamadapur-Resume.pdf    Resume
+```
+
+Hosted on GitHub Pages.
+
+## Contact
+
+Email and LinkedIn are on the live site.
