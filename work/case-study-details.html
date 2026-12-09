@@ -55,8 +55,38 @@ function render(id){const p=projects[id]||projects.offgrid;document.title=p.name
 ["04 · Validate","Key decisions & BA rationale",list(p.decisions)],
 ["04 · Validate","My contribution & delivery evidence",'<p>'+esc(p.delivery)+'</p><p class="muted">The case study documents the workstream and proposed evidence. It does not claim unverified customer outcomes or completed testing.</p>']
 ];
+
+const existing=Object.fromEntries(sections.map(s=>[s[1],s[2]]));
+const ordered=[
+["01 · Discover","Project overview",existing["Project overview"]],
+["01 · Discover","Product features and process",'<p>'+esc(p.overview)+'</p><h3>Core product capabilities</h3>'+list(p.features)+'<h3>Current state</h3><p>'+esc(p.current)+'</p><h3>Future state</h3><p>'+esc(p.future)+'</p>'],
+["01 · Discover","Business problem",'<p>'+esc(p.problem)+'</p>'],
+["01 · Discover","Business objectives",list(p.objectives)],
+["01 · Discover","Stakeholders",list(p.stakeholders)],
+["01 · Discover","User personas",existing["User personas"]],
+["01 · Discover","UX process evidence",'<p class="muted">Project-specific artefacts are organised through discovery, definition, information architecture, task-flow design, wireframing, interface design and validation planning. Personas and journeys are illustrative unless supported by recorded research.</p><div class="grid">'+[["Discover","Understand user and business needs"],["Define","Set goals, scope and requirements"],["Structure","Organise information and navigation"],["Flow","Map tasks, decisions and hand-offs"],["Explore","Create low-fidelity wireframes"],["Design","Specify interface and interaction states"],["Validate","Prepare usability tests and UAT"]].map(x=>'<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>').join("")+'</div>'],
+["01 · Discover","User journey",existing["User journey"]],
+["01 · Discover","Interaction states and responsive behaviour",'<h3>Interaction states</h3>'+list(["Default, hover, focus, pressed and disabled","Loading, empty, populated, success and error","Field validation and recovery feedback","Confirmation and cancellation feedback"])+'<h3>Responsive behaviour</h3>'+list(["Mobile-first layout and responsive reflow","Comfortable touch targets","Scrollable tables on narrow screens","Keyboard access and visible focus"])],
+["01 · Discover","My contribution and delivery evidence",existing["My contribution & delivery evidence"]],
+["02 · Define","BRD summary",'<h3>Background and problem</h3><p>'+esc(p.problem)+'</p><h3>Objectives</h3>'+list(p.objectives)+'<h3>Scope</h3>'+list(p.scope)+'<h3>Current and future state</h3><p>'+esc(p.current)+'</p><p>'+esc(p.future)+'</p><h3>Business rules, assumptions and constraints</h3>'+list([...p.rules,...p.assumptions,...p.constraints])+'<h3>Risks and mitigation</h3>'+table(["Risk","Mitigation"],p.risks)],
+["02 · Define","Key decisions and BA rationale",existing["Key decisions & BA rationale"]],
+["02 · Define","Functional requirements (FRD)",existing["Functional requirements (FRD)"]],
+["02 · Define","Non-functional requirements",existing["Non-functional requirements"]],
+["02 · Define","User stories and acceptance criteria",table(["ID","User story","Acceptance criteria"],p.stories.map((x,i)=>["US-"+String(i+1).padStart(2,"0"),"As a "+x[0]+", I want to "+x[1]+", so that "+x[2],p.acceptance[i]||"See project acceptance criteria."]))],
+["02 · Define","Jira-style backlog",existing["Jira-style backlog"]],
+["03 · Design","Process flow (BPMN style)",'<p class="muted">Future-state process specification and decision context. This is a BPMN-style conceptual model, not a formally validated BPMN 2.0 export.</p>'+existing["Process flow & decision points"]],
+["03 · Design","Wireframes (low fidelity)",'<p class="muted">Low-fidelity structural screen concepts for the first three project capabilities.</p><div class="grid">'+p.features.slice(0,3).map((x,i)=>'<div class="card"><h3>Wireframe 0'+(i+1)+'</h3><div class="doc"><b>'+esc(x)+'</b><div class="wf-line dark"></div><div class="wf-line"></div><div class="wf-box">Content / input area</div><div class="wf-btn"></div></div></div>').join("")+'</div>'],
+["03 · Design","High-fidelity UI",'<p class="muted">Interface direction and screen-level specifications. Production UI screenshots or Figma links should be added only where available.</p><div class="grid">'+p.features.slice(0,3).map((x,i)=>'<div class="card"><h3>Screen 0'+(i+1)+'</h3><p>'+esc(x)+'</p><span class="tag">UI specification</span></div>').join("")+'</div>'],
+["04 · Validate","Downloadable BA templates",'<p>Reusable blank starter documents. These are templates, not completed project deliverables.</p><div class="grid"><div class="card"><h3>BRD template</h3><a href="../documents/brd-template.html">Open template ↗</a></div><div class="card"><h3>FRD template</h3><a href="../documents/frd-template.html">Open template ↗</a></div><div class="card"><h3>RTM template</h3><a href="../documents/rtm-template.html">Open template ↗</a></div></div>'],
+["04 · Validate","Usability test plan",existing["Usability test plan"]],
+["04 · Validate","Requirements traceability matrix (RTM)",existing["Requirements traceability matrix (RTM)"]],
+["04 · Validate","UAT scenarios",existing["UAT scenarios"]],
+["04 · Validate","Data analysis and KPIs",existing["KPIs & measurement plan"]+'<div class="visual-panel"><h3>KPI measurement view</h3>'+table(["KPI","Definition","Baseline / target"],p.kpis)+'</div>'],
+["04 · Validate","Results and expected outcomes",'<p>'+esc(p.delivery)+'</p><p class="muted">'+(p.id==="offgrid"?"Commercial outcomes remain pending measurement after sufficient live usage.":"Baselines and targets are illustrative assumptions; no measured business result is claimed.")+'</p>']
+];
+sections.splice(0,sections.length,...ordered);
 const nav=sections.map((s,i)=>'<a href="#s'+i+'">'+esc(s[1])+'</a>').join('');
-sections.push(["03 · Design","Visual artefacts",visualSections(p)]);const body=sections.map((s,i)=>'<section id="s'+i+'"><div class="eyebrow">'+esc(s[0])+'</div><h2>'+esc(s[1])+'</h2>'+s[2]+'</section>').join('');
+const body=sections.map((s,i)=>'<section id="s'+i+'"><div class="eyebrow">'+esc(s[0])+'</div><h2>'+esc(s[1])+'</h2>'+s[2]+'</section>').join('');
 document.getElementById("app").innerHTML='<div class="hero"><div class="eyebrow">FULL BUSINESS ANALYSIS + UX CASE STUDY</div><h1>'+esc(p.name)+'</h1><p>'+esc(p.subtitle)+'</p><div>'+['Business problem','BRD / FRD','User stories','RTM','UAT','KPIs'].map(x=>'<span class="tag">'+x+'</span>').join('')+'</div><div class="meta">'+[['Role',p.role],['Duration',p.duration],['Project type',p.type],['Tools',p.tools]].map(x=>'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div></div><div class="layout"><nav class="toc">'+nav+'</nav><main>'+body+'<div class="project-nav"><a class="back" href="../index.html#work">← Back to portfolio</a><a class="back" href="../index.html#work">All projects →</a></div></main></div>';
 }
 render(location.hash.slice(1)||"offgrid");
