@@ -296,66 +296,7 @@ document.querySelectorAll('.threeDCard').forEach(card=>{const object=card.queryS
 const stage=document.getElementById('artStage'),portraitDepth=document.getElementById('portraitDepth');if(stage&&portraitDepth&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;portraitDepth.style.transform='rotateY('+(-11+x*22)+'deg) rotateX('+(5-y*16)+'deg) translateZ(12px)'});stage.addEventListener('pointerleave',()=>portraitDepth.style.transform='rotateY(-11deg) rotateX(5deg)')}
 </script>
 
-<script type="module">
-(async()=>{
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduce||!('WebGLRenderingContext' in window))return;
- let THREE;
- try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js')}catch(error){console.warn('3D visuals unavailable; showing static fallback.',error);return}
- const makeRenderer=(canvas,alpha=true)=>new THREE.WebGLRenderer({canvas,alpha,antialias:innerWidth>700,powerPreference:'low-power'});
- const setRenderer=(renderer,host)=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(w,h,false);return {w,h}};
- // Hero: one sculptural object, nested rings and a restrained particle field.
- const host=document.getElementById('artStage'),canvas=document.getElementById('threeHeroCanvas');
- if(host&&canvas){
-  try{
-   const renderer=makeRenderer(canvas,true);renderer.setClearColor(0x000000,0);
-   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,8);
-   scene.add(new THREE.HemisphereLight(0xe9f4d9,0x34412e,2.1));
-   const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(4,5,6);scene.add(key);
-   const fill=new THREE.PointLight(0xc5f36b,28,12);fill.position.set(-3,-2,3);scene.add(fill);
-   const sculpture=new THREE.Group();scene.add(sculpture);
-   const coreMat=new THREE.MeshPhysicalMaterial({color:0x9ebc78,metalness:.28,roughness:.22,clearcoat:1,clearcoatRoughness:.12});
-   const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,3),coreMat);core.scale.set(.86,1.12,.72);sculpture.add(core);
-   const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.94,.035,180,12,2,5),new THREE.MeshStandardMaterial({color:0xe7f1d5,metalness:.72,roughness:.2,emissive:0x35472a,emissiveIntensity:.35}));knot.rotation.set(.7,.3,.2);sculpture.add(knot);
-   const ringMat=new THREE.MeshStandardMaterial({color:0xe56c45,metalness:.65,roughness:.22});
-   for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.72+i*.16,.018,8,150),ringMat);ring.rotation.set(.7+i*.35,.25+i*.6,.3);sculpture.add(ring)}
-   const bead=new THREE.Mesh(new THREE.SphereGeometry(.23,32,24),new THREE.MeshPhysicalMaterial({color:0xe56c45,metalness:.2,roughness:.16,clearcoat:1}));bead.position.set(1.35,.92,.5);sculpture.add(bead);
-   const count=260,positions=new Float32Array(count*3);for(let i=0;i<count;i++){const radius=2.1+Math.random()*1.35,a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1);positions[i*3]=radius*Math.sin(b)*Math.cos(a);positions[i*3+1]=radius*Math.cos(b);positions[i*3+2]=radius*Math.sin(b)*Math.sin(a)}
-   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(positions,3));scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x8c9a7a,size:.018,transparent:true,opacity:.72})));
-   const resize=()=>{const {w,h}=setRenderer(renderer,host);camera.aspect=w/h;camera.updateProjectionMatrix()};resize();const ro=new ResizeObserver(resize);ro.observe(host);
-   let active=true;const visibility=new IntersectionObserver(entries=>active=entries[0].isIntersecting);visibility.observe(host);
-   const clock=new THREE.Clock();let raf=0;
-   const tick=()=>{raf=requestAnimationFrame(tick);if(!active)return;const t=clock.getElapsedTime();sculpture.rotation.y=t*.16;sculpture.rotation.x=Math.sin(t*.28)*.12;core.rotation.y=-t*.08;bead.position.x=1.35+Math.sin(t*.8)*.13;renderer.render(scene,camera)};tick();
-   host.classList.add('webgl-ready');
-   addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect();visibility.disconnect();renderer.dispose();pg.dispose();core.geometry.dispose();knot.geometry.dispose()},{once:true});
-  }catch(error){console.warn('Hero 3D fallback active.',error)}
- }
- // Project gallery: one shared WebGL renderer is moved to the currently visible project,
- // avoiding a separate WebGL context for every portfolio card.
- const cards=[...document.querySelectorAll('#work .projectVisual')];
- if(cards.length){
-  try{
-   const canvas=document.createElement('canvas');canvas.className='projectThreeCanvas';canvas.setAttribute('aria-hidden','true');
-   const renderer=makeRenderer(canvas,true);renderer.setClearColor(0x000000,0);
-   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,50);camera.position.set(0,0,6);
-   scene.add(new THREE.HemisphereLight(0xffffff,0x59624f,2.2));const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(3,4,6);scene.add(light);
-   const group=new THREE.Group();scene.add(group);
-   const mats=[0xc5f36b,0xa8c9e8,0xe56c45,0xd6c99b,0x9db58a,0xb6a6dc,0xe4a7a0,0x9bc9bd].map(color=>new THREE.MeshPhysicalMaterial({color,metalness:.24,roughness:.26,clearcoat:.8}));
-   const geometries=[()=>new THREE.TorusKnotGeometry(1,.28,120,14,2,5),()=>new THREE.IcosahedronGeometry(1.25,1),()=>new THREE.OctahedronGeometry(1.35,1),()=>new THREE.TorusGeometry(1,.28,24,80),()=>new THREE.DodecahedronGeometry(1.2,1),()=>new THREE.CylinderGeometry(.75,.95,1.7,8,1),()=>new THREE.TorusKnotGeometry(.9,.2,100,12,3,4),()=>new THREE.SphereGeometry(1.15,32,24)];
-   let current=-1,active=false,raf=0;const clock=new THREE.Clock();
-   function activate(index){if(index===current)return;current=index;while(group.children.length){const obj=group.children.pop();group.remove(obj);obj.geometry?.dispose()}const mesh=new THREE.Mesh(geometries[index%geometries.length](),mats[index%mats.length]);mesh.rotation.set(.3,.25,.1);group.add(mesh);
-    const halo=new THREE.Mesh(new THREE.TorusGeometry(1.7,.012,8,120),new THREE.MeshBasicMaterial({color:0x8d9c7a,transparent:true,opacity:.7}));halo.rotation.set(.9,.3,.2);group.add(halo);
-   }
-   const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible){const index=cards.indexOf(visible.target);if(index>=0){activate(index);const target=visible.target;if(canvas.parentElement!==target)target.appendChild(canvas);target.classList.add('webgl-ready');active=true;resize()}}else active=false},{threshold:[.2,.45,.7]});
-   cards.forEach(card=>observer.observe(card));
-   function resize(){const parent=canvas.parentElement;if(!parent)return;const {w,h}=setRenderer(renderer,parent);camera.aspect=w/h;camera.updateProjectionMatrix()}
-   const ro=new ResizeObserver(resize);cards.forEach(c=>ro.observe(c));
-   function tick(){raf=requestAnimationFrame(tick);if(!active)return;const t=clock.getElapsedTime();group.rotation.y=t*.22;group.rotation.x=Math.sin(t*.45)*.13;const mesh=group.children[0];if(mesh)mesh.rotation.z=Math.sin(t*.3)*.12;renderer.render(scene,camera)}tick();
-   addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect();ro.disconnect();renderer.dispose();mats.forEach(m=>m.dispose())},{once:true});
-  }catch(error){console.warn('Project 3D fallback active.',error)}
- }
-})();
-</script>
+
 
 <script>
 (()=> {
