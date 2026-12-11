@@ -413,7 +413,7 @@ const stage=document.getElementById('artStage'),portraitDepth=document.getElemen
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const curtain=document.getElementById('pageTransition');
  const links=[...document.querySelectorAll('a[href]')];
- const isLocalPage=url=>url.origin===location.origin&&/\\.html$/i.test(url.pathname);
+ const isLocalPage=url=>url.origin===location.origin&&/\.html$/i.test(url.pathname);
  if(curtain&&!reduced){
   if(sessionStorage.getItem('km-page-transition')==='1'){
    sessionStorage.removeItem('km-page-transition');
