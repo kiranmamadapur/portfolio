@@ -216,6 +216,31 @@
  #work .project,#work .project:hover{transform:none;transition:none;box-shadow:none}
 }
 
+
+/* Interaction refinement: keep the 3D work responsive without forcing motion. */
+.portraitStage .portraitDepth{transition:transform .32s cubic-bezier(.2,.7,.2,1)!important;will-change:transform}
+.portraitStage .portraitAura,.portraitStage .portraitOrbit{will-change:transform}
+.threeDCard .threeDObject{transition:transform .42s cubic-bezier(.2,.75,.25,1)!important;will-change:transform}
+.threeDCard:hover .threeDObject{transform:rotateX(-7deg) rotateY(12deg) translate3d(0,-4px,12px)!important}
+.threeDCard:focus-within .threeDObject{transform:rotateX(-4deg) rotateY(8deg) translate3d(0,-2px,8px)!important}
+@media(hover:hover) and (pointer:fine){
+ .portraitStage:hover .portraitImageWrap{box-shadow:0 34px 78px #252a224d,inset 0 0 0 8px #f5f4ef55}
+ .threeDCard:hover{border-color:#c5f36b70;box-shadow:0 20px 45px #0003}
+}
+@media(max-width:620px){
+ .portraitStage{overflow:hidden;padding-inline:8px}
+ .portraitBadge{max-width:46%;line-height:1.5}
+ .portraitBadgeTop{left:2%;top:8%}
+ .portraitBadgeBottom{right:2%;bottom:10%}
+ .portraitCaption{left:4%;font-size:8px}
+ .threeDCard{min-height:320px}
+ .threeDScene{height:190px}
+}
+@media(prefers-reduced-motion:reduce){
+ .portraitStage .portraitDepth,.threeDCard .threeDObject{transition:none!important;will-change:auto}
+ .threeDCard:hover .threeDObject,.threeDCard:focus-within .threeDObject{transform:none!important}
+}
+
 </style>
 <style>
 /* Three.js showcase layers — CSS artwork remains as a no-WebGL fallback */
