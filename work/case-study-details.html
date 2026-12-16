@@ -185,6 +185,49 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:800px){.editorial-layout{grid-template-columns:1fr}.editorial-layout .toc{position:relative;top:auto;display:block;max-height:240px;overflow:auto}.editorial-layout .toc a{display:inline-grid;min-width:46%;vertical-align:top}.hero-bottom{align-items:start;flex-direction:column}.hero-tags{justify-content:flex-start}}
 @media(max-width:560px){.hero-kicker{align-items:start;flex-direction:column;gap:8px}.editorial-hero h1{font-size:clamp(48px,14vw,72px)}.hero-bottom{margin:24px 0}.editorial-hero .meta{grid-template-columns:1fr 1fr}.chapter-marker{gap:9px}.chapter-marker b{font-size:21px}.case-section{padding:24px 0 32px!important}.case-section>h2{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.editorial-layout .toc a{transition:none}}
+
+/* Annotated UI, visual evolution and guided interaction walkthrough */
+.ux-annotation-board{margin-top:22px;padding:clamp(16px,2.5vw,24px);border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.ux-annotation-board h4{font:400 clamp(21px,3vw,29px) var(--se);margin:8px 0 18px}
+.ux-annotation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ux-annotation-grid article{padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);min-width:0}
+.ux-annotation-grid article>span{font:10px 'DM Mono',monospace;color:var(--accent);letter-spacing:.1em}
+.ux-annotation-grid article>b{display:block;font:400 19px var(--se);margin:8px 0}
+.ux-annotation-grid ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ux-annotation-grid li{font-size:12px;line-height:1.55;color:var(--muted)}
+.ux-annotation-grid li strong{display:block;color:var(--ink);font-size:10px;letter-spacing:.06em;margin-bottom:2px}
+.ux-demo-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.ux-demo-tab{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--line);border-radius:30px;background:var(--paper);color:var(--ink);font:600 11px var(--sa);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.ux-demo-tab span{font:10px 'DM Mono',monospace;color:var(--muted)}
+.ux-demo-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ux-demo-tab[aria-pressed="true"] span{color:var(--paper)}
+.ux-demo-tab:hover{transform:translateY(-2px)}
+.ux-demo-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.38fr);gap:22px;align-items:center;padding:clamp(18px,3vw,28px);border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ux-demo-panel[hidden]{display:none}
+.ux-demo-panel h4{font:400 clamp(23px,3.2vw,34px) var(--se);margin:8px 0}
+.ux-demo-panel p{line-height:1.7;color:var(--muted);margin:0}
+.ux-demo-next{padding:16px;border-left:2px solid var(--accent)}
+.ux-demo-next small,.ux-demo-next span{display:block;font:10px 'DM Mono',monospace;letter-spacing:.1em;color:var(--muted)}
+.ux-demo-next b{display:block;font-size:14px;margin:8px 0 18px}
+.ux-comparison{padding:30px 0 42px;border-bottom:1px solid var(--line)}
+.ux-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.ux-compare-grid article{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.ux-compare-grid h3{font:400 24px var(--se);margin:8px 0 16px}
+.ux-compare-grid article>p{font-size:12px;line-height:1.65;color:var(--muted);margin:14px 0 0}
+.ux-compare-wire,.ux-compare-ui{min-height:240px;padding:18px;border-radius:10px;display:flex;flex-direction:column;gap:11px}
+.ux-compare-wire{background:#eeeee9;border:1px dashed #b8b8ad;color:#25251f}
+.ux-compare-wire i{height:8px;width:36%;background:#c9c9c0;border-radius:5px}
+.ux-compare-wire>b{font:600 18px var(--sa)}
+.ux-compare-wire>span{font-size:11px;color:#65665f}
+.ux-compare-wire em{font-style:normal;font-size:10px;padding:9px;border:1px solid #c6c6bc;border-radius:5px;background:#f8f8f4}
+.ux-compare-wire strong{margin-top:auto;padding:10px;text-align:center;background:#d4d4cb;border-radius:5px;font-size:11px}
+.ux-compare-ui{background:var(--ux-surface);color:var(--ux-brand)}
+.ux-compare-ui small{font:10px 'DM Mono',monospace;letter-spacing:.1em}
+.ux-compare-ui>b{font:400 25px var(--se);line-height:1.1;max-width:280px}
+.ux-compare-ui p{font-size:11px;line-height:1.5}
+.ux-compare-ui strong{margin-top:auto;padding:12px;text-align:center;border-radius:6px;background:var(--ux-brand);color:white;font-size:11px}
+@media(max-width:700px){.ux-annotation-grid{grid-template-columns:1fr}.ux-demo-panel{grid-template-columns:1fr}.ux-demo-next{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.ux-compare-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ux-demo-tab{transition:none}.ux-demo-tab:hover{transform:none}}
 </style>
 <style>
 :root{--bg:#0A0A0C;--paper:#121216;--ink:#F2EEE6;--muted:#9A968D;--line:#ffffff1c;--accent:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
@@ -274,7 +317,11 @@ high+='<div class="screen-showcase"><div class="screen-showcase-head"><div><div 
 labels.forEach((label,i)=>{const src='assets/ui/'+slug+'-hifi-'+(i+1)+'.svg';high+='<figure class="screen-gallery-item"><a href="'+src+'" target="_blank" rel="noopener" aria-label="Open full-size '+esc(label)+' interface concept"><div class="screen-device"><div class="screen-device-bar"><i></i><i></i><i></i><span>'+esc(p.name)+'</span></div><img src="'+src+'" alt="'+esc(p.name+' — '+label+' high-fidelity interface concept')+'" loading="lazy" width="360" height="600"></div></a><figcaption><span>0'+(i+1)+' / 03</span><b>'+esc(label)+'</b><small>Tap to inspect full screen</small></figcaption></figure>';});
 high+='</div><p class="chart-note">These are portfolio concept screens. They illustrate a connected task flow and are not represented as shipped product UI or validated user-test outputs.</p></div>';
 }
+high+='<div class="ux-annotation-board"><div class="artifact-label">ANNOTATED INTERFACE / DESIGN INTENT</div><h4>What to notice in each screen</h4><div class="ux-annotation-grid">'+data.map((screen,i)=>'<article><span>SCREEN 0'+(i+1)+'</span><b>'+esc(screen[0])+'</b><ol><li><strong>01 / Hierarchy</strong>'+esc(screen[1])+'</li><li><strong>02 / Key information</strong>'+esc(parse(screen[3][0])[0])+': '+esc(parse(screen[3][0])[1])+'</li><li><strong>03 / Primary action</strong>'+esc(screen[4])+'</li></ol></article>').join('')+'</div><p class="chart-note">Annotations explain design intent; validate hierarchy and terminology with representative users.</p></div>';
 high+='<p class="chart-note">High-fidelity HTML/CSS concepts based on documented requirements; not production screenshots or Figma exports.</p></div>';
+const walkthrough='<div class="visual-panel ux-walkthrough" id="ux-walkthrough"><div class="artifact-label">INTERACTIVE WALKTHROUGH / CLICK TO EXPLORE</div><h3>Follow the primary task</h3><p class="ux-intro">Select a screen to inspect its role in the journey. This is a guided portfolio demonstration, not a live product transaction.</p><div class="ux-demo-tabs" role="group" aria-label="Choose a journey step">'+data.map((x,i)=>'<button type="button" class="ux-demo-tab" data-prototype-index="'+i+'" aria-pressed="'+(i===0?'true':'false')+'"><span>0'+(i+1)+'</span>'+esc(x[0])+'</button>').join('')+'</div>'+data.map((x,i)=>'<div class="ux-demo-panel"'+(i===0?'':' hidden')+'><div><span class="artifact-label">'+esc(x[0])+'</span><h4>'+esc(x[1])+'</h4><p>'+esc(x[5])+'</p></div><div class="ux-demo-next"><small>PRIMARY ACTION</small><b>'+esc(x[4])+'</b><span>STEP 0'+(i+1)+' / 0'+data.length+'</span></div></div>').join('')+'<p class="chart-note">Use the step controls to move through the proposed journey. No data is submitted or stored.</p></div>';
+const comparison='<section class="ux-comparison" id="visual-comparison"><div class="eyebrow">03 · DESIGN EVOLUTION</div><h2>From structure to interface</h2><p class="muted">The same task is carried from low-fidelity information structure into a styled interface. Compare hierarchy and emphasis, not pixel-level fidelity.</p><div class="ux-compare-grid"><article><span class="artifact-label">01 / LOW FIDELITY</span><h3>Structure first</h3><div class="ux-compare-wire"><i></i><b>'+esc(data[0][1])+'</b><span>'+esc(data[0][2])+'</span>'+data[0][3].slice(0,3).map(x=>'<em>'+esc(parse(x)[0])+' / '+esc(parse(x)[1])+'</em>').join('')+'<strong>'+esc(data[0][4])+'</strong></div><p>Check task order, grouping, labels and decision points before styling.</p></article><article><span class="artifact-label">02 / HIGH FIDELITY</span><h3>Visual hierarchy</h3><div class="ux-compare-ui" style="--ux-brand:'+palette[0]+';--ux-accent:'+palette[1]+';--ux-surface:'+palette[2]+'"><small>'+esc(data[0][0])+'</small><b>'+esc(data[0][1])+'</b><p>'+esc(data[0][2])+'</p><strong>'+esc(data[0][4])+'</strong></div><p>Apply the project visual system while preserving the task structure.</p></article></div><p class="chart-note">Both views are illustrative portfolio artefacts generated from the same documented screen specification.</p></section>';
+
 let flow='<div class="visual-panel"><div class="artifact-label">CONCEPTUAL SWIMLANE / RESPONSIBILITY MAP</div><h3>Future-state process and ownership</h3><div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable process responsibility diagram"><svg class="bpmn" viewBox="0 0 900 260" role="img" aria-label="Conceptual process map with customer, system and operations lanes"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#9A968D"/></marker></defs><rect class="lane" x="0" y="0" width="900" height="82"/><rect class="lane" x="0" y="82" width="900" height="82"/><rect class="lane" x="0" y="164" width="900" height="82"/><text class="lane-label" x="10" y="18">CUSTOMER / USER</text><text class="lane-label" x="10" y="100">SYSTEM / SERVICE</text><text class="lane-label" x="10" y="182">OPERATIONS</text>';
 const steps=p.journey.map(x=>x.split(' — ')[0]),w=105,gap=Math.min(28,Math.max(8,(780-steps.length*w)/(Math.max(1,steps.length-1))));
 steps.forEach((label,i)=>{const x=90+i*(w+gap),y=(i%3)*82+25;flow+='<rect class="task" x="'+x+'" y="'+y+'" width="'+w+'" height="38" rx="8"/><text x="'+(x+w/2)+'" y="'+(y+23)+'" text-anchor="middle">'+esc(label.slice(0,16))+'</text>';if(i<steps.length-1){const nx=90+(i+1)*(w+gap);flow+='<path class="flow" d="M'+(x+w)+' '+(y+19)+' H'+(nx-3)+'"/>';}});flow+='</svg></div><p class="chart-note">Conceptual responsibility map, not a formal BPMN 2.0 model. Exceptions remain documented in business rules and UAT scenarios.</p></div><div class="visual-panel"><div class="artifact-label">END-TO-END PROCESS</div><h3>Journey and hand-offs</h3><div class="flow-steps" tabindex="0" role="region" aria-label="Scrollable process journey steps">';
@@ -282,7 +329,7 @@ p.journey.forEach((x,i)=>{const a=x.split(' — ');flow+='<div class="flow-step"
 let charts='<div class="visual-panel"><div class="artifact-label">KPI DASHBOARD CONCEPT</div><h3>Performance measurement</h3><div class="chart-grid">';
 p.kpis.forEach(k=>{charts+='<div class="chart-card"><b>'+esc(k[0])+'</b><p class="chart-note">'+esc(k[1])+'</p><p class="chart-note">'+esc(k[2])+'</p><div class="ux-kpi-status">Evidence status <strong>'+(p.id==="offgrid"?"Pending live usage":"Illustrative / baseline to validate")+'</strong></div></div>';});
 charts+='</div><p class="chart-note">No fabricated KPI values are plotted. Concept-project baselines and targets require validation.</p></div>';
-return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>';
+return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+walkthrough+comparison+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>';
 }
 function designSystemPanel(p,palette){
 const tokens=[["Brand",palette[0],"Primary navigation and key brand surfaces"],["Accent",palette[1],"Primary action and active emphasis"],["Surface",palette[2],"Cards, forms and content surfaces"],["Ink","#20231f","Primary text on light surfaces"],["Muted","#777b73","Supporting labels and helper text"]];
@@ -372,6 +419,8 @@ const body=sections.map((s,i)=>{const phase=s[0],chapter=phase!==lastPhase?(last
 const projectKind=p.type.includes("Real paid client")?"CLIENT ENGAGEMENT":"INDEPENDENT CONCEPT";
 const summary=p.type.includes("Real paid client")?"A delivered product experience, documented from requirements through implementation.":"A scenario-led product concept demonstrating analysis, interaction design and validation planning.";
 document.getElementById("app").innerHTML='<div class="hero editorial-hero"><div class="hero-kicker"><span class="eyebrow">CASE FILE / '+esc(projectKind)+'</span><span class="hero-index">BA × PRODUCT DESIGN</span></div><h1>'+esc(p.name)+'</h1><p class="hero-subtitle">'+esc(p.subtitle)+'</p><div class="hero-bottom"><p class="hero-summary">'+esc(summary)+'</p><div class="hero-tags">'+['Discovery','Requirements','User experience','Delivery'].map(x=>'<span class="tag">'+x+'</span>').join('')+'</div></div><div class="meta">'+[['My role',p.role],['Timeline',p.duration],['Engagement',p.type],['Toolkit',p.tools]].map(x=>'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div><div class="hero-scroll-cue"><span>SCROLL TO EXPLORE</span><i></i></div></div><div class="layout editorial-layout"><nav class="toc"><div class="toc-heading"><span class="eyebrow">CONTENTS</span><b>Case study index</b></div>'+nav+'</nav><main class="case-main">'+body+''+(()=>{const i=order.indexOf(p.id),pv=order[(i+order.length-1)%order.length],nx=order[(i+1)%order.length];return '<div class="pn"><a href="#'+pv+'"><small>Previous project</small><b>'+esc(projects[pv].name)+'</b></a><a href="#'+nx+'"><small>Next project</small><b>'+esc(projects[nx].name)+'</b></a></div>'})()+'</main></div>';
+const app=document.getElementById("app");
+app.onclick=(event)=>{const button=event.target.closest(".ux-demo-tab");if(!button)return;const tabs=app.querySelectorAll(".ux-demo-tab");const panels=app.querySelectorAll(".ux-demo-panel");tabs.forEach((tab,index)=>tab.setAttribute("aria-pressed",String(tab===button)));panels.forEach((panel,index)=>{panel.hidden=index!==Number(button.dataset.prototypeIndex);});};
 }
 render(location.hash.slice(1)||"offgrid");addEventListener("hashchange",()=>{render(location.hash.slice(1)||"offgrid");scrollTo(0,0)});addEventListener("scroll",()=>{const h=document.documentElement;document.getElementById("bar").style.transform="scaleX("+h.scrollTop/(h.scrollHeight-innerHeight||1)+")"},{passive:true});
 </script></body></html>
