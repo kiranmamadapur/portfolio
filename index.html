@@ -66,7 +66,7 @@ section{padding:clamp(80px,11vw,150px) 0}.lb{color:var(--mu);font-size:.9rem;mar
 footer{border-top:1px solid var(--ln);padding:32px 0;color:var(--mu);font-size:.95rem}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}.rv.v{opacity:1;transform:none}
 @media(max-width:980px){.hero .wrap,.feat,.jb{grid-template-columns:1fr}.por{justify-self:start;width:min(100%,320px)}.proof .wrap{grid-template-columns:1fr 1fr}.pf:nth-child(2){border:0}.pf{padding:30px 0}.pf+.pf{padding-left:0}.sv,.pr{grid-template-columns:1fr 1fr}.sv div{border-bottom:1px solid var(--ln)}.pr:before,.pr:after,.st:before{display:none}.st{padding:24px 20px 0 0}.jb{gap:6px}.tag{left:auto;right:-10px}}
-@media(max-width:640px){.links a:not(.btn){display:none}.rw{grid-template-columns:40px 1fr 24px}.rw .t{display:none}.sv,.pr{grid-template-columns:1fr}.btn{padding:14px 22px}}
+@media(max-width:640px){.links a:not(.btn){display:none}.links.open a:not(.btn){display:block}.rw{grid-template-columns:40px 1fr 24px}.rw .t{display:none}.sv,.pr{grid-template-columns:1fr}.btn{padding:14px 22px}}
 @media(hover:none){#pv{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.wd i{transform:none}.fd,.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
@@ -117,7 +117,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media(max-width:640px){nav .wrap{position:relative}.menu-toggle{display:flex}.links{display:none;position:absolute;top:calc(100% - 2px);left:0;right:0;padding:16px;background:#121216f5;border:1px solid var(--ln);border-radius:18px;box-shadow:0 24px 60px #0009;align-items:stretch;gap:4px;flex-direction:column}.links.open{display:flex}.links a:not(.btn){display:block;padding:12px 8px;border-bottom:1px solid var(--ln)}.links .btn{justify-content:center;margin-top:8px}.links a[aria-current]{color:var(--ac)}}
 @media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
 </style></head><body>
-<a class="skip" href="#top">Skip to content</a><div id="bar"></div><div id="sp"></div><div id="pv" aria-hidden="true"></div>
+<div id="bar"></div><div id="sp"></div><div id="pv" aria-hidden="true"></div>
 <a class="skip" href="#main-content">Skip to content</a><nav id="nv" aria-label="Primary navigation"><div class="wrap"><a class="logo" href="#top" aria-label="Kiran Mamadapur, home">Kiran <span>Mamadapur</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button><div class="links" id="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="Kiran-Mamadapur-Resume.pdf">Resume</a><a class="btn p" style="padding:11px 22px" href="#contact" data-m>Let's talk</a></div></div></nav>
 <main id="top"><span id="main-content" tabindex="-1" class="main-anchor"></span>
 <header class="hero"><canvas class="fx" aria-hidden="true"></canvas><div class="grid3d" aria-hidden="true"></div><div class="wrap">
