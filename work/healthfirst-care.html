@@ -54,7 +54,32 @@ h2{font:400 clamp(2rem,4vw,2.9rem)/1.05 var(--se)!important;letter-spacing:-.02e
 .notice{background:#d7ff6410!important;border-left-color:var(--green)!important;color:#d8d3c8!important;border-radius:0 12px 12px 0}.table th{background:#181820!important;color:var(--muted)!important;font-family:var(--sa)!important}.table td,.table th{border-color:var(--line)!important}.pill{background:#d7ff6418!important;color:var(--green)!important}.arrow{color:var(--green)!important}.offgrid-visuals img{background:#17171d!important}
 .back{border:1px solid #ffffff30;border-radius:99px;padding:12px 22px!important;transition:.25s;font-family:var(--sa)}.back:hover{background:var(--green);color:#0A0A0C;border-color:var(--green)}
 @media(max-width:640px){.nav .bt{display:none}}
-</style><link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml"><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><div class="wrap"><nav class="nav"><a href="../index.html">← Kiran Mamadapur</a><a class="bt" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Let's talk</a></nav><main id="main-content" tabindex="-1"><header class="hero"><div class="eyebrow">02 / HEALTHCARE / BUSINESS ANALYSIS</div><h1>HealthFirst Care<br><em>Patient journey.</em></h1><p class="lead">A healthcare service case study focused on patient-flow friction, requirements prioritisation and traceability — connecting a service problem to a structured improvement proposal.</p><div class="meta"><span>BUSINESS ANALYSIS</span><span>PROCESS IMPROVEMENT</span><span>CONCEPT CASE STUDY</span></div></header>
+</style><link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml"><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style><style>
+/* Healthcare process and requirements artifacts */
+.artifact{margin:30px 0;padding:clamp(20px,3.5vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.artifact-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}
+.artifact-head h3{font:400 clamp(1.5rem,3vw,2.1rem)/1.1 var(--se);margin:7px 0 0;color:var(--ink)}
+.artifact-tag{font:600 .68rem var(--sa);letter-spacing:.09em;text-transform:uppercase;color:var(--green);white-space:nowrap}
+.process-lane{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.process-node{padding:16px 13px;background:#19191f;border:1px solid var(--line);border-radius:12px;min-width:0}
+.process-node small{display:block;color:var(--green);font:600 .65rem var(--sa);letter-spacing:.08em;margin-bottom:10px}
+.process-node b{display:block;color:var(--ink);font-size:.9rem;line-height:1.3}
+.process-node p{font-size:.75rem;line-height:1.6;margin:8px 0 0}
+.process-caption{margin:12px 0 0!important;font-size:.7rem!important;color:var(--muted)!important}
+.artifact-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.artifact table{width:100%;border-collapse:collapse;min-width:650px;font-size:.78rem}
+.artifact th,.artifact td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.artifact th{font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:#1b1b22}
+.artifact td{color:#c6c1b7}
+.artifact tr:last-child td{border-bottom:0}
+.artifact-note{font-size:.72rem!important;line-height:1.7!important;color:var(--muted)!important;margin:14px 0 0}
+.moscow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.moscow-item{padding:17px;background:#19191f;border:1px solid var(--line);border-radius:12px}
+.moscow-item b{display:block;color:var(--green);font-size:.8rem;letter-spacing:.08em}
+.moscow-item p{font-size:.78rem;margin:7px 0 0}
+@media(max-width:700px){.process-lane{grid-template-columns:repeat(2,minmax(0,1fr))}.artifact-head{display:block}.artifact-tag{display:inline-block;margin-top:12px}}
+@media(max-width:420px){.process-lane,.moscow-grid{grid-template-columns:1fr}}
+</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><div class="wrap"><nav class="nav"><a href="../index.html">← Kiran Mamadapur</a><a class="bt" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Let's talk</a></nav><main id="main-content" tabindex="-1"><header class="hero"><div class="eyebrow">02 / HEALTHCARE / BUSINESS ANALYSIS</div><h1>HealthFirst Care<br><em>Patient journey.</em></h1><p class="lead">A healthcare service case study focused on patient-flow friction, requirements prioritisation and traceability — connecting a service problem to a structured improvement proposal.</p><div class="meta"><span>BUSINESS ANALYSIS</span><span>PROCESS IMPROVEMENT</span><span>CONCEPT CASE STUDY</span></div></header>
 <section class="journey-explorer" id="journey-explorer" aria-labelledby="journey-title">
  <div class="journey-explorer-head"><div><div class="eyebrow">INTERACTIVE WALKTHROUGH / 02</div><h2 id="journey-title">Explore the journey, <em>step by step.</em></h2></div><p>This guided summary makes the key stages and decisions easier to explore. It is a case-study walkthrough, not a live production system.</p></div>
  <div class="journey-demo" data-journey="1">
@@ -66,7 +91,69 @@ h2{font:400 clamp(2rem,4vw,2.9rem)/1.05 var(--se)!important;letter-spacing:-.02e
    <h3>Arrival</h3><p>Arrival information sets expectations and directs the patient to the right service point.</p>
   </div>
  </div>
- </section><section><div class="eyebrow">THE CHALLENGE / 01</div><h2>Waiting is a service experience.</h2><p>The case study examines how delays and unclear hand-offs can affect the patient journey. It frames the problem around understanding where friction occurs and how a more visible process could help teams respond.</p><p>The projected 30% reduction in patient wait times (45 to 32 minutes) comes from the redesigned scheduling workflow and is a projection, not a measured or delivered result.</p><div class="grid"><div class="card"><b>Problem lens</b><p>Patient flow, waiting-time friction and service hand-offs.</p></div><div class="card"><b>Intended outcome</b><p>A projected 30% reduction in patient wait times, to be validated through measurement.</p></div></div></section><section><div class="eyebrow">THE ANALYSIS / 02</div><h2>Turn the problem into requirements.</h2><p>The approach uses process mapping to make the current journey easier to inspect, then defines improvement opportunities in a future-state flow.</p><p>Requirements are prioritised using MoSCoW and connected through a Requirements Traceability Matrix (RTM), aligning the business need, proposed change and validation approach.</p><div class="grid"><div class="card"><b>Methods</b><p>AS-IS / TO-BE process thinking, requirements elicitation and prioritisation.</p></div><div class="card"><b>Artifacts</b><p>Business and functional requirements, MoSCoW prioritisation and RTM.</p></div></div><div class="evidence-panel" aria-label="Healthcare improvement target summary"><div class="evidence-top"><strong>Decision snapshot / service improvement</strong><span>Projected impact · not a measured result</span></div><div class="evidence-metrics"><div class="evidence-metric"><b>30%</b><span>Projected wait-time reduction (45 to 32 min)</span><div class="evidence-track"><i style="width:30%"></i></div></div><div class="evidence-metric"><b>AS-IS</b><span>Map current patient flow</span></div><div class="evidence-metric"><b>TO-BE</b><span>Define future-state flow</span></div><div class="evidence-metric"><b>RTM</b><span>Trace needs to validation</span></div></div><p class="evidence-caption">A visual summary of the analysis framework. The 30% figure is a projected impact from the capstone design; no operational outcome is being claimed.</p></div></section><section><div class="eyebrow">VALIDATION / 03</div><h2>A proposal needs evidence.</h2><p>The next step is to validate the proposed flow with stakeholders, define operational measures and compare baseline waiting times with results after implementation.</p><p>No clinical, regulatory or operational outcome is claimed here. This case study demonstrates an analysis approach and an improvement hypothesis.</p></section><a class="back" href="../index.html#work">← BACK TO SELECTED WORK</a><footer class="foot">© 2026 KIRAN MAMADAPUR / CASE STUDY</footer></main></div>
+ </section><section><div class="eyebrow">THE CHALLENGE / 01</div><h2>Waiting is a service experience.</h2><p>The case study examines how delays and unclear hand-offs can affect the patient journey. It frames the problem around understanding where friction occurs and how a more visible process could help teams respond.</p><p>The projected 30% reduction in patient wait times (45 to 32 minutes) comes from the redesigned scheduling workflow and is a projection, not a measured or delivered result.</p><div class="grid"><div class="card"><b>Problem lens</b><p>Patient flow, waiting-time friction and service hand-offs.</p></div><div class="card"><b>Intended outcome</b><p>A projected 30% reduction in patient wait times, to be validated through measurement.</p></div></div></section><section><div class="eyebrow">THE ANALYSIS / 02</div><h2>Turn the problem into requirements.</h2><p>The approach uses process mapping to make the current journey easier to inspect, then defines improvement opportunities in a future-state flow.</p><p>Requirements are prioritised using MoSCoW and connected through a Requirements Traceability Matrix (RTM), aligning the business need, proposed change and validation approach.</p><div class="grid"><div class="card"><b>Methods</b><p>AS-IS / TO-BE process thinking, requirements elicitation and prioritisation.</p></div><div class="card"><b>Artifacts</b><p>Business and functional requirements, MoSCoW prioritisation and RTM.</p></div></div><div class="evidence-panel" aria-label="Healthcare improvement target summary"><div class="evidence-top"><strong>Decision snapshot / service improvement</strong><span>Projected impact · not a measured result</span></div><div class="evidence-metrics"><div class="evidence-metric"><b>30%</b><span>Projected wait-time reduction (45 to 32 min)</span><div class="evidence-track"><i style="width:30%"></i></div></div><div class="evidence-metric"><b>AS-IS</b><span>Map current patient flow</span></div><div class="evidence-metric"><b>TO-BE</b><span>Define future-state flow</span></div><div class="evidence-metric"><b>RTM</b><span>Trace needs to validation</span></div></div><p class="evidence-caption">A visual summary of the analysis framework. The 30% figure is a projected impact from the capstone design; no operational outcome is being claimed.</p></div></section><section><div class="eyebrow">VALIDATION / 03</div><h2>A proposal needs evidence.</h2><p>The next step is to validate the proposed flow with stakeholders, define operational measures and compare baseline waiting times with results after implementation.</p><p>No clinical, regulatory or operational outcome is claimed here. This case study demonstrates an analysis approach and an improvement hypothesis.</p></section>
+<section aria-labelledby="patient-flow">
+ <div class="eyebrow">PROCESS DESIGN / 04</div><h2 id="patient-flow">Make the hand-offs visible.</h2>
+ <p>The process model below turns the patient-journey narrative into a reviewable sequence. It is a conceptual AS-IS / TO-BE illustration for this case study; local clinic procedures and stakeholder findings would be needed before treating it as an operational process.</p>
+ <div class="artifact">
+  <div class="artifact-head"><div><div class="eyebrow">AS-IS / CURRENT-STATE HYPOTHESIS</div><h3>Where friction may appear</h3></div><span class="artifact-tag">Conceptual model</span></div>
+  <div class="process-lane">
+   <div class="process-node"><small>01 / ARRIVAL</small><b>Patient arrives</b><p>Unclear next step or queue expectations.</p></div>
+   <div class="process-node"><small>02 / REGISTRATION</small><b>Details captured</b><p>Repeated information or unclear status.</p></div>
+   <div class="process-node"><small>03 / WAIT</small><b>Await consultation</b><p>Limited visibility into progress or delays.</p></div>
+   <div class="process-node"><small>04 / HAND-OFF</small><b>Move to care team</b><p>Next step may not be clearly communicated.</p></div>
+  </div>
+  <p class="process-caption">Potential friction points to validate with staff and patients; not observed findings from a documented field study.</p>
+ </div>
+ <div class="artifact">
+  <div class="artifact-head"><div><div class="eyebrow">TO-BE / PROPOSED FUTURE STATE</div><h3>A clearer, more traceable journey</h3></div><span class="artifact-tag">Proposed design</span></div>
+  <div class="process-lane">
+   <div class="process-node"><small>01 / ARRIVAL</small><b>Direct the patient</b><p>Provide clear arrival guidance and service location.</p></div>
+   <div class="process-node"><small>02 / REGISTER</small><b>Capture once</b><p>Collect required details and confirm completion.</p></div>
+   <div class="process-node"><small>03 / QUEUE</small><b>Show status</b><p>Make queue progress and delays easier to understand.</p></div>
+   <div class="process-node"><small>04 / CONSULT</small><b>Confirm next step</b><p>Make the hand-off and follow-up instructions explicit.</p></div>
+  </div>
+  <p class="process-caption">A target-state proposal to review with stakeholders; it is not a deployed clinic workflow.</p>
+ </div>
+</section>
+<section aria-labelledby="health-requirements">
+ <div class="eyebrow">REQUIREMENTS / 05</div><h2 id="health-requirements">Prioritise what changes the experience.</h2>
+ <div class="artifact">
+  <div class="artifact-head"><div><div class="eyebrow">MOSCOW PRIORITISATION</div><h3>Proposed requirement set</h3></div><span class="artifact-tag">Illustrative</span></div>
+  <div class="moscow-grid">
+   <div class="moscow-item"><b>MUST HAVE</b><p>Capture required registration details and provide a clear confirmation of completion.</p></div>
+   <div class="moscow-item"><b>SHOULD HAVE</b><p>Make queue status and the next service step visible to patients and staff.</p></div>
+   <div class="moscow-item"><b>COULD HAVE</b><p>Provide optional reminders or digital pre-arrival information, subject to stakeholder and privacy review.</p></div>
+   <div class="moscow-item"><b>WON'T HAVE — THIS RELEASE</b><p>Automated clinical triage or diagnosis; outside the scope of this service-flow concept.</p></div>
+  </div>
+  <p class="artifact-note">Priority labels demonstrate MoSCoW application for the proposed concept. They should be confirmed with the business owner and relevant clinical stakeholders.</p>
+ </div>
+ <div class="artifact">
+  <div class="artifact-head"><div><div class="eyebrow">REQUIREMENTS TRACEABILITY MATRIX</div><h3>Connect need, change and validation</h3></div><span class="artifact-tag">Sample RTM</span></div>
+  <div class="artifact-table-wrap"><table><thead><tr><th>ID</th><th>Business need</th><th>Proposed requirement</th><th>Validation approach</th></tr></thead><tbody>
+   <tr><td>BR-01</td><td>Reduce uncertainty at arrival.</td><td>Provide clear arrival and service-location guidance.</td><td>Scenario review: a first-time visitor can identify where to go next.</td></tr>
+   <tr><td>FR-02</td><td>Reduce repeated registration effort.</td><td>Capture required patient details in one structured step.</td><td>Walk through a registration scenario and verify required fields and confirmation.</td></tr>
+   <tr><td>FR-03</td><td>Improve queue visibility.</td><td>Display a clear queue status and next-step message.</td><td>Check status changes and message clarity against agreed scenarios.</td></tr>
+   <tr><td>BR-04</td><td>Improve continuity after consultation.</td><td>Provide explicit next-step and follow-up instructions.</td><td>Review a sample hand-off with staff and confirm the patient-facing information.</td></tr>
+  </tbody></table></div>
+  <p class="artifact-note">Sample traceability structure created to demonstrate BA practice. IDs and requirements are illustrative, not extracted from an approved client specification.</p>
+ </div>
+</section>
+<section aria-labelledby="health-measurement">
+ <div class="eyebrow">MEASUREMENT PLAN / 06</div><h2 id="health-measurement">Validate the wait-time hypothesis.</h2>
+ <p>The stated 45-to-32-minute scenario is a projection. The arithmetic difference is 13 minutes, or approximately 28.9% of the 45-minute baseline (about 29%). It should not be presented as a measured 30% improvement.</p>
+ <div class="artifact">
+  <div class="artifact-head"><div><div class="eyebrow">PROPOSED EVALUATION</div><h3>What to measure before and after</h3></div><span class="artifact-tag">Not yet validated</span></div>
+  <div class="artifact-table-wrap"><table><thead><tr><th>Measure</th><th>Definition to agree</th><th>Why it matters</th></tr></thead><tbody>
+   <tr><td>Arrival-to-registration time</td><td>Minutes from recorded arrival to registration completion.</td><td>Shows friction at the start of the journey.</td></tr>
+   <tr><td>Registration-to-consultation time</td><td>Minutes from registration completion to consultation start.</td><td>Separates queue delay from registration effort.</td></tr>
+   <tr><td>Total patient wait</td><td>Agree start/end events and exclusions before collecting data.</td><td>Enables a consistent baseline comparison.</td></tr>
+   <tr><td>Patient clarity</td><td>Use a short, consistently worded feedback question.</td><td>Checks whether status and next-step communication improved.</td></tr>
+  </tbody></table></div>
+  <p class="artifact-note">No patient data, clinical performance or operational result is claimed. Any real-world evaluation would require appropriate approvals, privacy safeguards and stakeholder agreement.</p>
+ </div>
+</section>
+<a class="back" href="../index.html#work">← BACK TO SELECTED WORK</a><footer class="foot">© 2026 KIRAN MAMADAPUR / CASE STUDY</footer></main></div>
 <script>
 (()=>{const data={"labels":["Arrival","Register","Consult","Follow-up"],"content":["Arrival information sets expectations and directs the patient to the right service point.","Registration captures essential details and makes the next step visible.","The consultation stage connects the patient with the appropriate care team.","Follow-up information clarifies next steps and continuity of service."]};const root=document.querySelector('.journey-demo');if(!root)return;const buttons=[...root.querySelectorAll('.journey-step')],kicker=root.querySelector('.journey-kicker'),title=root.querySelector('.journey-detail h3'),copy=root.querySelector('.journey-detail p'),bar=root.querySelector('.journey-progress i');buttons.forEach((button,index)=>button.addEventListener('click',()=>{buttons.forEach((item,i)=>{const active=i===index;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active))});kicker.textContent='STAGE 0'+(index+1)+' / 04';title.textContent=data.labels[index];copy.textContent=data.content[index];bar.style.width=((index+1)*25)+'%'}))})();
 </script></body></html>
