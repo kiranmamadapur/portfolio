@@ -133,6 +133,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:420px){.screen-gallery{grid-template-columns:1fr 1fr}.screen-device{padding:6px 6px 0;border-radius:16px}.screen-device-bar{height:21px}.screen-device img{border-radius:10px 10px 0 0}.screen-gallery-item figcaption b{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.screen-device,.screen-gallery-item a:hover .screen-device{transition:none;transform:none}}
 
+
+/* Design rationale storytelling and annotated screen presentation */
+.design-rationale{margin:clamp(36px,6vw,72px) 0;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--paper),color-mix(in srgb,var(--paper) 92%,var(--accent) 8%))}
+.design-rationale h2{font:400 clamp(2rem,4vw,3rem)/1.05 var(--se);margin:10px 0}
+.design-rationale h2 em{color:var(--accent)}
+.design-rationale>p{max-width:660px;line-height:1.7}
+.rationale-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.rationale-item{display:flex;gap:12px;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rationale-item>span{font: .68rem var(--sa);color:var(--accent)}
+.rationale-item h3{font:600 .86rem var(--sa);margin:0 0 8px}
+.rationale-item p{font-size:.73rem;line-height:1.65;color:var(--muted);margin:0}
+.ux-screen-card,.product-screen-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.ux-screen-card:hover,.product-screen-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 38px #0002}
+.ux-wire-canvas,.ux-product-screen{transition:box-shadow .28s ease}
+.ux-screen-card:hover .ux-product-screen{box-shadow:0 16px 36px #0003}
+@media(max-width:760px){.rationale-grid{grid-template-columns:1fr}.rationale-item{padding:14px}}
+@media(prefers-reduced-motion:reduce){.ux-screen-card,.product-screen-card,.ux-wire-canvas,.ux-product-screen{transition:none}.ux-screen-card:hover,.product-screen-card:hover{transform:none}}
+
 </style>
 <style>
 :root{--bg:#0A0A0C;--paper:#121216;--ink:#F2EEE6;--muted:#9A968D;--line:#ffffff1c;--accent:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
@@ -230,7 +248,7 @@ p.journey.forEach((x,i)=>{const a=x.split(' — ');flow+='<div class="flow-step"
 let charts='<div class="visual-panel"><div class="artifact-label">KPI DASHBOARD CONCEPT</div><h3>Performance measurement</h3><div class="chart-grid">';
 p.kpis.forEach(k=>{charts+='<div class="chart-card"><b>'+esc(k[0])+'</b><p class="chart-note">'+esc(k[1])+'</p><p class="chart-note">'+esc(k[2])+'</p><div class="ux-kpi-status">Evidence status <strong>'+(p.id==="offgrid"?"Pending live usage":"Illustrative / baseline to validate")+'</strong></div></div>';});
 charts+='</div><p class="chart-note">No fabricated KPI values are plotted. Concept-project baselines and targets require validation.</p></div>';
-return designSystemPanel(p,palette)+interactionResponsivePanel(p)+decisionBoard(p)+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>';
+return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>';
 }
 function designSystemPanel(p,palette){
 const tokens=[["Brand",palette[0],"Primary navigation and key brand surfaces"],["Accent",palette[1],"Primary action and active emphasis"],["Surface",palette[2],"Cards, forms and content surfaces"],["Ink","#20231f","Primary text on light surfaces"],["Muted","#777b73","Supporting labels and helper text"]];
@@ -241,6 +259,17 @@ function interactionResponsivePanel(p){
 const states=[["Default","Ready for input or action."],["Focus","Visible keyboard focus indicator."],["Disabled","Unavailable until prerequisites are met."],["Loading","Progress is communicated; repeat action is prevented."],["Error","Explain the issue and how to recover."],["Success","Confirm completion and show the next step."]];
 const stateHtml=states.map((x,i)=>'<div class="state-row"><span>0'+(i+1)+'</span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></div>').join('');
 return '<section id="visual-interactions"><div class="eyebrow">03 · INTERACTION DESIGN</div><h2>States, feedback & responsive behaviour</h2><p class="muted">Interaction details make the screens usable beyond the ideal path.</p><div class="interaction-layout"><div class="state-board"><div class="state-board-head">COMPONENT STATE SPECIFICATION</div>'+stateHtml+'</div><div class="responsive-board"><div class="responsive-head">RESPONSIVE LAYOUT INTENT</div><div class="device-samples"><div class="device-sample device-desktop"><i></i><i></i><i></i><span>Desktop · expanded navigation and multi-column workspace</span></div><div class="device-sample device-tablet"><i></i><i></i><i></i><span>Tablet · condensed navigation and reflowed content</span></div><div class="device-sample device-mobile"><i></i><i></i><i></i><span>Mobile · stacked content and touch-first actions</span></div></div><ul><li>Preserve task order and key information at every width.</li><li>Keep forms, tables and diagrams readable without clipping.</li><li>Use visible focus, clear labels and recovery guidance.</li></ul></div></div><p class="chart-note">Responsive rules and state behaviours are design specifications; validate them across real devices and assistive technologies.</p></section>';
+}
+function designRationalePanel(p){
+const rationale={
+offgrid:[["Variant clarity","Colour and size are visible before the add-to-bag action."],["Purchase confidence","Delivery checks and returns guidance sit close to product selection."],["Order continuity","The bag repeats the chosen variant so shoppers can verify it."]],
+medicare:[["Reduce search effort","Specialities and available doctors are grouped around the discovery task."],["Prevent booking ambiguity","Date, time and visit type are reviewed before confirmation."],["Make next steps obvious","The confirmation view repeats appointment details and arrival guidance."]],
+novabank:[["Prioritise financial context","Balances and recent activity appear before secondary actions."],["Reduce input mistakes","Beneficiary details are grouped into a focused verification step."],["Support deliberate decisions","Recipient, source account and amount are repeated before authentication."]],
+talentbridge:[["Expose pipeline status","Roles, stages and scheduling needs share one overview."],["Preserve candidate context","Profile details and activity sit together for review."],["Clarify coordination","Interview type, time and participants are visible in one scheduling task."]],
+quickbite:[["Shorten discovery","Search, cuisine and delivery filters support quick narrowing."],["Separate operational states","New, preparing and ready orders are visually distinct."],["Reduce delivery uncertainty","Tracking, estimated arrival and support are grouped together."]]
+};
+const items=rationale[p.id]||rationale.offgrid;
+return '<section class="design-rationale" id="design-rationale"><div class="eyebrow">DESIGN DECISIONS / WHY THIS UI</div><h2>Every screen has a <em>reason.</em></h2><p class="muted">The interface choices below connect the task and requirement to the visual treatment. They are design hypotheses to validate, not measured usability outcomes.</p><div class="rationale-grid">'+items.map((x,i)=>'<article class="rationale-item"><span>0'+(i+1)+'</span><div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></article>').join('')+'</div></section>';
 }
 function decisionBoard(p){
 const cards=p.decisions.map((decision,i)=>'<article class="decision-card"><span>DECISION 0'+(i+1)+'</span><p>'+esc(decision)+'</p><small>BA / UX rationale</small></article>').join('');
