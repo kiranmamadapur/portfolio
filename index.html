@@ -243,6 +243,45 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .retail-visual .mock-chart>div i,.retail-visual .mock-bars>div i{background:linear-gradient(90deg,#e7c88e,#b28b53)}
 @media(max-width:760px){#work .feat{grid-template-columns:1fr}#work .feat .im{min-height:320px}.project-grid{grid-template-columns:1fr;gap:18px}.project-card .project-visual{height:270px}.project-card .project-top,.project-card h3,.project-card .project-problem,.project-card .project-signals,.project-card .project-proof,.project-card .project-link{margin-left:20px;margin-right:20px}.project-card .project-top{margin-top:20px}.project-card .project-link{padding-bottom:22px}}
 @media(prefers-reduced-motion:reduce){.project-card,.project-card .project-visual img{transition:none}}
+
+/* Hero and flagship case study: a sharper product-designer first impression. */
+.hero{padding-top:clamp(112px,13vw,170px);padding-bottom:clamp(64px,8vw,104px)}
+.hero .wrap{grid-template-columns:1.08fr .92fr;gap:clamp(34px,6vw,88px)}
+.hero-copy{max-width:700px}
+.hero h1{max-width:11ch;font-size:clamp(3.8rem,6.7vw,6.6rem);line-height:.94;letter-spacing:-.065em}
+.hero .sub{max-width:49ch;font-size:clamp(1.02rem,1.25vw,1.16rem);line-height:1.75;color:#c7c5c0}
+.hero-focus{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:24px 0 0;color:#a7a5a0;font-size:.72rem;letter-spacing:.015em}
+.hero-focus span{color:var(--ac);font:500 .68rem var(--mo)}
+.hero-focus i{width:3px;height:3px;border-radius:50%;background:#69696b;margin:0 3px}
+.hero-art{width:min(100%,520px);height:540px}
+.hero-device{width:42%;height:410px;border-radius:22px;background:#17171b;border-color:#ffffff28;box-shadow:0 28px 60px #0008}
+.hero-device img{border-radius:13px}
+.hero-device-a{left:2%;top:54px;transform:rotateY(10deg) rotateZ(-5deg)}
+.hero-device-b{right:2%;top:12px;transform:rotateY(-10deg) rotateZ(5deg)}
+.hero-portrait{width:40%;height:310px;right:29%;bottom:0;border-radius:160px 160px 18px 18px;overflow:hidden;border:1px solid #ffffff35;box-shadow:0 22px 55px #0009;z-index:4}
+.hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.hero-art-note{z-index:5;max-width:205px;left:0;bottom:20px;padding:13px 15px;border:1px solid #ffffff20;border-radius:12px;background:#101014eF;backdrop-filter:blur(12px)}
+.hero-art-note span{font:500 .58rem var(--mo);letter-spacing:.12em;color:var(--ac)}
+.hero-art-note b{display:block;margin-top:6px;font-size:.78rem;line-height:1.45}
+#work .feat{grid-template-columns:1.12fr .88fr;gap:0;overflow:hidden;border:1px solid #ffffff20;border-radius:22px;background:#111115}
+#work .feat .im{position:relative;min-height:580px;background:#17171a;overflow:hidden}
+#work .feat .im:after{content:"CLIENT PROJECT / E-COMMERCE";position:absolute;left:22px;bottom:20px;padding:8px 11px;border:1px solid #ffffff2c;border-radius:99px;background:#111114d9;color:#e7e5df;font:500 .6rem var(--mo);letter-spacing:.12em}
+#work .feat .im img{width:100%;height:100%;min-height:580px;object-fit:cover;object-position:center}
+#work .feat .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,58px)}
+#work .feat .bd{align-self:flex-start}
+.feat-eyebrow{margin:20px 0 0;color:var(--ac);font:500 .66rem var(--mo);letter-spacing:.14em}
+#work .feat .tx h3{margin:12px 0 14px;font-size:clamp(2.8rem,4vw,4.2rem);line-height:.95;letter-spacing:-.055em}
+.feat-lede{font-size:1.12rem;line-height:1.55;color:#f0eee8}
+.feat-description{margin-top:12px;color:#aaa8a2;line-height:1.7;font-size:.92rem}
+.feat-capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:24px 0 8px}
+.feat-capabilities span{display:flex;flex-direction:column;gap:7px;padding:12px 10px;border:1px solid #ffffff20;border-radius:10px;color:var(--ac);font:500 .62rem var(--mo)}
+.feat-capabilities b{color:#f0eee8;font:500 .78rem var(--sa)}
+.feat-capabilities small{color:#96948f;font:400 .65rem/1.45 var(--sa)}
+#work .feat .tx ul{margin:18px 0 22px;padding-left:18px;color:#aaa8a2;font-size:.84rem;line-height:1.8}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:24px}.hero-copy{max-width:760px}.hero-art{justify-self:center;width:min(100%,520px);height:500px}.hero h1{max-width:12ch}.hero-portrait{height:285px}}
+@media(max-width:760px){.hero{padding-top:100px;padding-bottom:48px}.hero .wrap{gap:22px}.hero h1{font-size:clamp(3.2rem,13vw,4.8rem);max-width:10ch}.hero-focus{font-size:.66rem;line-height:1.7}.hero-art{height:410px;width:min(100%,420px)}.hero-device{height:315px;width:42%;padding:6px}.hero-portrait{height:225px;width:40%;right:29%}.hero-art-note{max-width:165px;bottom:4px;padding:10px 12px}.hero-art-note b{font-size:.7rem}#work .feat{grid-template-columns:1fr}#work .feat .im,#work .feat .im img{min-height:360px;height:360px}#work .feat .tx{padding:26px 22px}.feat-capabilities{gap:6px}.feat-capabilities span{padding:10px 7px}.feat-capabilities small{font-size:.6rem}}
+@media(max-width:390px){.hero-art{height:360px}.hero-device{height:270px}.hero-portrait{height:190px}.hero-focus{gap:6px}}
+@media(prefers-reduced-motion:reduce){.hero-device,.hero-portrait{transition:none;transform:none}}
 </style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kiran | Business Analyst & UI/UX Designer"><meta name="twitter:description" content="Business Analyst and UI/UX designer in Bangalore. Clear requirements, considered interfaces, products that ship. Available for hybrid BA and design roles and freelance projects."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"></head><body>
 <div id="bar"></div><div id="sp"></div><div id="pv" aria-hidden="true"></div>
 <a class="skip" href="#main-content">Skip to content</a><nav id="nv" aria-label="Primary navigation"><div class="wrap"><a class="logo" href="#top" aria-label="Kiran, home">Kiran</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button><div class="links" id="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="Kiran-Mamadapur-Resume.pdf" download="Kiran-Mamadapur-Resume.pdf" type="application/pdf">Resume</a><a class="btn p" style="padding:11px 22px" href="#contact" data-m>Let's talk</a></div></div></nav>
@@ -250,8 +289,9 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <header class="hero"><canvas class="fx" aria-hidden="true"></canvas><div class="grid3d" aria-hidden="true"></div><div class="wrap">
 <div class="hero-copy"><div class="eb fd"><i></i>Available for Business Analyst &amp; UI/UX roles &nbsp;·&nbsp; Bangalore &nbsp;·&nbsp; Open to relocation</div>
 <p class="hero-kicker fd" style="--d:2">BUSINESS ANALYSIS <span>×</span> PRODUCT DESIGN <span>×</span> DELIVERY</p>
-<h1>From business need to <em>product that works.</em></h1>
-<p class="sub fd" style="--d:5">I'm Kiran — an IBM Certified Business Analyst and UI/UX designer. I turn business goals into clear requirements, map the experience, design the interface and can take the product through to implementation.</p>
+<h1>I design digital products that <em>solve real problems.</em></h1>
+<p class="sub fd" style="--d:5">I'm Kiran — a Business Analyst and UI/UX designer who connects business goals, user needs and usable interfaces. I shape the problem, define the requirements, design the experience and help bring the product to life.</p>
+<p class="hero-focus fd" style="--d:6"><span>01</span> Requirements &amp; product thinking <i></i><span>02</span> UX flows &amp; interface design <i></i><span>03</span> Build &amp; delivery</p>
 <div class="cta fd" style="--d:6"><a class="btn p" href="#work" data-m>Explore case studies</a><a class="btn" href="Kiran-Mamadapur-Resume.pdf" download="Kiran-Mamadapur-Resume.pdf" type="application/pdf" data-m>Download resume</a></div>
 <div class="hero-capabilities fd" style="--d:7" aria-label="Core capabilities"><span>BRD · FRD · RTM</span><span>User flows · Wireframes</span><span>Figma · React · SQL</span></div></div>
 <div class="hero-art fd" style="--d:4" id="pt" aria-label="Selected product interface designs and portrait">
@@ -296,8 +336,9 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <div class="lb">Selected work</div><h2 class="h2 rv">Real builds, <em>honestly labelled.</em></h2>
 <p class="work-count">Seven projects: one live client build and six clearly labelled analysis and product-design case studies.</p>
 <article class="feat rv" id="case-offgrid"><div class="im"><img src="assets/covers/offgrid.webp" alt="THE OFF GRID storefront preview" loading="lazy" width="900" height="700"></div>
-<div class="tx"><span class="bd">Live client project</span><h3>THE OFF GRID</h3><p>A D2C clothing brand needed more than a template. I turned its goals into requirements, designed the experience in Figma, then built the website and mobile app.</p>
-<ul><li>PIN-code delivery estimator, filters and Quick View</li><li>Returns, gift cards and abandoned-cart recovery</li><li>Admin secured with two-factor login and audit logs</li></ul>
+<div class="tx"><span class="bd">01 / PAID CLIENT BUILD</span><p class="feat-eyebrow">E-COMMERCE · WEB + MOBILE</p><h3>THE OFF GRID</h3><p class="feat-lede">A complete shopping experience, shaped from business requirements through UX design and implementation.</p><p class="feat-description">I translated the brand's goals into a storefront and mobile app, balancing product discovery, purchase confidence and operational needs.</p>
+<div class="feat-capabilities"><span>01 <b>Discover</b><small>Business goals &amp; requirements</small></span><span>02 <b>Design</b><small>Flows &amp; interface system</small></span><span>03 <b>Deliver</b><small>Website &amp; mobile app</small></span></div>
+<ul><li>Product discovery with filters and Quick View</li><li>PIN-code delivery estimator and post-purchase flows</li><li>Admin security with two-factor login and audit logs</li></ul>
 <div class="cta"><a class="btn p" href="https://the-off-grid-neon.vercel.app/" target="_blank" rel="noopener" data-m>Visit live store</a><a class="btn" href="work/the-off-grid.html" data-m>Read the story</a></div></div></article>
 
 <div class="shots" aria-label="Real screens from the live THE OFF GRID store"><figure><img src="assets/screenshots/offgrid-1.webp" alt="THE OFF GRID home screen on mobile" loading="lazy" width="640" height="1226"><figcaption>Home and hero</figcaption></figure><figure><img src="assets/screenshots/offgrid-2.webp" alt="THE OFF GRID shop page with filters and product cards" loading="lazy" width="640" height="1315"><figcaption>Shop with filters and Quick View</figcaption></figure><figure><img src="assets/screenshots/offgrid-3.webp" alt="THE OFF GRID footer with shop, account and support links" loading="lazy" width="640" height="1226"><figcaption>Account, support and policies</figcaption></figure></div>
