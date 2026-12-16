@@ -282,6 +282,38 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media(max-width:760px){.hero{padding-top:100px;padding-bottom:48px}.hero .wrap{gap:22px}.hero h1{font-size:clamp(3.2rem,13vw,4.8rem);max-width:10ch}.hero-focus{font-size:.66rem;line-height:1.7}.hero-art{height:410px;width:min(100%,420px)}.hero-device{height:315px;width:42%;padding:6px}.hero-portrait{height:225px;width:40%;right:29%}.hero-art-note{max-width:165px;bottom:4px;padding:10px 12px}.hero-art-note b{font-size:.7rem}#work .feat{grid-template-columns:1fr}#work .feat .im,#work .feat .im img{min-height:360px;height:360px}#work .feat .tx{padding:26px 22px}.feat-capabilities{gap:6px}.feat-capabilities span{padding:10px 7px}.feat-capabilities small{font-size:.6rem}}
 @media(max-width:390px){.hero-art{height:360px}.hero-device{height:270px}.hero-portrait{height:190px}.hero-focus{gap:6px}}
 @media(prefers-reduced-motion:reduce){.hero-device,.hero-portrait{transition:none;transform:none}}
+
+/* 2026 editorial hierarchy pass: work leads, decoration supports. */
+.hero .fx,.hero .grid3d{display:none!important}
+.hero{min-height:min(880px,100svh);padding-top:116px;padding-bottom:76px;background:radial-gradient(ellipse at 78% 42%,#d7ff6409,transparent 48%)}
+.hero .wrap{grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,88px);align-items:center}
+.hero-copy{max-width:700px}
+.hero-kicker{letter-spacing:.17em;font-size:.72rem;color:#c9c5ba}
+.hero h1{max-width:11ch;font-size:clamp(3.6rem,7.2vw,7.2rem);line-height:.94;letter-spacing:-.055em}
+.hero h1 em{color:var(--ac)}
+.hero .sub{max-width:43ch;font-size:1.12rem;line-height:1.65;color:#b4b0a6}
+.hero-focus{display:flex;flex-wrap:wrap;gap:10px 16px;color:#e5e1d8;font-size:.84rem}
+.hero-focus span{color:var(--ac);font:500 .7rem var(--sa)}
+.hero-focus i{display:none}
+.hero-art{height:590px;max-width:600px;width:100%;justify-self:end;isolation:isolate}
+.hero-device{border:1px solid #ffffff30;box-shadow:0 34px 80px #0009}
+.hero-device-a{transform:rotate(-7deg);left:4%;top:8%;width:45%}
+.hero-device-b{transform:rotate(7deg);right:3%;top:15%;width:45%}
+.hero-portrait{height:340px;width:44%;right:28%;bottom:5%;border:1px solid #ffffff45;box-shadow:0 30px 70px #000b}
+.hero-art-note{left:0;bottom:0;max-width:230px;background:#151519;border:1px solid var(--ln)}
+.hero-art-note span{color:var(--ac)}
+#work{padding-top:clamp(76px,9vw,120px)}
+#work>.wrap>.h2{max-width:15ch}
+#work .feat{margin-top:46px;border-radius:18px}
+#work .feat .im{min-height:520px}
+#work .feat .tx{padding:clamp(30px,4.5vw,64px)}
+#work .project-grid{gap:18px}
+#work .project-card{border-radius:16px}
+.sc{padding-top:clamp(70px,9vw,120px)}
+.sc .dev{margin-top:52px}
+.sc .evolution-card{border-radius:18px}
+@media(max-width:980px){.hero{min-height:auto}.hero .wrap{grid-template-columns:1fr;gap:34px}.hero-art{justify-self:center;height:520px;width:min(100%,580px)}.hero-copy{max-width:760px}}
+@media(max-width:640px){.hero{padding-top:104px;padding-bottom:52px}.hero h1{font-size:clamp(3.35rem,13vw,5rem);max-width:10ch}.hero-art{height:390px;width:min(100%,430px)}.hero-portrait{height:220px}.hero-device-a,.hero-device-b{width:43%}#work .feat .im{min-height:350px}.sc{padding-top:60px}}
 </style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kiran | Business Analyst & UI/UX Designer"><meta name="twitter:description" content="Business Analyst and UI/UX designer in Bangalore. Clear requirements, considered interfaces, products that ship. Available for hybrid BA and design roles and freelance projects."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"></head><body>
 <div id="bar"></div><div id="sp"></div><div id="pv" aria-hidden="true"></div>
 <a class="skip" href="#main-content">Skip to content</a><nav id="nv" aria-label="Primary navigation"><div class="wrap"><a class="logo" href="#top" aria-label="Kiran, home">Kiran</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button><div class="links" id="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="Kiran-Mamadapur-Resume.pdf" download="Kiran-Mamadapur-Resume.pdf" type="application/pdf">Resume</a><a class="btn p" style="padding:11px 22px" href="#contact" data-m>Let's talk</a></div></div></nav>
@@ -301,24 +333,6 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <div class="hero-art-note"><span>01 — PRODUCT DESIGN</span><b>From user flow to finished interface.</b></div>
 </div>
 </div></header>
-<div class="mq" aria-hidden="true"><div id="mq"></div></div>
-<div class="proof"><div class="wrap">
-<div class="pf"><b data-to="24" data-s="%">24%</b><span>project-reported efficiency improvement from the Girias CRM roadmap</span></div>
-<div class="pf"><b data-to="6" data-s="+">6+</b><span>project-reported hours saved per user, per week</span></div>
-<div class="pf"><b data-to="7" data-s="">7</b><span>documented projects: one paid client build and six analysis or concept case studies</span></div>
-<div class="pf"><b>IBM</b><span>Certified Professional Business Analyst</span></div>
-<p class="proof-note">Impact figures are project-reported, not independently audited. Proposed or conceptual outcomes are labelled separately from delivered work; concept projects are not presented as live client results.</p>
-</div></div>
-
-<section id="glance" style="padding-top:clamp(60px,8vw,110px)"><div class="wrap">
-<div class="lb">For recruiters</div><h2 class="h2 rv">Hiring? Here is the <em>30-second version.</em></h2>
-<div class="gl rv"><dl><div><dt>Role</dt><dd>Business Analyst / UI/UX Designer<small>Hybrid roles welcome</small></dd></div><div><dt>Availability</dt><dd>Immediate<small>Open to relocation</small></dd></div><div><dt>Based in</dt><dd>Bangalore, India</dd></div><div><dt>Languages</dt><dd>English, Hindi, Kannada</dd></div><div><dt>Education</dt><dd>MBA, IT & Marketing<small>CGPA 8.02</small></dd></div></dl>
-<div class="gr"><div><h4>Business analysis</h4><div class="cp2"><span>BRD</span><span>FRD</span><span>RTM</span><span>BPMN</span><span>User stories</span><span>UAT</span><span>Gap analysis</span><span>Jira</span><span>Agile and Scrum</span></div></div>
-<div><h4>Design and build</h4><div class="cp2"><span>Figma</span><span>Balsamiq</span><span>Wireframing</span><span>Prototyping</span><span>SQL</span><span>Power BI</span><span>React</span><span>Node.js</span></div></div>
-<div><h4>Certifications</h4><ul><li>IBM Certified Professional Business Analyst (2025)</li><li>Business Analysis and Process Management, Coursera (2025)</li><li>Data Modelling with Power BI: Advanced DAX, Coursera (2025)</li><li>Deloitte Australia Data Analytics Job Simulation, Forage (2025)</li></ul></div>
-<div class="cta"><a class="btn p" href="Kiran-Mamadapur-Resume.pdf" download="Kiran-Mamadapur-Resume.pdf" type="application/pdf" data-m>Download resume</a><a class="btn" href="mailto:kiranmamadapurr@gmail.com?subject=Business%20Analyst%20%2F%20UI%2FUX%20opportunity%20%E2%80%94%20Kiran%20Mamadapur&body=Hello%20Kiran%2C%0A%0AI%27m%20contacting%20you%20about%20a%20role%20or%20project.%0A%0ARole%20%2F%20project%3A%20%0ALocation%3A%20%0ACompany%3A%20%0A%0AThank%20you." data-m>Email Kiran</a></div></div></div>
-</div></section>
-
 <section class="sc" id="screens"><div class="wrap">
 <div class="lb">Design showcase</div><h2 class="h2 rv">The screens behind <em>the specs.</em></h2>
 <div class="dev" id="dev">
@@ -355,6 +369,20 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <a class="project-card" id="case-talentbridge" href="work/case-study-details.html#talentbridge"><div class="project-visual"><img src="assets/ui/talentbridge-hifi-1.svg" alt="TalentBridge recruiter dashboard screen concept" loading="lazy" width="360" height="600"><span>HIGH-FIDELITY UI · CONCEPT</span></div><span class="project-top"><small>05 / HR TECHNOLOGY</small><b>Independent concept</b></span><h3>TalentBridge</h3><p class="project-problem">How might recruiters see candidate progress, coordinate interviews and review weekly activity?</p><div class="project-signals"><span>Workflow design</span><span>Dashboard UX</span><span>Reporting</span></div><p class="project-proof"><strong>Work shown</strong> Candidate pipeline · scheduling flow · status model · reporting concept</p><span class="project-link">Explore case study <i>↗</i></span></a>
 <a class="project-card" id="case-quickbite" href="work/case-study-details.html#quickbite"><div class="project-visual"><img src="assets/ui/quickbite-hifi-1.svg" alt="QuickBite food ordering interface concept" loading="lazy" width="360" height="600"><span>HIGH-FIDELITY UI · CONCEPT</span></div><span class="project-top"><small>06 / FOOD DELIVERY</small><b>Independent concept</b></span><h3>QuickBite</h3><p class="project-problem">How might an ordering experience connect customer, restaurant and rider journeys?</p><div class="project-signals"><span>Service design</span><span>Journey mapping</span><span>KPIs</span></div><p class="project-proof"><strong>Work shown</strong> Multi-sided journeys · order hand-offs · service states · KPI framework</p><span class="project-link">Explore case study <i>↗</i></span></a>
 </div></div></div></div></section>
+
+
+<section class="sc" id="screens"><div class="wrap">
+<div class="lb">Design showcase</div><h2 class="h2 rv">The screens behind <em>the specs.</em></h2>
+<div class="dev" id="dev">
+<div class="pw" data-sp=".05"><div class="ph"><div class="scr im"><img src="assets/screenshots/offgrid-1.webp" alt="THE OFF GRID mobile home screen with the Wear Your Way hero" loading="lazy" width="640" height="1226"></div></div><p class="cp"><b>THE OFF GRID</b>Shipped. Real screenshot of the live store.</p></div>
+<div class="pw" data-sp="-.04"><div class="ph"><div class="scr im"><img src="assets/ui/novabank-hifi-1.svg" alt="NovaBank transfer screen showing a daily limit warning" loading="lazy" width="360" height="600"></div></div><p class="cp"><b>NovaBank</b>Concept. Transfer screen with limit validation.</p></div>
+<div class="pw" data-sp=".06"><div class="ph"><div class="scr im"><img src="assets/ui/medicare-hifi-1.svg" alt="MediCare Plus booking screen with doctor and time slots" loading="lazy" width="360" height="600"></div></div><p class="cp"><b>MediCare Plus</b>Concept. Slot booking with clear availability.</p></div>
+</div>
+<div class="design-evolution" aria-label="Design process comparisons">
+<div class="evolution-heading"><span>DESIGN PROCESS</span><h3>From structure to <em>screen.</em></h3><p>Selected concept work showing how low-fidelity layouts become polished interfaces.</p></div>
+<article class="evolution-card"><div class="evolution-label"><b>NovaBank</b><span>Transfer flow · concept</span></div><div class="evolution-pair"><figure><img src="assets/ui/novabank-lofi-1.svg" alt="NovaBank low-fidelity transfer wireframe" loading="lazy" width="360" height="600"><figcaption>01 / WIREFRAME</figcaption></figure><span class="evolution-arrow" aria-hidden="true">→</span><figure><img src="assets/ui/novabank-hifi-1.svg" alt="NovaBank high-fidelity transfer interface" loading="lazy" width="360" height="600"><figcaption>02 / HIGH-FIDELITY UI</figcaption></figure></div></article>
+<article class="evolution-card"><div class="evolution-label"><b>MediCare Plus</b><span>Appointment booking · concept</span></div><div class="evolution-pair"><figure><img src="assets/ui/medicare-lofi-1.svg" alt="MediCare Plus low-fidelity appointment wireframe" loading="lazy" width="360" height="600"><figcaption>01 / WIREFRAME</figcaption></figure><span class="evolution-arrow" aria-hidden="true">→</span><figure><img src="assets/ui/medicare-hifi-1.svg" alt="MediCare Plus high-fidelity appointment interface" loading="lazy" width="360" height="600"><figcaption>02 / HIGH-FIDELITY UI</figcaption></figure></div></article>
+</div></div></section>
 
 <section id="services" style="padding-top:0"><div class="wrap">
 <div class="lb">Work with me</div><h2 class="h2 rv">One person across the <em>whole brief.</em></h2>
