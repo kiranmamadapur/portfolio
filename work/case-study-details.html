@@ -82,6 +82,34 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .ux-kpi-status strong{color:var(--accent);font-size:.72rem}
 @media(max-width:900px){.ux-screen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ux-screen-grid{grid-template-columns:1fr}.ux-screen-card{padding:10px}.ux-wire-canvas{min-height:320px}.ux-product-screen{min-height:0}}
+
+/* Case-study presentation: visual system, interaction states and responsive design evidence */
+.ds-board{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:14px;margin:22px 0}
+.ds-tokens,.ds-type,.ds-components,.state-board,.responsive-board{min-width:0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.ds-token{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ds-token:last-child{border:0}.ds-swatch{flex:0 0 38px;height:38px;border-radius:10px;background:var(--swatch);border:1px solid #0002}
+.ds-token b,.ds-token code,.ds-token small{display:block}.ds-token b{font-size:.78rem}.ds-token code{font-size:.65rem;color:var(--muted)}.ds-token small{font-size:.62rem;color:var(--muted);line-height:1.4}
+.ds-type>span,.ds-components>span,.state-board-head,.responsive-head{font:600 .61rem var(--sa);letter-spacing:.12em;color:var(--muted)}
+.ds-type h3{font:400 clamp(1.6rem,2.5vw,2.2rem)/1.05 var(--se);margin:28px 0 10px}
+.ds-type p{font-size:.82rem;line-height:1.7;color:var(--muted)}
+.ds-type-meta{display:grid;gap:7px;margin-top:24px}.ds-type-meta b{font-size:.68rem;padding-top:7px;border-top:1px solid var(--line)}
+.ds-components{display:flex;flex-direction:column;gap:15px}.ds-demo-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ds-primary,.ds-secondary{padding:10px 13px;border-radius:8px;font:600 .68rem var(--sa);border:1px solid var(--accent);background:var(--accent);color:#171914}
+.ds-secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.ds-field{padding:10px;border:1px solid var(--line);border-radius:8px;font-size:.72rem}.ds-field small{display:block;font-size:.55rem;color:var(--muted);margin-bottom:5px}.ds-field span{float:right}
+.ds-status{display:flex;align-items:center;gap:8px;padding:10px;border-radius:8px;background:#e9f5e9;color:#245c35;font-size:.68rem}.ds-status i{width:8px;height:8px;border-radius:50%;background:#299b55}
+.interaction-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.state-board-head,.responsive-head{margin-bottom:12px}
+.state-row{display:grid;grid-template-columns:24px 88px 1fr;gap:9px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.state-row>span{font: .62rem var(--sa);color:var(--accent)}.state-row b{font-size:.72rem}.state-row small{font-size:.66rem;line-height:1.5;color:var(--muted)}
+.device-samples{display:flex;align-items:end;gap:10px;min-height:155px;padding:10px 0 16px}
+.device-sample{position:relative;display:flex;flex-direction:column;gap:5px;padding:12px 8px 8px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#25252b,#111115);color:#fff;box-shadow:0 9px 20px #0002}
+.device-sample i{height:5px;border-radius:3px;background:#ffffff28}.device-sample span{font-size:.53rem;line-height:1.4;color:#ddd;margin-top:6px}
+.device-desktop{width:48%;height:112px}.device-tablet{width:28%;height:128px}.device-mobile{width:20%;height:145px;border-radius:14px}
+.responsive-board ul{padding-left:18px;color:var(--muted);font-size:.7rem;line-height:1.7}
+@media(max-width:900px){.ds-board{grid-template-columns:1fr 1fr}.ds-components{grid-column:1/-1}.interaction-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.ds-board{grid-template-columns:1fr}.ds-components{grid-column:auto}.state-row{grid-template-columns:22px 78px 1fr}.device-samples{gap:7px}.device-sample span{font-size:.48rem}}
+
 </style>
 <style>
 :root{--bg:#0A0A0C;--paper:#121216;--ink:#F2EEE6;--muted:#9A968D;--line:#ffffff1c;--accent:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
@@ -171,7 +199,17 @@ p.journey.forEach((x,i)=>{const a=x.split(' — ');flow+='<div class="flow-step"
 let charts='<div class="visual-panel"><div class="artifact-label">KPI DASHBOARD CONCEPT</div><h3>Performance measurement</h3><div class="chart-grid">';
 p.kpis.forEach(k=>{charts+='<div class="chart-card"><b>'+esc(k[0])+'</b><p class="chart-note">'+esc(k[1])+'</p><p class="chart-note">'+esc(k[2])+'</p><div class="ux-kpi-status">Evidence status <strong>'+(p.id==="offgrid"?"Pending live usage":"Illustrative / baseline to validate")+'</strong></div></div>';});
 charts+='</div><p class="chart-note">No fabricated KPI values are plotted. Concept-project baselines and targets require validation.</p></div>';
-return decisionBoard(p)+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>';
+return designSystemPanel(p,palette)+interactionResponsivePanel(p)+decisionBoard(p)+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>';
+}
+function designSystemPanel(p,palette){
+const tokens=[["Brand",palette[0],"Primary navigation and key brand surfaces"],["Accent",palette[1],"Primary action and active emphasis"],["Surface",palette[2],"Cards, forms and content surfaces"],["Ink","#20231f","Primary text on light surfaces"],["Muted","#777b73","Supporting labels and helper text"]];
+const swatches=tokens.map((x,i)=>'<div class="ds-token"><span class="ds-swatch" style="--swatch:'+x[1]+'"></span><div><b>'+esc(x[0])+'</b><code>'+esc(x[1])+'</code><small>'+esc(x[2])+'</small></div></div>').join('');
+return '<section id="visual-system"><div class="eyebrow">03 · VISUAL SYSTEM</div><h2>Design system & interface rules</h2><p class="muted">A compact token and component reference for this project. Values describe the proposed interface direction and should be reconciled with the production design file before hand-off.</p><div class="ds-board"><div class="ds-tokens">'+swatches+'</div><div class="ds-type"><span>TYPE SCALE</span><h3>Make the next step clear.</h3><p>Supporting copy explains context, consequences and recovery without competing with the primary action.</p><div class="ds-type-meta"><b>Heading / 28–32</b><b>Body / 14–16</b><b>Label / 11–12</b></div></div><div class="ds-components"><span>CORE COMPONENTS</span><div class="ds-demo-row"><button type="button" class="ds-primary" tabindex="-1">Primary action</button><button type="button" class="ds-secondary" tabindex="-1">Secondary</button></div><div class="ds-field"><small>FIELD LABEL</small><div>Input value <span>⌄</span></div></div><div class="ds-status"><i></i> Status / success feedback</div></div></div><p class="chart-note">Illustrative design tokens and component samples. Confirm exact values, contrast ratios and component variants in the final design source.</p></section>';
+}
+function interactionResponsivePanel(p){
+const states=[["Default","Ready for input or action."],["Focus","Visible keyboard focus indicator."],["Disabled","Unavailable until prerequisites are met."],["Loading","Progress is communicated; repeat action is prevented."],["Error","Explain the issue and how to recover."],["Success","Confirm completion and show the next step."]];
+const stateHtml=states.map((x,i)=>'<div class="state-row"><span>0'+(i+1)+'</span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></div>').join('');
+return '<section id="visual-interactions"><div class="eyebrow">03 · INTERACTION DESIGN</div><h2>States, feedback & responsive behaviour</h2><p class="muted">Interaction details make the screens usable beyond the ideal path.</p><div class="interaction-layout"><div class="state-board"><div class="state-board-head">COMPONENT STATE SPECIFICATION</div>'+stateHtml+'</div><div class="responsive-board"><div class="responsive-head">RESPONSIVE LAYOUT INTENT</div><div class="device-samples"><div class="device-sample device-desktop"><i></i><i></i><i></i><span>Desktop · expanded navigation and multi-column workspace</span></div><div class="device-sample device-tablet"><i></i><i></i><i></i><span>Tablet · condensed navigation and reflowed content</span></div><div class="device-sample device-mobile"><i></i><i></i><i></i><span>Mobile · stacked content and touch-first actions</span></div></div><ul><li>Preserve task order and key information at every width.</li><li>Keep forms, tables and diagrams readable without clipping.</li><li>Use visible focus, clear labels and recovery guidance.</li></ul></div></div><p class="chart-note">Responsive rules and state behaviours are design specifications; validate them across real devices and assistive technologies.</p></section>';
 }
 function decisionBoard(p){
 const cards=p.decisions.map((decision,i)=>'<article class="decision-card"><span>DECISION 0'+(i+1)+'</span><p>'+esc(decision)+'</p><small>BA / UX rationale</small></article>').join('');
