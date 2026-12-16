@@ -125,6 +125,28 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 /* Clearer positioning in the first screen: role, value and proof of capabilities. */
 .hero-copy{max-width:760px}.hero-kicker{margin:0 0 16px;color:var(--ac);font-size:.76rem;font-weight:700;letter-spacing:.16em}.hero-kicker span{color:var(--mu);padding:0 5px}.hero h1{max-width:13ch;line-height:.99;letter-spacing:-.045em}.hero .sub{max-width:54ch;line-height:1.65}.hero-capabilities{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.hero-capabilities span{border:1px solid var(--ln);border-radius:99px;padding:7px 11px;color:var(--mu);font-size:.78rem}.tag{max-width:230px}.tag b{font-size:1.22rem;white-space:nowrap}
 @media(max-width:640px){.hero-kicker{font-size:.66rem;letter-spacing:.12em}.hero h1{max-width:11ch}.hero-capabilities{gap:6px}.hero-capabilities span{font-size:.72rem;padding:6px 9px}.tag{max-width:210px}}
+
+/* Mobile and narrow-tablet hero refinement: keep the introduction close to the navigation
+   and give the portrait a deliberate, centred position instead of a tall empty hero. */
+@media(max-width:760px){
+  .hero{min-height:auto;align-items:flex-start;padding:96px 0 48px}
+  .hero .wrap{grid-template-columns:1fr;gap:34px;align-items:start}
+  .hero-copy{width:100%;max-width:620px}
+  .hero .eb{font-size:.88rem;line-height:1.5;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .hero-kicker{margin-bottom:14px}
+  .hero h1{font-size:clamp(2.8rem,9vw,4.2rem);max-width:12ch}
+  .hero .sub{font-size:1.04rem;max-width:54ch;margin:18px 0 22px}
+  .hero-capabilities{margin-top:18px}
+  .por{justify-self:center;width:min(76%,290px);margin:0 auto 8px}
+  .tag{right:-16px;left:auto;bottom:22px}
+  nav .wrap{position:relative;height:68px}
+  .menu-toggle{display:flex}
+  .links{display:none;position:absolute;top:calc(100% - 2px);left:0;right:0;padding:16px;background:#121216f5;border:1px solid var(--ln);border-radius:18px;box-shadow:0 24px 60px #0009;align-items:stretch;gap:4px;flex-direction:column}
+  .links.open{display:flex}
+  .links a:not(.btn){display:block;padding:12px 8px;border-bottom:1px solid var(--ln)}
+  .links .btn{justify-content:center;margin-top:8px}
+}
+
 </style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kiran | Business Analyst & UI/UX Designer"><meta name="twitter:description" content="Business Analyst and UI/UX designer in Bangalore. Clear requirements, considered interfaces, products that ship. Available for hybrid BA and design roles and freelance projects."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"></head><body>
 <div id="bar"></div><div id="sp"></div><div id="pv" aria-hidden="true"></div>
 <a class="skip" href="#main-content">Skip to content</a><nav id="nv" aria-label="Primary navigation"><div class="wrap"><a class="logo" href="#top" aria-label="Kiran, home">Kiran</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button><div class="links" id="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="Kiran-Mamadapur-Resume.pdf" download="Kiran-Mamadapur-Resume.pdf" type="application/pdf">Resume</a><a class="btn p" style="padding:11px 22px" href="#contact" data-m>Let's talk</a></div></div></nav>
