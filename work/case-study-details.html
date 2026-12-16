@@ -151,6 +151,40 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:760px){.rationale-grid{grid-template-columns:1fr}.rationale-item{padding:14px}}
 @media(prefers-reduced-motion:reduce){.ux-screen-card,.product-screen-card,.ux-wire-canvas,.ux-product-screen{transition:none}.ux-screen-card:hover,.product-screen-card:hover{transform:none}}
 
+
+/* Editorial case-study layout: clearer hierarchy, pacing and reading rhythm */
+.editorial-hero{padding-top:clamp(58px,9vw,112px);padding-bottom:32px}
+.hero-kicker{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero-index,.hero-scroll-cue,.section-index,.toc a span{font:10px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted)}
+.editorial-hero h1{max-width:1000px;margin:24px 0 12px;font-size:clamp(54px,10vw,112px);line-height:.91;letter-spacing:-.065em}
+.hero-subtitle{font-size:clamp(17px,2vw,22px);max-width:780px;color:var(--muted)}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:28px;margin:34px 0 30px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-summary{max-width:560px;font-size:16px;line-height:1.75;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.hero-tags .tag{margin:0}
+.editorial-hero .meta{margin:0}
+.hero-scroll-cue{display:flex;align-items:center;gap:12px;margin-top:30px}
+.hero-scroll-cue i{display:block;width:48px;height:1px;background:var(--accent)}
+.editorial-layout{grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-top:18px}
+.toc-heading{padding:4px 10px 13px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.toc-heading b{display:block;font:400 19px var(--se);margin-top:5px;color:var(--ink)}
+.editorial-layout .toc a{display:grid;grid-template-columns:25px minmax(0,1fr);gap:8px;align-items:start;font-size:11px;border:0;margin:2px 0}
+.editorial-layout .toc a span{font-size:9px;padding-top:3px}
+.editorial-layout .toc a:hover{transform:translateX(4px);background:var(--bg)}
+.chapter-marker{display:flex;align-items:center;gap:16px;padding:34px 0 12px;border-bottom:1px solid var(--ink);margin:12px 0 6px}
+.chapter-marker span{font:10px 'DM Mono',monospace;letter-spacing:.13em;color:var(--accent);white-space:nowrap}
+.chapter-marker b{font:400 clamp(20px,2.6vw,29px) var(--se);letter-spacing:-.02em}
+.case-section{padding:30px 0 42px!important;border-bottom:1px solid var(--line)}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.case-section>h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.035em;margin:9px 0 22px;max-width:780px}
+.section-content{max-width:940px}
+.section-content>p:first-child{font-size:16px;line-height:1.85}
+.section-content .visual-panel,.section-content .screen-showcase{margin-top:24px;margin-bottom:24px}
+.section-content .grid{gap:14px}
+.section-content .card{box-shadow:none}
+@media(max-width:800px){.editorial-layout{grid-template-columns:1fr}.editorial-layout .toc{position:relative;top:auto;display:block;max-height:240px;overflow:auto}.editorial-layout .toc a{display:inline-grid;min-width:46%;vertical-align:top}.hero-bottom{align-items:start;flex-direction:column}.hero-tags{justify-content:flex-start}}
+@media(max-width:560px){.hero-kicker{align-items:start;flex-direction:column;gap:8px}.editorial-hero h1{font-size:clamp(48px,14vw,72px)}.hero-bottom{margin:24px 0}.editorial-hero .meta{grid-template-columns:1fr 1fr}.chapter-marker{gap:9px}.chapter-marker b{font-size:21px}.case-section{padding:24px 0 32px!important}.case-section>h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.editorial-layout .toc a{transition:none}}
 </style>
 <style>
 :root{--bg:#0A0A0C;--paper:#121216;--ink:#F2EEE6;--muted:#9A968D;--line:#ffffff1c;--accent:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
@@ -330,9 +364,14 @@ const ordered=[
 ["04 · Validate","Results and expected outcomes",'<p>'+esc(p.delivery)+'</p><p class="muted">'+(p.id==="offgrid"?"Commercial outcomes remain pending measurement after sufficient live usage.":"Baselines and targets are illustrative assumptions; no measured business result is claimed.")+'</p>']
 ];
 sections.splice(0,sections.length,...ordered);
-const nav=sections.map((s,i)=>'<a href="#s'+i+'">'+esc(s[1])+'</a>').join('');
-const body=sections.map((s,i)=>'<section id="s'+i+'"><div class="eyebrow">'+esc(s[0])+'</div><h2>'+esc(s[1])+'</h2>'+s[2]+'</section>').join('');
-document.getElementById("app").innerHTML='<div class="hero"><div class="eyebrow">FULL BUSINESS ANALYSIS + UX CASE STUDY</div><h1>'+esc(p.name)+'</h1><p>'+esc(p.subtitle)+'</p><div>'+['Business problem','BRD / FRD','User stories','RTM','UAT','KPIs'].map(x=>'<span class="tag">'+x+'</span>').join('')+'</div><div class="meta">'+[['Role',p.role],['Duration',p.duration],['Project type',p.type],['Tools',p.tools]].map(x=>'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div></div><div class="layout"><nav class="toc">'+nav+'</nav><main>'+body+''+(()=>{const i=order.indexOf(p.id),pv=order[(i+order.length-1)%order.length],nx=order[(i+1)%order.length];return '<div class="pn"><a href="#'+pv+'"><small>Previous project</small><b>'+esc(projects[pv].name)+'</b></a><a href="#'+nx+'"><small>Next project</small><b>'+esc(projects[nx].name)+'</b></a></div>'})()+'</main></div>';
+const phases=["01 · Discover","02 · Define","03 · Design","04 · Validate"];
+const phaseTitles={"01 · Discover":"Understand the problem","02 · Define":"Turn needs into requirements","03 · Design":"Shape the experience","04 · Validate":"Prove and improve"};
+const nav=sections.map((s,i)=>'<a href="#s'+i+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+esc(s[1])+'</a>').join('');
+let lastPhase="";
+const body=sections.map((s,i)=>{const phase=s[0],chapter=phase!==lastPhase?(lastPhase=phase,'<div class="chapter-marker"><span>'+esc(phase)+'</span><b>'+esc(phaseTitles[phase]||phase)+'</b></div>'):"";return chapter+'<section class="case-section" id="s'+i+'"><div class="section-heading"><div class="eyebrow">'+esc(s[0])+'</div><span class="section-index">'+String(i+1).padStart(2,"0")+' / '+String(sections.length).padStart(2,"0")+'</span></div><h2>'+esc(s[1])+'</h2><div class="section-content">'+s[2]+'</div></section>'}).join('');
+const projectKind=p.type.includes("Real paid client")?"CLIENT ENGAGEMENT":"INDEPENDENT CONCEPT";
+const summary=p.type.includes("Real paid client")?"A delivered product experience, documented from requirements through implementation.":"A scenario-led product concept demonstrating analysis, interaction design and validation planning.";
+document.getElementById("app").innerHTML='<div class="hero editorial-hero"><div class="hero-kicker"><span class="eyebrow">CASE FILE / '+esc(projectKind)+'</span><span class="hero-index">BA × PRODUCT DESIGN</span></div><h1>'+esc(p.name)+'</h1><p class="hero-subtitle">'+esc(p.subtitle)+'</p><div class="hero-bottom"><p class="hero-summary">'+esc(summary)+'</p><div class="hero-tags">'+['Discovery','Requirements','User experience','Delivery'].map(x=>'<span class="tag">'+x+'</span>').join('')+'</div></div><div class="meta">'+[['My role',p.role],['Timeline',p.duration],['Engagement',p.type],['Toolkit',p.tools]].map(x=>'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div><div class="hero-scroll-cue"><span>SCROLL TO EXPLORE</span><i></i></div></div><div class="layout editorial-layout"><nav class="toc"><div class="toc-heading"><span class="eyebrow">CONTENTS</span><b>Case study index</b></div>'+nav+'</nav><main class="case-main">'+body+''+(()=>{const i=order.indexOf(p.id),pv=order[(i+order.length-1)%order.length],nx=order[(i+1)%order.length];return '<div class="pn"><a href="#'+pv+'"><small>Previous project</small><b>'+esc(projects[pv].name)+'</b></a><a href="#'+nx+'"><small>Next project</small><b>'+esc(projects[nx].name)+'</b></a></div>'})()+'</main></div>';
 }
 render(location.hash.slice(1)||"offgrid");addEventListener("hashchange",()=>{render(location.hash.slice(1)||"offgrid");scrollTo(0,0)});addEventListener("scroll",()=>{const h=document.documentElement;document.getElementById("bar").style.transform="scaleX("+h.scrollTop/(h.scrollHeight-innerHeight||1)+")"},{passive:true});
 </script></body></html>
