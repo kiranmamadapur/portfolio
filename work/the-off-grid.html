@@ -28,9 +28,12 @@ section{padding:clamp(56px,8vw,100px) 0;border-top:1px solid var(--ln)}h2{font-s
 footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.95rem}
 @media(max-width:860px){.meta,.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr;gap:20px}.meta div{border-bottom:1px solid var(--ln)}}@media(max-width:560px){nav div a:not(.bt){display:none}.meta,.grid{grid-template-columns:1fr}.dec div{grid-template-columns:44px 1fr;gap:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style></head><body>
+
+.benchmark-label{margin:28px 0 12px;color:var(--green);font:600 .76rem var(--sa);letter-spacing:.12em}.benchmark-wrap{overflow-x:auto;border:1px solid var(--ln);border-radius:16px;background:var(--s)}.benchmark{width:100%;border-collapse:collapse;min-width:620px;text-align:left}.benchmark th,.benchmark td{padding:16px 18px;border-bottom:1px solid var(--ln);vertical-align:top}.benchmark th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:600}.benchmark td{font-size:.95rem;color:var(--tx)}.benchmark td:first-child{font-weight:600;color:var(--ac);white-space:nowrap}.benchmark tr:last-child td{border-bottom:0}.benchmark-note{font-size:.86rem;color:var(--mu);margin-top:12px}
+@media(max-width:640px){.benchmark th,.benchmark td{padding:13px 14px;font-size:.86rem}}
+ .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ac);color:#0A0A0C;padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip-link:focus{top:12px}</style><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style></head><body><a class="skip-link" href="#main-content">Skip to content</a>
 <nav><div class="wrap"><a class="logo" href="../index.html">Kiran <span>Mamadapur</span></a><div><a href="../index.html#work">All projects</a><a href="case-study-details.html#offgrid">Full documentation</a><a class="bt" style="margin-left:22px;padding:10px 20px" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Let's talk</a></div></div></nav>
-<main>
+<main id="main-content" tabindex="-1">
 <header class="hero"><div class="wrap"><div class="lb">Live client project · Mar 2026 to now</div>
 <h1>THE OFF GRID. <em>From idea to a live store and app.</em></h1>
 <p class="sub">A D2C clothing brand needed to sell online with trust. I wrote the requirements, designed the experience, built the store and the mobile app, and helped shape the brand itself.</p>
@@ -41,7 +44,17 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.
 <div><p>The brand is an Indian D2C clothing label owned by the brand's owner, my client. A template shop would have sold clothes, but it would not have answered the questions an online shopper has before paying: will it fit, how soon will it arrive, can I return it.</p><p>My job was to turn those shopper concerns and the owner's business goals into requirements, then into screens, and then into software that runs.</p></div></div></section>
 
 <section><div class="wrap two"><div><div class="lb">Starting with research</div><h2>What the market already does well.</h2></div>
-<div><p>Before designing anything I benchmarked four established brands: Snitch, Nobero, Wrogn and Rare Rabbit. I looked at how each handles browsing, product pages, filters and checkout, and listed what shoppers in this category now expect.</p><p>That benchmark became the requirements: the features below are traced back to gaps or expectations I found, not added because they were easy to build.</p></div></div></section>
+<div><p>Before designing anything I benchmarked four established brands: Snitch, Nobero, Wrogn and Rare Rabbit. I looked at how each handles browsing, product pages, filters and checkout, and listed what shoppers in this category now expect.</p><p>That benchmark became the requirements: the features below are traced back to gaps or expectations I found, not added because they were easy to build.</p>
+<p class="benchmark-label">BENCHMARK SYNTHESIS · QUALITATIVE REVIEW</p>
+<div class="benchmark-wrap" role="region" aria-label="Benchmark findings mapped to product decisions" tabindex="0">
+<table class="benchmark"><thead><tr><th>Review lens</th><th>Shopper question</th><th>Requirement response</th></tr></thead><tbody>
+<tr><td>Product discovery</td><td>Can I find relevant products quickly?</td><td>Category browsing, filters and Quick View.</td></tr>
+<tr><td>Fit confidence</td><td>Can I understand the available fit and size?</td><td>Size and fit filters, clear variant selection.</td></tr>
+<tr><td>Delivery confidence</td><td>Can this reach my PIN code?</td><td>PIN-code delivery estimator on the product journey.</td></tr>
+<tr><td>Out-of-stock recovery</td><td>What can I do if my choice is unavailable?</td><td>Notify Me waitlist for sold-out items.</td></tr>
+<tr><td>Purchase confidence</td><td>Can I understand what happens after purchase?</td><td>Visible support, return and exchange information.</td></tr>
+</tbody></table></div>
+<p class="benchmark-note">This is a synthesis of the review dimensions and resulting product decisions, not a scored ranking of the four brands. No competitor feature scores or conversion claims are implied.</p></div></div></section>
 
 <section><div class="wrap"><div class="lb">Decisions and trade-offs</div><h2>Choices I made, and why.</h2>
 <div class="dec">
