@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE OFF GRID: from idea to a live store and app | Kiran Mamadapur</title>
+<meta name="description" content="How I took THE OFF GRID, a D2C clothing brand, from benchmarking and requirements to a live store and mobile app, with the decisions and trade-offs along the way.">
+<link rel="canonical" href="https://kiranmamadapur.github.io/portfolio/work/the-off-grid.html">
+<meta property="og:title" content="THE OFF GRID: a live D2C store and app"><meta property="og:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png">
+<meta name="theme-color" content="#0A0A0C"><link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0C;--s:#121216;--ln:#ffffff1c;--tx:#F2EEE6;--mu:#9A968D;--ac:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth}body{background:var(--bg);color:var(--tx);font:400 1.0625rem/1.75 var(--sa);-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 420px at 85% 0,#d7ff6414,transparent 70%)}
+a{color:inherit}img{max-width:100%;display:block}:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}::selection{background:var(--ac);color:#0A0A0C}
+.wrap{width:min(1080px,calc(100% - 48px));margin-inline:auto}h1,h2,h3{font-family:var(--se);font-weight:400;letter-spacing:-.02em;line-height:1.04}em{font-style:italic;color:var(--ac)}
+nav{position:sticky;top:0;z-index:50;background:#0a0a0cd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}nav .wrap{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font:400 1.5rem var(--se);text-decoration:none}.logo span{color:var(--mu)}nav div a{text-decoration:none;color:var(--mu);margin-left:22px;font-size:.95rem}nav div a:hover{color:var(--tx)}
+.bt{display:inline-block;padding:13px 26px;border-radius:99px;background:var(--ac);color:#0A0A0C!important;font-weight:600;text-decoration:none;transition:transform .25s}.bt:hover{transform:translateY(-3px)}.bt.g{background:none;color:var(--tx)!important;border:1px solid var(--ln)}
+.hero{padding:clamp(70px,10vw,140px) 0 50px}.lb{color:var(--ac);font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+h1{font-size:clamp(3rem,8vw,6.8rem)}.sub{font-size:1.3rem;color:var(--mu);max-width:46ch;margin:26px 0 34px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ln);border-radius:22px;overflow:hidden;background:var(--s)}.meta div{padding:22px 24px;border-right:1px solid var(--ln)}.meta div:last-child{border:0}.meta small{color:var(--mu);display:block;font-size:.82rem}.meta b{font-weight:500}
+section{padding:clamp(56px,8vw,100px) 0;border-top:1px solid var(--ln)}h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin-bottom:22px;max-width:18ch}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}.two p+p{margin-top:16px}p{color:#cfcabf}.mu{color:var(--mu)}
+.dec{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--ln)}.dec div{display:grid;grid-template-columns:70px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--ln)}.dec i{font:italic 400 1.6rem var(--se);color:var(--ac)}.dec h3{font-size:1.7rem;margin-bottom:6px}
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:12px}.shots figure{flex:none;scroll-snap-align:start}.shots img{height:min(560px,76vw);width:auto;border-radius:22px;border:1px solid var(--ln)}.shots figcaption{color:var(--mu);font-size:.9rem;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.grid div{padding:26px;border:1px solid var(--ln);border-radius:20px;background:var(--s)}.grid h3{font-size:1.5rem;margin-bottom:8px}.grid p{font-size:.98rem;color:var(--mu)}
+.st{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.st span{padding:7px 14px;border:1px solid var(--ln);border-radius:99px;font-size:.92rem;color:var(--mu)}
+.end{text-align:center}.end h2{margin-inline:auto;max-width:14ch}.end .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.95rem}
+@media(max-width:860px){.meta,.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr;gap:20px}.meta div{border-bottom:1px solid var(--ln)}}@media(max-width:560px){nav div a:not(.bt){display:none}.meta,.grid{grid-template-columns:1fr}.dec div{grid-template-columns:44px 1fr;gap:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style></head><body>
+<nav><div class="wrap"><a class="logo" href="../index.html">Kiran <span>Mamadapur</span></a><div><a href="../index.html#work">All projects</a><a href="case-study-details.html#offgrid">Full documentation</a><a class="bt" style="margin-left:22px;padding:10px 20px" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Let's talk</a></div></div></nav>
+<main>
+<header class="hero"><div class="wrap"><div class="lb">Live client project · Mar 2026 to now</div>
+<h1>THE OFF GRID. <em>From idea to a live store and app.</em></h1>
+<p class="sub">A D2C clothing brand needed to sell online with trust. I wrote the requirements, designed the experience, built the store and the mobile app, and helped shape the brand itself.</p>
+<div class="meta"><div><small>My role</small><b>Business analyst, UX designer and developer</b></div><div><small>Engagement</small><b>Paid freelance, for the brand owner</b></div><div><small>Platforms</small><b>Website and mobile app</b></div><div><small>Status</small><b>Live, in advanced development</b></div></div>
+<div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px"><a class="bt" href="https://the-off-grid-neon.vercel.app/" target="_blank" rel="noopener">Visit the live store</a><a class="bt g" href="case-study-details.html#offgrid">Read the full BRD and documentation</a></div></div></header>
+
+<section><div class="wrap two"><div><div class="lb">The brief</div><h2>More than a template store.</h2></div>
+<div><p>The brand is an Indian D2C clothing label owned by the brand's owner, my client. A template shop would have sold clothes, but it would not have answered the questions an online shopper has before paying: will it fit, how soon will it arrive, can I return it.</p><p>My job was to turn those shopper concerns and the owner's business goals into requirements, then into screens, and then into software that runs.</p></div></div></section>
+
+<section><div class="wrap two"><div><div class="lb">Starting with research</div><h2>What the market already does well.</h2></div>
+<div><p>Before designing anything I benchmarked four established brands: Snitch, Nobero, Wrogn and Rare Rabbit. I looked at how each handles browsing, product pages, filters and checkout, and listed what shoppers in this category now expect.</p><p>That benchmark became the requirements: the features below are traced back to gaps or expectations I found, not added because they were easy to build.</p></div></div></section>
+
+<section><div class="wrap"><div class="lb">Decisions and trade-offs</div><h2>Choices I made, and why.</h2>
+<div class="dec">
+<div><i>01</i><span><h3>An abstract mark over literal imagery</h3><p>For the brand identity I chose an abstract monogram instead of a literal clothing graphic, because it ages better and can carry the brand as it grows. I built a full SVG system around it: lockups, monochrome versions and a hangtag mock.</p></span></div>
+<div><i>02</i><span><h3>Answer doubts before checkout</h3><p>I designed a PIN-code delivery estimator, size and fit filters, Quick View, and a Notify Me waitlist for sold-out items, so shoppers get answers on the product page instead of abandoning at checkout.</p></span></div>
+<div><i>03</i><span><h3>One API for web and mobile</h3><p>The website (React and Vite) and the mobile app (React Native with Expo) share one Node.js, Express and PostgreSQL backend. That kept the rules for pricing, stock and orders in one place.</p></span></div>
+<div><i>04</i><span><h3>Security built in, not added later</h3><p>The admin area uses two-factor login (TOTP), rate limiting, content-security headers, upload validation, input sanitisation and audit logging, because the admin can change prices and orders.</p></span></div>
+<div><i>05</i><span><h3>Deliberately deferring some work</h3><p>I postponed a refresh-token authentication redesign on purpose, and left courier integration and GST invoicing until the brand has the accounts they need. Shipping a working store first mattered more than finishing every item.</p></span></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="lb">The product</div><h2>Real screens from the live store.</h2>
+<div class="shots"><figure><img src="../assets/screenshots/offgrid-1.webp" alt="THE OFF GRID mobile home screen" loading="lazy" width="640" height="1226"><figcaption>Home and hero</figcaption></figure><figure><img src="../assets/screenshots/offgrid-2.webp" alt="THE OFF GRID shop with filters and product cards" loading="lazy" width="640" height="1315"><figcaption>Shop with filters and Quick View</figcaption></figure><figure><img src="../assets/screenshots/offgrid-3.webp" alt="THE OFF GRID account, support and policy links" loading="lazy" width="640" height="1226"><figcaption>Account, support and policies</figcaption></figure></div>
+<div class="grid"><div><h3>Shopping</h3><p>Quick View, colour and fit filters, related and recently viewed products, reviews, coupons, loyalty points and a referral programme.</p></div><div><h3>After the sale</h3><p>Real authentication, cart, checkout and orders, plus returns and exchanges, gift cards and abandoned-cart recovery.</p></div><div><h3>Running the business</h3><p>An admin with SKU-level inventory, analytics and audit logs, and an installable web app (PWA) with structured data for search.</p></div></div>
+<div class="st"><span>React and Vite</span><span>React Native (Expo)</span><span>Node.js and Express</span><span>PostgreSQL</span><span>Vercel</span><span>Render</span><span>Figma</span></div></div></section>
+
+<section><div class="wrap two"><div><div class="lb">Quality</div><h2>When things broke, I fixed the cause.</h2></div>
+<div><p>During hardening I audited the codebase and fixed real faults: carts that multiplied item quantities on page load, a server crash caused by a mis-exported route, a hard-coded product list that bypassed the database, and product pages that opened scrolled to the bottom.</p><p>I also added an error boundary so a crash shows a safe fallback instead of a blank page.</p></div></div></section>
+
+<section><div class="wrap two"><div><div class="lb">What is next</div><h2>An honest status.</h2></div>
+<div><p>The store is live and in advanced development. Still to do: real courier and shipment-tracking integration, GST invoicing, and lower-priority community features such as user-generated content and loyalty tiers.</p><p class="mu">Results such as orders, load speed and customer feedback will be added here once the brand has enough live data to report honestly.</p></div></div></section>
+
+<section class="end"><div class="wrap"><div class="lb">Work with me</div><h2>Need a store like this <em>built end to end?</em></h2><div class="cta"><a class="bt" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Start a conversation</a><a class="bt g" href="../index.html#work">See more projects</a></div></div></section>
+</main>
+<footer><div class="wrap">&copy; <span id="y">2026</span> Kiran Mamadapur · Bangalore, India</div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body></html>

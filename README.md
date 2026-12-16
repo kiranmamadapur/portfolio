@@ -17,6 +17,8 @@ Business Analyst with UI/UX design skills. I turn business requirements into cle
 | Project | Type |
 |---|---|
 | **THE OFF GRID** | Flagship. Website and mobile app for a D2C clothing brand (paid freelance work for the brand owner). [Live store](https://the-off-grid-neon.vercel.app/) |
+| HealthFirst Care | Healthcare patient-journey case study (projected 30% wait-time reduction, not a measured result) |
+| Retail CRM | Customer-insight analysis case study |
 | UrbanThread | Independent / simulated case study |
 | MediCare Plus | Independent / simulated case study |
 | NovaBank | Independent / simulated case study |
