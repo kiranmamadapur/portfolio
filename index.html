@@ -5,7 +5,7 @@
 <meta name="description" content="Kiran connects business analysis, product thinking and thoughtful interface design to create digital products that solve real problems.">
 <link rel="canonical" href="https://kiranmamadapur.github.io/portfolio/">
 <meta property="og:title" content="Kiran — Business Analyst & UI/UX Designer"><meta property="og:description" content="Clear requirements. Considered interfaces. Products that work."><meta property="og:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png">
-<meta name="theme-color" content="#f5f7fa">
+<meta name="theme-color" content="#f4f1e9">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -459,9 +459,27 @@ body:before{display:none}
 @media(max-width:380px){.brutal-stage{height:370px}.brutal-float-one{width:145px;height:118px}.brutal-float-two{width:140px;height:116px}.brutal-float-three{width:142px;height:116px}.brutal-portrait-wrap{height:72%}.brutal-copy h1{font-size:56px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.brutal-float,.project,.skill,.process{transition:none!important}.brutal-stage{transition:none!important}}
 
+
+/* ACCESSIBILITY + RESPONSIVE NAVIGATION POLISH */
+.skip-link{position:fixed;z-index:1000;top:10px;left:10px;padding:12px 16px;background:var(--brutal-ink);color:#fff;border:2px solid var(--brutal-red);font:800 12px 'Manrope',sans-serif;transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--brutal-blue);outline-offset:4px}
+.home-anchor{position:absolute;top:0;scroll-margin-top:90px}
+.menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:42px;height:42px;border:2px solid var(--brutal-ink);background:var(--brutal-white);box-shadow:3px 3px 0 var(--brutal-ink);cursor:pointer}
+.menu-toggle span{display:block;width:17px;height:2px;background:var(--brutal-ink);transition:transform .2s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:650px){
+ .nav{position:relative;justify-content:space-between}
+ .menu-toggle{display:flex}
+ .navlinks{display:none;position:absolute;top:calc(100% + 2px);left:0;right:0;padding:14px;background:var(--brutal-paper);border:2px solid var(--brutal-ink);box-shadow:6px 6px 0 var(--brutal-ink);flex-direction:column;align-items:stretch;gap:0;z-index:90}
+ .navlinks.is-open{display:flex}
+ .navlinks a,.navlinks a:not(.nav-cta){display:block;padding:13px 10px;border-bottom:1px solid #17171724;font:900 11px 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+ .navlinks a:last-child{border:2px solid var(--brutal-ink);margin-top:10px;text-align:center}
+}
 </style></head><body>
-<header class="topbar" id="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="Kiran home">Kiran</a><nav class="navlinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#work">Projects</a><a href="#work">Case Studies</a><a href="#about">Skills</a><a href="#contact" class="nav-cta">Let’s Talk ↗</a></nav></div></header>
-<main id="home">
+<a class="skip-link" href="#main-content">Skip to content</a><header class="topbar" id="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="Kiran home">Kiran</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span></button><nav class="navlinks" id="primary-navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#work">Selected Work</a><a href="#about">About &amp; Skills</a><a href="#experience">Experience</a><a href="#contact" class="nav-cta">Let’s Talk ↗</a></nav></div></header>
+<main id="main-content"><div id="home" class="home-anchor" aria-hidden="true"></div>
 <section class="reference-hero brutal-hero" aria-labelledby="hero-title"><div class="wrap brutal-hero-grid">
 <div class="ref-copy brutal-copy"><div class="brutal-kicker"><span class="brutal-dot"></span> AVAILABLE FOR SELECT OPPORTUNITIES <span class="brutal-kicker-index">IND / 2026</span></div>
 <p class="brutal-overline">BUSINESS × PRODUCT × EXPERIENCE</p>
@@ -505,6 +523,17 @@ body:before{display:none}
 </main><footer class="footer"><div class="wrap"><span>© <span id="year">2026</span> Kiran</span><span>Business Analyst · UI/UX Designer · Bangalore, India</span></div></footer>
 <script>
 (()=>{const nav=document.getElementById('top');const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>20);onScroll();window.addEventListener('scroll',onScroll,{passive:true});const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else{items.forEach(el=>el.classList.add('visible'))}document.getElementById('year').textContent=new Date().getFullYear();
+
+const menuButton=document.querySelector('.menu-toggle');
+const menu=document.querySelector('#primary-navigation');
+if(menuButton&&menu){
+ const closeMenu=()=>{menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');menu.classList.remove('is-open')};
+ menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.classList.toggle('is-open',open)});
+ menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('is-open')){closeMenu();menuButton.focus()}});
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!menuButton.contains(e.target))closeMenu()});
+}
+
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce&&window.matchMedia('(pointer:fine)').matches){const stage=document.querySelector('[data-tilt-stage]');if(stage){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform='perspective(1300px) rotateX('+(-y*4)+'deg) rotateY('+(x*5)+'deg)'});stage.addEventListener('pointerleave',()=>{stage.style.transform='perspective(1300px) rotateX(0) rotateY(0)'})}
 document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3)+'deg) translateY(-3px)';});card.addEventListener('pointerleave',()=>{card.style.transform=''})});
