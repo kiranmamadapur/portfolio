@@ -447,6 +447,16 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 }
 @media(prefers-reduced-motion:reduce){.hero-art:hover .hero-device-a,.hero-art:hover .hero-device-b{transform:none}.universe-ring{animation:none}}
 
+
+/* Accessibility/readability safeguard: never leave essential copy hidden if
+   scroll-reveal JavaScript or IntersectionObserver fails to run. */
+.rv,.rv.v{opacity:1!important;transform:none!important;visibility:visible!important}
+.ab p span,.ab p span.on{color:var(--tx)!important}
+:root{--mu:#b8b4aa}
+.hero .sub,.gallery-intro,.work-count,.feat p,.sv p,.st p,.jb small,.proof-note,.project-proof,.project-problem{color:#c4c0b7}
+.project-signals span,.hero-capabilities span,.rw small,.rw .t,.lb,.jb time{color:#c0bcb2}
+.dashboard-foot{color:#c7c2b8}
+@media(prefers-reduced-motion:reduce){.rv,.rv.v{opacity:1!important;transform:none!important}}
 </style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kiran | Business Analyst & UI/UX Designer"><meta name="twitter:description" content="Business Analyst and UI/UX designer in Bangalore. Clear requirements, considered interfaces, products that ship. Available for hybrid BA and design roles and freelance projects."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"><!-- GitHub Pages branch deployment refresh: 2026-12-16 -->
 </head><body>
 <div id="bar"></div><div id="sp"></div><div id="pv" aria-hidden="true"></div>
