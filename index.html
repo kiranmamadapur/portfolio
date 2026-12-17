@@ -599,12 +599,16 @@ const menuButton=document.querySelector('.menu-toggle');
 const menu=document.querySelector('#primary-navigation');
 if(menuButton&&menu){
  const links=[...menu.querySelectorAll('a')];
+ const isMobileNavigation=()=>window.matchMedia('(max-width: 650px)').matches;
  const setMenuState=open=>{
-  menuButton.setAttribute('aria-expanded',String(open));
-  menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-  menu.setAttribute('aria-hidden',String(!open));
-  menu.inert=!open;
-  menu.classList.toggle('is-open',open);
+  const mobile=isMobileNavigation();
+  const expanded=mobile&&open;
+  menuButton.setAttribute('aria-expanded',String(expanded));
+  menuButton.setAttribute('aria-label',expanded?'Close navigation':'Open navigation');
+  // Desktop links remain interactive; only a closed mobile drawer is hidden/inert.
+  menu.setAttribute('aria-hidden',String(mobile&&!expanded));
+  menu.inert=mobile&&!expanded;
+  menu.classList.toggle('is-open',expanded);
  };
  const closeMenu=({restoreFocus=false}={})=>{
   setMenuState(false);
