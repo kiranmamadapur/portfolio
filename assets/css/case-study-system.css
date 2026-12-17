@@ -152,3 +152,62 @@ footer,.foot{border-top:1px solid var(--cs-line)!important;color:var(--cs-muted)
 .validation-status.proposed:before{background:#d69a32}
 .validation-footnote{margin-top:17px;padding:13px 16px;background:#3157e80b;border-left:3px solid var(--cs-blue,#3157e8);color:var(--cs-muted,#66665f);font-size:.82rem;line-height:1.7}
 @media(max-width:760px){.validation-grid{grid-template-columns:1fr}.validation-card{padding:18px}}
+
+/* Visual evidence upgrade — diagrams, charts and artefact galleries */
+.visual-panel,.ux-panel,.artifact,.evidence-panel{min-width:0}
+.visual-panel{position:relative;padding:clamp(16px,2.8vw,28px)!important}
+.visual-panel>h3,.ux-panel>h3{max-width:30ch;line-height:1.12;letter-spacing:-.035em}
+.visual-panel .artifact-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:8px}
+.visual-panel .artifact-label:before{content:"";width:18px;height:3px;background:var(--cs-blue);display:inline-block}
+.diagram-scroll,.table-wrap{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--cs-blue) #e7e4da;-webkit-overflow-scrolling:touch}
+.diagram-scroll{padding:clamp(10px,2vw,18px);border-radius:5px}
+.diagram-scroll:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--cs-blue);outline-offset:4px}
+.diagram-scroll svg{display:block;max-width:none;height:auto}
+.bpmn{min-width:760px}
+.bpmn text{font-family:Inter,Arial,sans-serif}
+.bpmn .task{rx:7}
+.process-lane,.artifact-flow{min-width:0}
+.process-lane .process-node,.artifact-flow .artifact-step{min-width:0;overflow-wrap:anywhere;scroll-snap-align:start;transition:border-color .2s,box-shadow .2s,transform .2s}
+.process-lane .process-node:hover,.artifact-flow .artifact-step:hover{border-color:var(--cs-blue)!important;box-shadow:4px 5px 0 #17171418;transform:translateY(-2px)}
+.process-lane .process-node:focus-within,.artifact-flow .artifact-step:focus-within{outline:2px solid var(--cs-blue);outline-offset:3px}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.chart-card{min-width:0;padding:clamp(14px,2vw,20px)}
+.chart-card h4,.chart-card b{overflow-wrap:anywhere}
+.chart-card svg,.chart-card canvas{display:block;max-width:100%;height:auto}
+.chart-note{font-size:.82rem;line-height:1.65}
+.screen-gallery,.ux-screen-grid,.product-screen-grid{align-items:start}
+.screen-gallery-item,.ux-screen-card,.product-screen-card{min-width:0;overflow:hidden}
+.screen-gallery-item img,.ux-screen-card img,.product-screen-card img{display:block;max-width:100%;height:auto;object-fit:contain}
+.artifact-screen-grid{align-items:start}
+.artifact-screen{min-width:0}
+.artifact-screen figure{min-width:0}
+.artifact-screen img{max-width:100%;height:auto;object-fit:contain}
+.evidence-chart-row{min-width:0}
+.evidence-chart-row label{overflow-wrap:anywhere}
+.evidence-chart-track{border:1px solid #17171412}
+.process-map-track{scrollbar-width:thin;scrollbar-color:var(--cs-blue) #e7e4da}
+.process-map-step{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .chart-grid{grid-template-columns:1fr}
+ .process-lane,.artifact-flow{grid-template-columns:repeat(4,minmax(220px,1fr))!important;gap:22px!important;padding:8px 8px 18px!important;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+ .process-lane .process-node,.artifact-flow .artifact-step{min-height:126px;padding:16px!important}
+ .process-lane .process-node:not(:last-child):after,.artifact-flow .artifact-step:not(:last-child):after{right:-18px}
+ .diagram-scroll{margin-inline:-2px}
+ .bpmn{min-width:760px}
+ .visual-panel{overflow:hidden}
+ .screen-gallery,.ux-screen-grid,.product-screen-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:420px){
+ .visual-panel{padding:13px!important}
+ .evidence-chart-row{grid-template-columns:minmax(0,1fr) 48px}
+ .evidence-chart-row label{grid-column:1/-1}
+ .chart-card{padding:13px}
+}
+@media(hover:none){
+ .process-lane .process-node:hover,.artifact-flow .artifact-step:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .process-lane .process-node,.artifact-flow .artifact-step{transition:none}
+ .process-lane .process-node:hover,.artifact-flow .artifact-step:hover{transform:none}
+}
+
