@@ -81,6 +81,33 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.
 </div></div></section>
 
 <section class="decision-bridge" aria-labelledby="decision-bridge-title"><div class="wrap"><div class="lb">From requirement to interface</div><h2 id="decision-bridge-title">The shopper question shaped <em>the product decision.</em></h2><div class="bridge-list"><article><div class="bridge-index">01</div><div><h3>“Will it fit?”</h3><p>Fit uncertainty becomes size and fit filters, clear variant selection and product detail information.</p></div><div class="bridge-outcome"><span>DESIGN RESPONSE</span><b>Product discovery & fit controls</b></div></article><article><div class="bridge-index">02</div><div><h3>“Can it reach my PIN code?”</h3><p>Delivery confidence becomes a PIN-code estimator placed in the product journey, before checkout.</p></div><div class="bridge-outcome"><span>DESIGN RESPONSE</span><b>Delivery estimate on product page</b></div></article><article><div class="bridge-index">03</div><div><h3>“What if my size is unavailable?”</h3><p>An out-of-stock state needs a next step, so the product experience includes a Notify Me waitlist.</p></div><div class="bridge-outcome"><span>DESIGN RESPONSE</span><b>Out-of-stock recovery path</b></div></article></div><p class="bridge-note">These are documented design decisions and shipped product capabilities. The screenshots below show selected live-store screens; they are not controlled before/after experiment results.</p></div></section>
+<section aria-labelledby="shopping-flow-map">
+<div class="wrap">
+<div class="lb">Journey logic / product flow</div>
+<h2 id="shopping-flow-map">From product discovery to <em>purchase confidence.</em></h2>
+<p>The simplified flow below shows how the documented storefront capabilities connect. It is a product interaction map, not a claim about measured conversion or a complete operational BPMN model.</p>
+<div class="process-map">
+ <div class="process-map-head"><div><div class="eyebrow">SHOPPER JOURNEY / WEB STORE</div><h3>Product selection and stock recovery</h3></div><span class="artifact-tag">Implemented capabilities</span></div>
+ <div class="process-map-track" aria-label="Shopper journey: discover product, select size and colour, check stock, add to basket, checkout and order">
+  <article class="process-map-step"><small>01 / DISCOVER</small><b>Browse and compare</b><p>Explore categories, filters, product cards and Quick View.</p></article>
+  <article class="process-map-step"><small>02 / CONFIGURE</small><b>Choose a variant</b><p>Select the available colour and size for the intended product.</p></article>
+  <article class="process-map-step is-decision"><small>03 / DECISION</small><b>Is this variant in stock?</b><p>Check availability before moving to the basket.</p></article>
+  <article class="process-map-step"><small>04 / PURCHASE</small><b>Add to basket</b><p>Review the selection, apply eligible offers and continue.</p></article>
+  <article class="process-map-step"><small>05 / COMPLETE</small><b>Checkout and orders</b><p>Complete checkout and access the order journey.</p></article>
+ </div>
+ <div class="process-map-branch" aria-label="Stock decision outcomes">
+  <div><b>YES · Variant available</b><p>Continue to basket and checkout.</p></div>
+  <div><b>NO · Variant unavailable</b><p>Use the Notify Me waitlist as the documented recovery path.</p></div>
+ </div>
+ <p class="process-map-note">The flow abstracts the shopper-facing journey. Payment, fulfilment and courier integrations have separate operational dependencies; courier integration is explicitly deferred in this project.</p>
+</div>
+<div class="comparison-grid" aria-label="Shopper problem and product response comparison">
+ <article class="comparison-panel"><div class="eyebrow">SHOPPER QUESTION</div><h3>Before the design response</h3><ul><li>Uncertainty about fit and the right variant.</li><li>Unclear delivery reach before checkout.</li><li>No useful next step when a selected size is sold out.</li></ul></article>
+ <article class="comparison-panel proposed"><div class="eyebrow">DOCUMENTED PRODUCT RESPONSE</div><h3>Capabilities in the product</h3><ul><li>Size and fit filters with clear variant selection.</li><li>PIN-code delivery estimator in the product journey.</li><li>Notify Me waitlist for out-of-stock items.</li></ul></article>
+</div>
+<p class="process-map-note">This is a problem-to-response comparison, not a measured before/after experiment. No uplift or customer outcome is inferred.</p>
+</div>
+</section>
 <section><div class="wrap"><div class="lb">The product</div><h2>Real screens from the live store.</h2>
 <div class="shots"><figure><img src="../assets/screenshots/offgrid-1.webp" alt="THE OFF GRID mobile home screen" loading="lazy" width="640" height="1226"><figcaption>Home and hero</figcaption></figure><figure><img src="../assets/screenshots/offgrid-2.webp" alt="THE OFF GRID shop with filters and product cards" loading="lazy" width="640" height="1315"><figcaption>Shop with filters and Quick View</figcaption></figure><figure><img src="../assets/screenshots/offgrid-3.webp" alt="THE OFF GRID account, support and policy links" loading="lazy" width="640" height="1226"><figcaption>Account, support and policies</figcaption></figure></div>
 <div class="grid"><div><h3>Shopping</h3><p>Quick View, colour and fit filters, related and recently viewed products, reviews, coupons, loyalty points and a referral programme.</p></div><div><h3>After the sale</h3><p>Real authentication, cart, checkout and orders, plus returns and exchanges, gift cards and abandoned-cart recovery.</p></div><div><h3>Running the business</h3><p>An admin with SKU-level inventory, analytics and audit logs, and an installable web app (PWA) with structured data for search.</p></div></div>
