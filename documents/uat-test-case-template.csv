@@ -1,0 +1,2 @@
+Test ID,Requirement ID,Scenario,Preconditions,Test steps,Expected result,Actual result,Status,Defect ID,Tester,Execution date,Notes
+UAT-001,FR-001,Select an available product size,Product has at least one available size,"1. Open product page; 2. Select an available size; 3. Add to basket",Selected size is retained in basket,,,,,,Illustrative starter row — replace with project-specific detail
