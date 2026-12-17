@@ -93,3 +93,14 @@ footer,.foot{border-top:1px solid var(--cs-line)!important;color:var(--cs-muted)
 .comparison-panel ul{padding-left:18px;color:var(--cs-muted);font-size:.94rem}
 .comparison-panel li+li{margin-top:7px}
 @media(max-width:650px){.process-map{padding:15px}.process-map-head{display:block}.process-map-track{grid-template-columns:repeat(5,minmax(190px,1fr));gap:22px}.comparison-grid{grid-template-columns:1fr}.process-map-branch{grid-template-columns:1fr}}
+
+
+/* Harmonise the existing HealthFirst and Retail CRM process diagrams */
+.process-lane,.artifact-flow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
+.process-lane .process-node,.artifact-flow .artifact-step{position:relative;min-height:140px;padding:18px 15px!important;background:#fffdf7!important;border:1px solid var(--cs-line)!important;border-top:4px solid var(--cs-blue)!important;border-radius:3px!important;box-shadow:3px 3px 0 #1717140d}
+.process-lane .process-node:not(:last-child):after,.artifact-flow .artifact-step:not(:last-child):after{content:"→";position:absolute;right:-17px;top:48%;transform:translate(50%,-50%);font-size:1.05rem;font-weight:800;color:var(--cs-red);z-index:2}
+.process-lane .process-node small,.artifact-flow .artifact-step small{color:var(--cs-red)!important;font-size:.68rem!important;letter-spacing:.1em!important}
+.process-lane .process-node b,.artifact-flow .artifact-step b{color:var(--cs-ink)!important;font-size:.96rem!important}
+.process-lane .process-node p,.artifact-flow .artifact-step p{color:var(--cs-muted)!important;font-size:.84rem!important;line-height:1.55!important}
+.process-caption{color:var(--cs-muted)!important}
+@media(max-width:760px){.process-lane,.artifact-flow{grid-template-columns:repeat(4,minmax(190px,1fr))!important;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x mandatory}.process-lane .process-node,.artifact-flow .artifact-step{scroll-snap-align:start}.process-lane .process-node:not(:last-child):after,.artifact-flow .artifact-step:not(:last-child):after{right:-15px}}
