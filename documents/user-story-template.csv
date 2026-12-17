@@ -1,0 +1,2 @@
+Story ID,Epic,Persona,User story,Priority,Acceptance criterion ID,Given,When,Then,Dependencies,Status,Owner,Notes
+US-001,Product variants,Customer,"As a customer, I want to see available sizes so that I can choose a suitable option",Must,AC-001,"A product has size options","I open the product page","Available sizes are clearly shown",Catalogue data,To do,,Illustrative starter row — replace with project-specific detail
