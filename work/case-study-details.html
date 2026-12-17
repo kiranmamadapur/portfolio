@@ -305,6 +305,31 @@ th{background:#181820;color:var(--muted)}td,th{border-bottom-color:var(--line)}.
 @media(max-width:800px){.visual-panel{padding:clamp(12px,3vw,18px);min-width:0}.layout,.layout main{min-width:0}.toc{min-width:0}.meta>div{min-width:0;overflow-wrap:anywhere}.chart-grid,.wire-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.meta{grid-template-columns:1fr}.hero h1{font-size:clamp(36px,11vw,48px)}.project-nav{flex-direction:column}.visual-panel h3{overflow-wrap:anywhere}}
 </style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Project case studies — Kiran"><meta name="twitter:description" content="Detailed Business Analysis and UI/UX case studies covering business problems, requirements, user journeys, process models, wireframes, KPI dashboards and validation plans."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"><link rel="stylesheet" href="../assets/css/case-study-system.css">
+
+<style>
+.trace-workbench{margin:28px 0;padding:clamp(18px,3vw,30px);background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.trace-toolbar{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(150px,.8fr) auto auto;gap:12px;align-items:end;margin:18px 0}
+.trace-toolbar label{display:grid;gap:6px;font:600 .7rem var(--sa);color:var(--muted)}
+.trace-toolbar input,.trace-toolbar select,.trace-table select{width:100%;min-width:120px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:500 .8rem var(--sa)}
+.trace-count{display:grid;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:95px}
+.trace-count strong{font:800 1.5rem/1 var(--sa)}
+.trace-count span{font-size:.65rem;color:var(--muted)}
+.trace-export{padding:12px 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;font:700 .72rem var(--sa);cursor:pointer}
+.trace-table-wrap{max-width:100%;overflow:auto}
+.trace-table{width:100%;min-width:900px;border-collapse:collapse}
+.trace-table th,.trace-table td{padding:12px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);font-size:.78rem}
+.trace-table thead th{font:700 .65rem var(--sa);text-transform:uppercase;letter-spacing:.06em}
+.trace-table tbody th{white-space:nowrap}
+.trace-table select{min-width:190px}
+.trace-status{display:inline-block;padding:5px 8px;border-radius:99px;background:#f3e9d7;color:#755018;font:700 .65rem var(--sa);white-space:nowrap}
+.trace-status.is-linked{background:#e1efdf;color:#285d31}
+.trace-table tr[hidden]{display:none}
+.trace-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.trace-note{font-size:.76rem;line-height:1.6;margin-top:14px}
+.trace-workbench :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:760px){.trace-toolbar{grid-template-columns:1fr 1fr}.trace-count,.trace-export{min-height:44px}}
+@media(max-width:440px){.trace-toolbar{grid-template-columns:1fr}}
+</style>
 </head><body><div id="bar"></div><div class="wrap"><header class="top"><a href="../index.html" class="logo" aria-label="Back to portfolio home">Kiran</a><div class="tl2"><a href="../index.html#work">All projects</a><a href="../Kiran-Mamadapur-Resume.pdf">Resume</a><a class="bt" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Let's talk</a></div></header><div id="app"></div></div>
 <script>
 const projects={
@@ -318,6 +343,14 @@ const order=["offgrid","medicare","novabank","talentbridge","quickbite"];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const list=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
 const table=(heads,rows)=>'<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function traceabilityWorkbench(p){
+const stories=p.stories.map((x,i)=>({id:"US-"+String(i+1).padStart(2,"0"),label:"US-"+String(i+1).padStart(2,"0")+" · "+x[1]}));
+const tests=p.uat.map((x,i)=>({id:"UAT-"+String(i+1).padStart(2,"0"),label:"UAT-"+String(i+1).padStart(2,"0")+" · "+x[0]}));
+const options=(items)=>'<option value="">Not linked yet</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.label)+'</option>').join("");
+const rows=p.features.map((feature,i)=>'<tr data-trace-row data-search="'+esc(("FR-"+String(i+1).padStart(2,"0")+" "+feature).toLowerCase())+'"><th scope="row">FR-'+String(i+1).padStart(2,"0")+'</th><td>'+esc(feature)+'</td><td><label class="trace-sr" for="trace-story-'+i+'">User story for requirement '+(i+1)+'</label><select id="trace-story-'+i+'" data-story-link>'+options(stories)+'</select></td><td><label class="trace-sr" for="trace-test-'+i+'">UAT test for requirement '+(i+1)+'</label><select id="trace-test-'+i+'" data-test-link>'+options(tests)+'</select></td><td><span class="trace-status" data-trace-status>Needs links</span></td></tr>').join("");
+return '<section class="trace-workbench" id="traceability-workbench" aria-labelledby="trace-title"><div class="artifact-head"><div><div class="eyebrow">INTERACTIVE BA WORKBENCH / 04</div><h3 id="trace-title">Build the requirements trace.</h3><p class="muted">Assign the relevant user story and UAT scenario to each functional requirement. Links are your working selections—not pre-validated project evidence.</p></div><span class="artifact-tag">Editable draft</span></div><div class="trace-toolbar"><label>Find a requirement<input type="search" data-trace-search placeholder="Search requirement text or ID"></label><label>Show<select data-trace-filter><option value="all">All requirements</option><option value="gaps">Needs links</option><option value="complete">Both links assigned</option></select></label><div class="trace-count" aria-live="polite"><strong data-trace-count>'+p.features.length+'</strong><span>requirements</span></div><button type="button" class="trace-export" data-trace-export>Export draft CSV ↓</button></div><div class="table-wrap trace-table-wrap" tabindex="0" role="region" aria-label="Interactive requirements traceability matrix"><table class="trace-table"><thead><tr><th scope="col">Req ID</th><th scope="col">Functional requirement</th><th scope="col">User story link</th><th scope="col">UAT test link</th><th scope="col">Trace status</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="muted trace-note">A row is marked “Draft linked” only when both dropdowns have a selection. Review each relationship against the approved requirement, story and test before treating the RTM as baselined. Selections remain in this page session; export CSV to keep a copy.</p></section>';
+}
+
 function visualSections(p){
 const screens={
 offgrid:[
@@ -432,7 +465,7 @@ function render(id){const p=projects[id]||projects.offgrid;p.id=id;document.titl
 ["03 · Design","Process flow & decision points",'<p class="muted">High-level future-state flow:</p><div class="grid">'+p.journey.map((x,i)=>'<div class="card"><span class="eyebrow">STEP '+(i+1)+'</span><h3>'+esc(x.split(" — ")[0])+'</h3><p>'+esc(x.split(" — ")[1]||x)+'</p></div>').join('')+'</div><p class="muted">Decision points and exception paths are represented in the business rules, functional requirements and UAT scenarios above. This text flow is the process specification for the concept.</p>'],
 ["03 · Design","Product features & interface states",list(p.features)+'<h3>States to design and verify</h3>'+list(["Default, hover, focus, pressed and disabled states for primary actions","Empty, loading, populated, success and error states for data views","Field-level validation with actionable error messages","Responsive mobile and desktop layouts","Keyboard navigation, visible focus and semantic labels"])],
 ["03 · Design","Jira-style backlog",table(["Key","Type","Backlog item","Priority","Status"],p.features.map((x,i)=>[id.slice(0,2).toUpperCase()+"-"+(100+i+1),"Story",x,i<3?"High":"Medium","Proposed / To Do"]))+'<p class="muted">Illustrative backlog for planning; statuses are not claims of completed sprint delivery.</p>'],
-["04 · Validate","Requirements traceability matrix (RTM)",table(["Req ID","Requirement","Objective link","User story","Test case","Status"],p.features.map((x,i)=>["FR-"+String(i+1).padStart(2,"0"),x,"Link pending","Link pending","Link pending","Trace links to confirm"]))],
+["04 · Validate","Requirements traceability matrix (RTM)",traceabilityWorkbench(p)],
 ["04 · Validate","UAT scenarios",table(["ID","Scenario","Expected result","Execution status"],p.uat.map((x,i)=>["UAT-"+String(i+1).padStart(2,"0"),x[0],x[1],"Planned — not executed"]))],
 ["04 · Validate","Usability test plan",table(["Element","Proposed approach"],[["Method","Moderated, task-based usability sessions"],["Participants","Five representative participants recruited against the illustrative personas"],["Tasks","Complete the primary user journeys described above"],["Capture","Task completion, time on task, errors, hesitation points and participant feedback"],["Success criteria","Participant completes the task without moderator assistance and understands the next step"],["Output","Issue log, prioritised recommendations and revised wireframes / UI"]])+'<p class="muted">Status: proposed plan only. No usability sessions, completion rates or participant quotes are claimed.</p>'],
 ["04 · Validate","KPIs & measurement plan",table(["KPI","Definition","Baseline / target status"],p.kpis)+'<p class="muted">For concept projects, baselines and targets are illustrative assumptions, not observed business results. For THE OFF GRID, measures are to be populated after sufficient live usage.</p>'],
