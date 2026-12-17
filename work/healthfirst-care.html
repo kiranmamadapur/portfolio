@@ -111,6 +111,18 @@
 .crm-owner{margin-top:14px;padding:11px;border-radius:8px;background:#ece9fa;color:#5b4b91;font-size:9px;line-height:1.5}
 @media(max-width:760px){.product-screen-grid,.crm-screen-grid{grid-template-columns:1fr}.crm-wide{grid-column:auto}.health-ui,.crm-ui{min-height:0}}
 
+
+/* Case-study reading system */
+:root{scroll-padding-top:88px}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;z-index:1000;pointer-events:none;background:transparent}
+.reading-progress i{display:block;width:0;height:100%;background:var(--progress-accent,var(--green,#c5f36b));transform-origin:left;transition:width .08s linear}
+.case-index{position:fixed;z-index:60;right:max(18px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);display:grid;gap:7px;padding:10px;background:color-mix(in srgb,var(--paper,#f5f4ef) 88%,transparent);border:1px solid var(--line,rgba(23,26,24,.16));backdrop-filter:blur(12px);max-width:170px}
+.case-index a{display:flex;gap:9px;align-items:baseline;padding:7px 8px;text-decoration:none;color:var(--muted,#70736c);font:10px/1.3 'DM Mono',monospace;letter-spacing:.02em;border-left:2px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.case-index a span{opacity:.6;font-size:9px}.case-index a[aria-current="location"]{color:var(--ink,#171a18);border-left-color:var(--progress-accent,var(--green,#c5f36b));background:color-mix(in srgb,var(--progress-accent,var(--green,#c5f36b)) 13%,transparent)}
+.case-index-label{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted,#70736c);padding:4px 8px 2px}
+@media(max-width:1100px){.case-index{right:12px;top:auto;bottom:14px;transform:none;display:flex;max-width:calc(100vw - 24px);overflow-x:auto;gap:3px;padding:6px;box-shadow:0 8px 30px #0002}.case-index-label{display:none}.case-index a{white-space:nowrap;padding:8px 9px}}
+@media(max-width:620px){.case-index{bottom:8px;max-width:calc(100vw - 16px);right:8px}.case-index a{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.case-index a,.reading-progress i{transition:none}}
 </style><style>
 :root{--bg:#0A0A0C;--paper:#121216;--ink:#F2EEE6;--muted:#9A968D;--line:#ffffff1c;--green:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
 body{font:16px/1.75 var(--sa)!important;position:relative}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 420px at 85% 0,#d7ff6412,transparent 70%)}::selection{background:var(--green);color:#0A0A0C}
@@ -230,4 +242,19 @@ h2{font:400 clamp(2rem,4vw,2.9rem)/1.05 var(--se)!important;letter-spacing:-.02e
 <a class="back" href="../index.html#work">← BACK TO SELECTED WORK</a><footer class="foot">© 2026 KIRAN MAMADAPUR / CASE STUDY</footer></main></div>
 <script>
 (()=>{const data={"labels":["Arrival","Register","Consult","Follow-up"],"content":["Arrival information sets expectations and directs the patient to the right service point.","Registration captures essential details and makes the next step visible.","The consultation stage connects the patient with the appropriate care team.","Follow-up information clarifies next steps and continuity of service."]};const root=document.querySelector('.journey-demo');if(!root)return;const buttons=[...root.querySelectorAll('.journey-step')],kicker=root.querySelector('.journey-kicker'),title=root.querySelector('.journey-detail h3'),copy=root.querySelector('.journey-detail p'),bar=root.querySelector('.journey-progress i');buttons.forEach((button,index)=>button.addEventListener('click',()=>{buttons.forEach((item,i)=>{const active=i===index;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active))});kicker.textContent='STAGE 0'+(index+1)+' / 04';title.textContent=data.labels[index];copy.textContent=data.content[index];bar.style.width=((index+1)*25)+'%'}))})();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const main=document.querySelector('main')||document.body;
+ const sections=[...main.querySelectorAll(':scope > section, .wrap > section')].filter(s=>s.querySelector('h2'));
+ if(!sections.length)return;
+ const bar=document.createElement('div');bar.className='reading-progress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Case study reading progress');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');const fill=document.createElement('i');bar.append(fill);document.body.append(bar);
+ const nav=document.createElement('nav');nav.className='case-index';nav.setAttribute('aria-label','On this case study');const label=document.createElement('div');label.className='case-index-label';label.textContent='ON THIS PAGE';nav.append(label);
+ const links=sections.map((section,index)=>{const heading=section.querySelector('h2');let id=section.id;if(!id){id='chapter-'+(index+1);section.id=id}const a=document.createElement('a');a.href='#'+id;a.innerHTML='<span>0'+(index+1)+'</span><b></b>';a.querySelector('b').textContent=heading.textContent.trim();a.setAttribute('aria-label','Jump to '+heading.textContent.trim());nav.append(a);return {section,a}});
+ document.body.append(nav);
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;const pct=max>0?Math.min(100,Math.max(0,scrollY/max*100)):0;fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',String(Math.round(pct)))};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(item=>{if(item.section===entry.target)item.a.setAttribute('aria-current','location');else item.a.removeAttribute('aria-current')})}})},{rootMargin:'-20% 0px -65% 0px'});sections.forEach(s=>observer.observe(s))}
+})();
+</script>
+</body></html>
