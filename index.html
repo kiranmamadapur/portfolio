@@ -120,25 +120,132 @@ body:before{background:radial-gradient(ellipse at 74% 10%,#5150a52b,transparent 
 @media(max-width:700px){.wrap{width:calc(100% - 36px)}.nav{height:70px}.navlinks{gap:12px}.hero{padding:112px 0 52px;min-height:0}.hero h1{font-size:clamp(46px,12vw,66px)}.hero-intro{font-size:16px}.hero-visual{height:440px;margin-top:20px}.portrait-frame{width:57%;height:78%;left:22%;top:10%}.card-a{width:145px;left:-1%;top:10%;padding:10px}.card-b{width:145px;right:-1%;top:23%;padding:10px}.card-c{width:145px;left:0;bottom:7%;padding:10px}.card-label{font-size:7px}.card-a strong,.card-b strong,.card-c strong{font-size:11px}.tag-pill{font-size:7px}.screen-float{width:112px;padding:5px}.screen-float img{height:120px}.screen-left{left:0;top:45%}.screen-right{right:0;bottom:8%;width:105px}.screen-right img{height:112px}.screen-top{font-size:5px;height:16px}.visual-index{font-size:7px;right:0}.featured-media{min-height:280px}.featured-copy{padding:24px}.project-grid{grid-template-columns:1fr}.project-visual{height:230px}.gallery-grid{grid-template-columns:1fr 1fr;gap:10px}.gallery-item:first-child{grid-column:span 2}.gallery-item img{height:220px;padding:10px}.gallery-item p{padding:12px;font-size:11px}.section{padding:78px 0}.section-head{display:block}.section-head p{margin-top:14px}.contact-inner{padding:40px 18px}}
 @media(prefers-reduced-motion:reduce){.screen-float,.orbit,.float-card{animation:none!important}}
 
+
+/* === DESIGN 02 / PREMIUM EDITORIAL PRODUCT UNIVERSE === */
+:root{--bg:#080b14;--panel:#101625;--panel2:#151d30;--line:#ffffff20;--text:#f6f7fb;--muted:#aab2c4;--lime:#b9a5ff;--cyan:#8bdcff;--violet:#9b83ff}
+body{background:#080b14;color:#f6f7fb}
+body:before{background:radial-gradient(ellipse at 50% 22%,#4b3c8c30,transparent 38%),radial-gradient(ellipse at 92% 55%,#183c6440,transparent 36%),linear-gradient(145deg,#080b14,#0b1020 55%,#080b14)}
+.topbar{background:#080b14b8;backdrop-filter:blur(22px)}
+.topbar.scrolled{background:#080b14ed;border-color:#ffffff18}
+.brand span{color:#b9a5ff}.navlinks a:hover{color:#c6b8ff}.nav-cta{border-color:#b9a5ff80;color:#d7ceff!important}
+.hero-universe{position:relative;isolation:isolate;min-height:0;padding:112px 0 58px;overflow:hidden;background:radial-gradient(ellipse at 50% 56%,#34306a24,transparent 48%)}
+.hero-noise{position:absolute;inset:0;z-index:-1;opacity:.2;pointer-events:none;background-image:radial-gradient(#ffffff55 .55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent)}
+.universe-wrap{position:relative}
+.universe-topline{display:flex;justify-content:space-between;gap:20px;padding:5px 0 24px;border-bottom:1px solid #ffffff20;color:#8994aa;font:600 9px var(--display);letter-spacing:.2em}
+.universe-topline i{display:inline-block;width:6px;height:6px;margin:0 7px 1px;border-radius:50%;background:#a9f0c1;box-shadow:0 0 12px #a9f0c1}
+.universe-heading{text-align:center;max-width:850px;margin:55px auto 0}
+.universe-heading .eyebrow{justify-content:center;color:#b9a5ff}
+.universe-heading .eyebrow:before{background:#b9a5ff}
+.universe-heading h1{font:600 clamp(54px,8vw,106px)/.94 var(--display);letter-spacing:-.085em;margin:20px 0 18px}
+.universe-heading h1 em{font:500 1.02em var(--serif);letter-spacing:-.07em;color:#b9a5ff}
+.universe-heading p{max-width:590px;margin:0 auto;color:#aeb7c9;font-size:15px;line-height:1.8}
+.universe-stage{height:600px;position:relative;margin:8px auto 0;max-width:1060px;perspective:1400px;isolation:isolate}
+.stage-halo{position:absolute;left:50%;top:49%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.halo-one{width:470px;height:470px;background:#7664df30;filter:blur(90px)}
+.halo-two{width:290px;height:390px;background:#2f9edb22;filter:blur(75px);transform:translate(-50%,-45%) rotate(35deg)}
+.stage-orbit{position:absolute;left:50%;top:48%;border:1px solid #b9a5ff30;border-radius:50%;transform:translate(-50%,-50%) rotate(-19deg);pointer-events:none}
+.orbit-one{width:760px;height:310px}.orbit-two{width:920px;height:390px;transform:translate(-50%,-50%) rotate(17deg);border-color:#7ac9ff20}
+.stage-portrait{position:absolute;z-index:3;left:50%;top:5%;height:88%;width:34%;transform:translateX(-50%);overflow:hidden;border:1px solid #ffffff45;border-radius:190px 190px 22px 22px;background:linear-gradient(155deg,#30385b,#111827);box-shadow:0 45px 110px #000b,0 0 90px #8b79ff24}
+.stage-portrait:before{content:"";position:absolute;z-index:2;inset:0;border-radius:inherit;border:1px solid #ffffff18;pointer-events:none}
+.stage-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:saturate(.9);transform:scale(1.015)}
+.portrait-shade{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#080b14d9)}
+.portrait-name{position:absolute;z-index:3;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font:800 20px var(--display);letter-spacing:.12em}
+.portrait-name span{font:600 9px var(--display);letter-spacing:.16em;color:#d3caff}
+.product-window{position:absolute;z-index:4;padding:9px;border:1px solid #ffffff3d;border-radius:13px;background:linear-gradient(145deg,#222c45ed,#101827f2);box-shadow:0 28px 80px #000b;backdrop-filter:blur(18px);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.product-window:hover{box-shadow:0 38px 100px #000d,0 0 35px #a99aff25}
+.window-left{width:245px;left:3%;top:22%;transform:rotateY(17deg) rotateZ(-7deg) translateZ(65px)}
+.window-right{width:240px;right:2%;top:32%;transform:rotateY(-17deg) rotateZ(7deg) translateZ(80px)}
+.product-window img{width:100%;height:245px;object-fit:cover;object-position:top;border-radius:5px;background:#f7f8fa}
+.window-bar{height:23px;display:flex;align-items:center;gap:5px;padding:0 3px 7px}
+.window-bar>span{width:6px;height:6px;border-radius:50%;background:#ff8b91}.window-bar>span:nth-child(2){background:#f2c66d}.window-bar>span:nth-child(3){background:#83d9a6}
+.window-bar b{margin-left:auto;color:#aab6cc;font:700 7px var(--display);letter-spacing:.12em}
+.floating-note{position:absolute;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 17px;border:1px solid #ffffff30;border-radius:12px;background:#111a2be8;box-shadow:0 20px 50px #0008;backdrop-filter:blur(15px)}
+.note-top{left:14%;top:3%;transform:rotate(-5deg)}.note-bottom{right:13%;bottom:8%;transform:rotate(4deg)}
+.note-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#9b83ff25;color:#c7baff;font-size:18px}
+.floating-note small{display:block;color:#aab6cb;font:700 8px var(--display);letter-spacing:.15em;margin-bottom:4px}
+.floating-note b{display:block;color:#f5f4fb;font:600 11px/1.45 var(--display)}
+.stage-caption{position:absolute;z-index:2;top:47%;display:flex;flex-direction:column;gap:5px;color:#e7e9f2}
+.caption-left{left:1%}.caption-right{right:1%;text-align:right}
+.stage-caption span,.stage-index{font:700 8px var(--display);letter-spacing:.2em;color:#a99aff}
+.stage-caption b{font:600 13px var(--display)}.stage-caption small{font-size:9px;color:#8e9bb2}
+.stage-index{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);color:#79869d;white-space:nowrap}
+.universe-footer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:20px;border-top:1px solid #ffffff20}
+.universe-tags{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#9ba6bb;font:700 9px var(--display);letter-spacing:.16em}
+.universe-tags i{width:4px;height:4px;border-radius:50%;background:#9b83ff}
+.universe-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border-radius:99px;padding:13px 19px}.btn.primary{background:#b9a5ff;color:#111020;border-color:#b9a5ff}.btn.secondary{border-color:#ffffff35}
+.section{padding:112px 0}.section-head h2{color:#f5f5fa}.eyebrow{color:#b9a5ff}.eyebrow:before{background:#b9a5ff}
+.featured{background:linear-gradient(135deg,#1b2340,#101727);border:1px solid #ffffff25}
+.project,.skill,.process,.gallery-item{background:linear-gradient(145deg,#171f34,#0d1422);border-color:#ffffff20}
+.project:hover,.gallery-item:hover{border-color:#b9a5ff88}
+.contact-inner{background:linear-gradient(135deg,#242448,#101a2b)}
+.reveal{opacity:1;transform:none}
+@media(max-width:1000px){
+ .hero-universe{padding-top:105px}.universe-stage{height:570px}
+ .stage-portrait{width:40%;height:84%;top:8%}
+ .window-left{left:0;width:205px}.window-right{right:0;width:205px}
+ .product-window img{height:210px}.caption-left{left:0}.caption-right{right:0}
+ .note-top{left:8%}.note-bottom{right:7%}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 34px)}.nav{height:68px}.navlinks{gap:12px}.navlinks a{font-size:11px}.nav-cta{padding:8px 11px}
+ .hero-universe{padding:94px 0 42px}.universe-topline{font-size:7px;letter-spacing:.11em;padding-bottom:15px}
+ .universe-heading{margin-top:38px}.universe-heading h1{font-size:clamp(48px,13vw,72px);margin:17px 0}.universe-heading p{font-size:13px;max-width:340px}
+ .universe-stage{height:500px;margin-top:14px}
+ .stage-portrait{width:62%;height:75%;top:10%;border-radius:140px 140px 16px 16px}
+ .orbit-one{width:112%;height:220px}.orbit-two{width:130%;height:280px}
+ .window-left{width:132px;left:-5px;top:23%;transform:rotateY(13deg) rotateZ(-8deg)}
+ .window-right{width:130px;right:-5px;top:42%;transform:rotateY(-13deg) rotateZ(7deg)}
+ .product-window{padding:5px;border-radius:8px}.product-window img{height:145px}.window-bar{height:17px;gap:3px}.window-bar>span{width:4px;height:4px}.window-bar b{font-size:5px}
+ .floating-note{padding:9px 10px;gap:7px;border-radius:8px}.note-icon{width:25px;height:25px;font-size:13px;border-radius:6px}.floating-note small{font-size:6px}.floating-note b{font-size:8px}
+ .note-top{left:0;top:3%}.note-bottom{right:0;bottom:7%}
+ .stage-caption{top:auto;bottom:1%;gap:3px}.caption-left{left:0}.caption-right{right:0}.stage-caption span{font-size:6px}.stage-caption b{font-size:8px}.stage-caption small{font-size:6px;max-width:115px}
+ .stage-index{bottom:0;font-size:6px}
+ .universe-footer{align-items:flex-start;flex-direction:column;gap:15px;padding-top:17px}
+ .universe-tags{font-size:7px;gap:8px}.universe-actions{width:100%}.universe-actions .btn{font-size:10px;padding:11px 14px}
+ .section{padding:76px 0}.section-head{align-items:flex-start;flex-direction:column;gap:12px}.featured-media{min-height:300px}.featured-copy{padding:24px}
+}
+@media(max-width:380px){.window-left{width:116px}.window-right{width:116px}.product-window img{height:128px}.stage-portrait{width:66%}.universe-heading h1{font-size:46px}}
+@media(prefers-reduced-motion:no-preference){
+ .stage-portrait{animation:portraitFloat 8s ease-in-out infinite}
+ .window-left{animation:windowLeftFloat 7s ease-in-out infinite}
+ .window-right{animation:windowRightFloat 8s ease-in-out infinite}
+ .note-top{animation:noteFloat 6s ease-in-out infinite}
+ .note-bottom{animation:noteFloat 7s ease-in-out -2s infinite}
+}
+@keyframes portraitFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes windowLeftFloat{0%,100%{translate:0 0}50%{translate:0 -11px}}
+@keyframes windowRightFloat{0%,100%{translate:0 0}50%{translate:0 9px}}
+@keyframes noteFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(prefers-reduced-motion:reduce){.stage-portrait,.window-left,.window-right,.note-top,.note-bottom{animation:none!important;transition:none!important}}
+
 </style></head><body>
 <header class="topbar" id="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="Kiran home">K<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact" class="nav-cta">Let's talk ↗</a></nav></div></header>
 <main id="home">
-<section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
-<div class="availability"><i></i> Open to Business Analyst & UI/UX opportunities</div>
-<div class="eyebrow">Business analysis · Product design · Delivery</div>
-<h1>Turning complex<br>problems into<br><span class="serif">clear experiences.</span></h1>
-<p class="hero-intro">I'm Kiran — a Business Analyst and UI/UX designer connecting business goals, user needs and thoughtful technology. I turn ambiguity into structured requirements, intuitive journeys and products people can use.</p>
-<div class="actions"><a class="btn primary" href="#work">Explore selected work <span>↗</span></a><a class="btn secondary" href="Kiran-Mamadapur-Resume.pdf" download>Download résumé ↓</a></div>
-<div class="hero-meta"><span>Bangalore, India</span><span>Open to relocation</span><span>Available immediately</span></div>
-</div>
-<div class="hero-visual" aria-label="Kiran portrait with floating business analysis and product design interface cards"><div class="visual-glow"></div><div class="orbit"></div>
-<div class="portrait-frame"><img src="kiran-profile.webp" alt="Portrait of Kiran" fetchpriority="high"></div>
-<div class="float-card card-a"><span class="card-label">PRODUCT THINKING</span><strong>From problem to plan</strong><div class="mini-flow"><i></i><i></i><i></i></div><span class="tag-pill">BRD · FRD · RTM</span></div>
-<div class="float-card card-b"><span class="card-label">BUSINESS INTELLIGENCE</span><strong>Insight → action</strong><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><span class="tag-pill">SQL · POWER BI</span></div>
-<div class="float-card card-c"><span class="card-label">EXPERIENCE DESIGN</span><strong>Flows that feel effortless</strong><span class="tag-pill">UX · FIGMA · UI</span></div>
-<div class="screen-float screen-left"><div class="screen-top"><i></i><i></i><i></i><span>PRODUCT EXPERIENCE</span></div><img src="assets/ui/medicare-hifi-1.svg" alt="MediCare Plus appointment booking interface" loading="lazy"></div>
-<div class="screen-float screen-right"><div class="screen-top"><i></i><i></i><i></i><span>FINANCIAL EXPERIENCE</span></div><img src="assets/ui/novabank-hifi-1.svg" alt="NovaBank transfer interface" loading="lazy"></div>
-<div class="visual-index">PRODUCT THINKING · BUSINESS ANALYSIS · UX</div></div></div></section>
+<section class="hero hero-universe" id="home">
+  <div class="hero-noise"></div>
+  <div class="wrap universe-wrap">
+    <div class="universe-topline"><span>INDEPENDENT DESIGNER & BUSINESS ANALYST</span><span>BASED IN INDIA <i></i> AVAILABLE WORLDWIDE</span></div>
+    <div class="universe-heading">
+      <div class="eyebrow">Strategy meets experience</div>
+      <h1>I turn <em>complexity</em><br>into clarity.</h1>
+      <p>Business analysis, product thinking and digital experiences — connected by one clear purpose: making products work better for people and businesses.</p>
+    </div>
+    <div class="universe-stage" aria-label="Kiran portrait surrounded by selected product interface work">
+      <div class="stage-halo halo-one"></div><div class="stage-halo halo-two"></div>
+      <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+      <div class="stage-caption caption-left"><span>01 / DISCOVER</span><b>Understand the problem.</b><small>Research · Requirements · Strategy</small></div>
+      <div class="stage-caption caption-right"><span>02 / DESIGN</span><b>Shape the experience.</b><small>Journeys · Wireframes · UI systems</small></div>
+      <div class="stage-portrait"><img src="kiran-profile.webp" alt="Kiran" fetchpriority="high"><div class="portrait-shade"></div><div class="portrait-name">KIRAN <span>BA × UX</span></div></div>
+      <div class="product-window window-left"><div class="window-bar"><span></span><span></span><span></span><b>MEDICARE / BOOKING</b></div><img src="assets/ui/medicare-hifi-1.svg" alt="MediCare Plus appointment booking product interface"></div>
+      <div class="product-window window-right"><div class="window-bar"><span></span><span></span><span></span><b>NOVABANK / TRANSFER</b></div><img src="assets/ui/novabank-hifi-1.svg" alt="NovaBank money transfer product interface"></div>
+      <div class="floating-note note-top"><span class="note-icon">↗</span><div><small>BUSINESS ANALYSIS</small><b>Clear requirements.<br>Confident delivery.</b></div></div>
+      <div class="floating-note note-bottom"><span class="note-icon">✳</span><div><small>PRODUCT DESIGN</small><b>Useful by design.</b></div></div>
+      <div class="stage-index">SELECTED WORK / 2026</div>
+    </div>
+    <div class="universe-footer"><div class="universe-tags"><span>BUSINESS ANALYSIS</span><i></i><span>PRODUCT DESIGN</span><i></i><span>DATA & INSIGHTS</span></div><div class="universe-actions"><a class="btn primary" href="#work">Explore selected work ↗</a><a class="btn secondary" href="Kiran-Mamadapur-Resume.pdf" download>Download résumé ↓</a></div></div>
+  </div>
+</section>
 <div class="marquee" aria-label="Skills"><div class="marquee-track"><span>BUSINESS ANALYSIS</span><span>PRODUCT THINKING</span><span>USER EXPERIENCE</span><span>REQUIREMENTS ENGINEERING</span><span>PROTOTYPING</span><span>DATA & INSIGHTS</span><span>BUSINESS ANALYSIS</span><span>PRODUCT THINKING</span><span>USER EXPERIENCE</span><span>REQUIREMENTS ENGINEERING</span><span>PROTOTYPING</span><span>DATA & INSIGHTS</span></div></div>
 <section class="section" id="work"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">Selected work · 2025—26</div><h2>Work that moves<br><span class="serif accent">ideas forward.</span></h2></div><p>A mix of paid client delivery, business analysis projects and independent product-design concepts. Each project is labelled honestly.</p></div>
