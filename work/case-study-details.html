@@ -228,6 +228,36 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .ux-compare-ui strong{margin-top:auto;padding:12px;text-align:center;border-radius:6px;background:var(--ux-brand);color:white;font-size:11px}
 @media(max-width:700px){.ux-annotation-grid{grid-template-columns:1fr}.ux-demo-panel{grid-template-columns:1fr}.ux-demo-next{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.ux-compare-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ux-demo-tab{transition:none}.ux-demo-tab:hover{transform:none}}
+
+/* Interactive artefact lab: real project screen exports + process explorer */
+.artifact-lab{margin:26px 0;padding:clamp(16px,3vw,28px);background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.artifact-lab-head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.artifact-lab-head h3{font:clamp(22px,3vw,30px)/1.1 'Instrument Serif',serif;margin:6px 0}
+.artifact-switch{display:flex;gap:5px;padding:4px;background:#e5e4dc;border:1px solid var(--line);border-radius:999px}
+.artifact-switch button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:999px;font:600 11px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.artifact-switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.artifact-screen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.artifact-screen{min-width:0;padding:12px;background:#eeede7;border:1px solid var(--line);border-radius:12px}
+.artifact-screen small{display:block;color:var(--muted);font:10px 'DM Mono',monospace;margin-bottom:9px}
+.artifact-screen figure{margin:0;display:grid;place-items:center;min-height:260px}
+.artifact-screen img{width:100%;height:clamp(250px,32vw,440px);object-fit:contain;object-position:center;border-radius:7px;background:#fff}
+.artifact-screen figcaption{font-size:11px;color:var(--muted);margin-top:9px}
+.artifact-lab[data-view=wireframe] .artifact-hi{display:none}
+.artifact-lab[data-view=hi-fi] .artifact-low{display:none}
+.artifact-lab-note{font-size:11px;color:var(--muted);margin:16px 0 0}
+.process-explorer{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.process-explorer h4{font:24px 'Instrument Serif',serif;margin:5px 0 14px}
+.process-step-list{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px}
+.process-step-list button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 13px;border-radius:8px;font:600 11px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.process-step-list button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.process-step-detail{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:18px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.process-step-detail>span{font:11px 'DM Mono',monospace;color:var(--accent)}
+.process-step-detail b{display:block;font-size:15px;margin-bottom:4px}
+.process-step-detail p{font-size:13px;color:var(--muted);margin:0}
+.artifact-lab button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){.artifact-screen-grid{grid-template-columns:1fr}.artifact-screen figure{min-height:0}.artifact-screen img{height:380px;max-width:420px}.artifact-lab-head{align-items:start}}
+@media(max-width:420px){.artifact-screen img{height:320px}.artifact-switch button{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.artifact-lab *{scroll-behavior:auto;transition:none!important}}
 </style>
 <style>
 :root{--bg:#0A0A0C;--paper:#121216;--ink:#F2EEE6;--muted:#9A968D;--line:#ffffff1c;--accent:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
@@ -329,7 +359,21 @@ p.journey.forEach((x,i)=>{const a=x.split(' — ');flow+='<div class="flow-step"
 let charts='<div class="visual-panel"><div class="artifact-label">KPI DASHBOARD CONCEPT</div><h3>Performance measurement</h3><div class="chart-grid">';
 p.kpis.forEach(k=>{charts+='<div class="chart-card"><b>'+esc(k[0])+'</b><p class="chart-note">'+esc(k[1])+'</p><p class="chart-note">'+esc(k[2])+'</p><div class="ux-kpi-status">Evidence status <strong>'+(p.id==="offgrid"?"Pending live usage":"Illustrative / baseline to validate")+'</strong></div></div>';});
 charts+='</div><p class="chart-note">No fabricated KPI values are plotted. Concept-project baselines and targets require validation.</p></div>';
-return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+walkthrough+comparison+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>';
+return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+walkthrough+comparison+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>'+artifactLab(p);
+}
+function artifactLab(p){
+const exports={medicare:["medicare","MediCare Plus"],novabank:["novabank","NovaBank"],talentbridge:["talentbridge","TalentBridge"],quickbite:["quickbite","QuickBite"],urbanthread:["urbanthread","UrbanThread"]};
+const entry=exports[p.id];
+let screens;
+if(p.id==="offgrid"){
+ screens=[["Storefront home","../assets/screenshots/offgrid-1.webp"],["Shop and filters","../assets/screenshots/offgrid-2.webp"],["Account and support","../assets/screenshots/offgrid-3.webp"]];
+}else if(entry){
+ screens=[1,2,3].map((n)=>["Screen 0"+n,"../assets/ui/"+entry[0]+"-lofi-"+n+".svg","../assets/ui/"+entry[0]+"-hifi-"+n+".svg"]);
+}else{return "";}
+const isClient=p.id==="offgrid";
+const cards=screens.map((s,i)=>'<article class="artifact-screen"><small>SCREEN 0'+(i+1)+' / '+esc(s[0])+'</small><figure>'+(isClient?'<img src="'+s[1]+'" alt="'+esc(p.name+' '+s[0])+'" loading="lazy">':'<img class="artifact-low" src="'+s[1]+'" alt="'+esc(p.name+' '+s[0]+' low-fidelity wireframe')+'" loading="lazy"><img class="artifact-hi" src="'+s[2]+'" alt="'+esc(p.name+' '+s[0]+' high-fidelity UI concept')+'" loading="lazy">')+'</figure><figcaption>'+(isClient?"Live product screenshot":"Same screen specification at two design stages")+'</figcaption></article>').join("");
+const journey=p.journey.map((x,i)=>{const parts=x.split(" — ");return {title:parts[0],detail:parts.slice(1).join(" — ")||x,index:i};});
+return '<section id="visual-artifact-lab"><div class="eyebrow">03 · INTERACTIVE DESIGN ARTEFACTS</div><h2>Explore the work, not just the description.</h2><p class="muted">'+(isClient?"Screens captured from the live THE OFF GRID product.":"Compare the actual low-fidelity and high-fidelity SVG screen exports created for this concept.")+'</p><div class="artifact-lab" data-view="hi-fi"><div class="artifact-lab-head"><div><span class="artifact-tag">SCREEN EXPLORER</span><h3>'+(isClient?"Product screen gallery":"Wireframe to interface")+'</h3></div>'+(isClient?"":'<div class="artifact-switch" role="group" aria-label="Choose screen design stage"><button type="button" data-artifact-view="wireframe" aria-pressed="false">Wireframe</button><button type="button" data-artifact-view="hi-fi" aria-pressed="true">High fidelity</button></div>')+'</div><div class="artifact-screen-grid">'+cards+'</div><p class="artifact-lab-note">'+(isClient?"These are product screenshots. They are not presented as wireframes or usability-test evidence.":"Use the switch to inspect the same project screens before and after visual styling. These are portfolio design artefacts, not claims of tested usability.")+'</p><div class="process-explorer"><span class="artifact-tag">PROCESS WALKTHROUGH</span><h4>Step through the user journey</h4><div class="process-step-list" role="group" aria-label="Select a process step">'+journey.map((x,i)=>'<button type="button" data-process-step="'+i+'" aria-pressed="'+(i===0?'true':'false')+'"><span>0'+(i+1)+'</span> '+esc(x.title)+'</button>').join("")+'</div><div class="process-step-detail" aria-live="polite"><span>STEP 01</span><div><b>'+esc(journey[0].title)+'</b><p>'+esc(journey[0].detail)+'</p></div></div></div></div></section>';
 }
 function designSystemPanel(p,palette){
 const tokens=[["Brand",palette[0],"Primary navigation and key brand surfaces"],["Accent",palette[1],"Primary action and active emphasis"],["Surface",palette[2],"Cards, forms and content surfaces"],["Ink","#20231f","Primary text on light surfaces"],["Muted","#777b73","Supporting labels and helper text"]];
@@ -420,7 +464,11 @@ const projectKind=p.type.includes("Real paid client")?"CLIENT ENGAGEMENT":"INDEP
 const summary=p.type.includes("Real paid client")?"A delivered product experience, documented from requirements through implementation.":"A scenario-led product concept demonstrating analysis, interaction design and validation planning.";
 document.getElementById("app").innerHTML='<div class="hero editorial-hero"><div class="hero-kicker"><span class="eyebrow">CASE FILE / '+esc(projectKind)+'</span><span class="hero-index">BA × PRODUCT DESIGN</span></div><h1>'+esc(p.name)+'</h1><p class="hero-subtitle">'+esc(p.subtitle)+'</p><div class="hero-bottom"><p class="hero-summary">'+esc(summary)+'</p><div class="hero-tags">'+['Discovery','Requirements','User experience','Delivery'].map(x=>'<span class="tag">'+x+'</span>').join('')+'</div></div><div class="meta">'+[['My role',p.role],['Timeline',p.duration],['Engagement',p.type],['Toolkit',p.tools]].map(x=>'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div><div class="hero-scroll-cue"><span>SCROLL TO EXPLORE</span><i></i></div></div><div class="layout editorial-layout"><nav class="toc"><div class="toc-heading"><span class="eyebrow">CONTENTS</span><b>Case study index</b></div>'+nav+'</nav><main class="case-main">'+body+''+(()=>{const i=order.indexOf(p.id),pv=order[(i+order.length-1)%order.length],nx=order[(i+1)%order.length];return '<div class="pn"><a href="#'+pv+'"><small>Previous project</small><b>'+esc(projects[pv].name)+'</b></a><a href="#'+nx+'"><small>Next project</small><b>'+esc(projects[nx].name)+'</b></a></div>'})()+'</main></div>';
 const app=document.getElementById("app");
-app.onclick=(event)=>{const button=event.target.closest(".ux-demo-tab");if(!button)return;const tabs=app.querySelectorAll(".ux-demo-tab");const panels=app.querySelectorAll(".ux-demo-panel");tabs.forEach((tab,index)=>tab.setAttribute("aria-pressed",String(tab===button)));panels.forEach((panel,index)=>{panel.hidden=index!==Number(button.dataset.prototypeIndex);});};
+app.onclick=(event)=>{
+const demo=event.target.closest(".ux-demo-tab");if(demo){const tabs=app.querySelectorAll(".ux-demo-tab"),panels=app.querySelectorAll(".ux-demo-panel");tabs.forEach(tab=>tab.setAttribute("aria-pressed",String(tab===demo)));panels.forEach((panel,index)=>{panel.hidden=index!==Number(demo.dataset.prototypeIndex)});return;}
+const view=event.target.closest("[data-artifact-view]");if(view){const lab=view.closest(".artifact-lab");lab.dataset.view=view.dataset.artifactView;lab.querySelectorAll("[data-artifact-view]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn===view)));return;}
+const step=event.target.closest("[data-process-step]");if(step){const lab=step.closest(".artifact-lab"),p=projects[location.hash.slice(1)||"offgrid"],parts=p.journey[Number(step.dataset.processStep)].split(" — "),detail=lab.querySelector(".process-step-detail");lab.querySelectorAll("[data-process-step]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn===step)));detail.querySelector("span").textContent="STEP "+String(Number(step.dataset.processStep)+1).padStart(2,"0");detail.querySelector("b").textContent=parts[0];detail.querySelector("p").textContent=parts.slice(1).join(" — ")||p.journey[Number(step.dataset.processStep)];}
+};
 }
 render(location.hash.slice(1)||"offgrid");addEventListener("hashchange",()=>{render(location.hash.slice(1)||"offgrid");scrollTo(0,0)});addEventListener("scroll",()=>{const h=document.documentElement;document.getElementById("bar").style.transform="scaleX("+h.scrollTop/(h.scrollHeight-innerHeight||1)+")"},{passive:true});
 </script></body></html>
