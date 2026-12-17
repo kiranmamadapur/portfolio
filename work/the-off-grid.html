@@ -32,6 +32,18 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.
 .benchmark-label{margin:28px 0 12px;color:var(--green);font:600 .76rem var(--sa);letter-spacing:.12em}.benchmark-wrap{overflow-x:auto;border:1px solid var(--ln);border-radius:16px;background:var(--s)}.benchmark{width:100%;border-collapse:collapse;min-width:620px;text-align:left}.benchmark th,.benchmark td{padding:16px 18px;border-bottom:1px solid var(--ln);vertical-align:top}.benchmark th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:600}.benchmark td{font-size:.95rem;color:var(--tx)}.benchmark td:first-child{font-weight:600;color:var(--ac);white-space:nowrap}.benchmark tr:last-child td{border-bottom:0}.benchmark-note{font-size:.86rem;color:var(--mu);margin-top:12px}
 @media(max-width:640px){.benchmark th,.benchmark td{padding:13px 14px;font-size:.86rem}}
  .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ac);color:#0A0A0C;padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip-link:focus{top:12px}.decision-bridge{background:linear-gradient(135deg,#121216,#0d0d10)}.decision-bridge h2{max-width:20ch}.bridge-list{border-top:1px solid var(--ln);margin-top:28px}.bridge-list article{display:grid;grid-template-columns:48px 1fr minmax(190px,.65fr);gap:22px;align-items:center;padding:25px 0;border-bottom:1px solid var(--ln)}.bridge-index{font:italic 1.5rem var(--se);color:var(--ac)}.bridge-list h3{font-size:1.55rem;margin-bottom:7px}.bridge-list p,.bridge-note{font-size:.96rem;color:var(--mu)}.bridge-outcome{padding:16px 18px;border:1px solid var(--ln);border-radius:14px;background:#ffffff08}.bridge-outcome span{display:block;font-size:.68rem;letter-spacing:.12em;color:var(--ac);margin-bottom:7px}.bridge-outcome b{font-size:.92rem;font-weight:500}.bridge-note{margin-top:20px}@media(max-width:640px){.bridge-list article{grid-template-columns:32px 1fr;gap:12px}.bridge-outcome{grid-column:2}.bridge-list h3{font-size:1.35rem}}
+
+/* Case-study reading system */
+:root{scroll-padding-top:88px}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;z-index:1000;pointer-events:none;background:transparent}
+.reading-progress i{display:block;width:0;height:100%;background:var(--progress-accent,var(--green,#c5f36b));transform-origin:left;transition:width .08s linear}
+.case-index{position:fixed;z-index:60;right:max(18px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);display:grid;gap:7px;padding:10px;background:color-mix(in srgb,var(--paper,#f5f4ef) 88%,transparent);border:1px solid var(--line,rgba(23,26,24,.16));backdrop-filter:blur(12px);max-width:170px}
+.case-index a{display:flex;gap:9px;align-items:baseline;padding:7px 8px;text-decoration:none;color:var(--muted,#70736c);font:10px/1.3 'DM Mono',monospace;letter-spacing:.02em;border-left:2px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.case-index a span{opacity:.6;font-size:9px}.case-index a[aria-current="location"]{color:var(--ink,#171a18);border-left-color:var(--progress-accent,var(--green,#c5f36b));background:color-mix(in srgb,var(--progress-accent,var(--green,#c5f36b)) 13%,transparent)}
+.case-index-label{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted,#70736c);padding:4px 8px 2px}
+@media(max-width:1100px){.case-index{right:12px;top:auto;bottom:14px;transform:none;display:flex;max-width:calc(100vw - 24px);overflow-x:auto;gap:3px;padding:6px;box-shadow:0 8px 30px #0002}.case-index-label{display:none}.case-index a{white-space:nowrap;padding:8px 9px}}
+@media(max-width:620px){.case-index{bottom:8px;max-width:calc(100vw - 16px);right:8px}.case-index a{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.case-index a,.reading-progress i{transition:none}}
 </style><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="THE OFF GRID: from idea to a live store and app | Kiran"><meta name="twitter:description" content="How I took THE OFF GRID, a D2C clothing brand, from benchmarking and requirements to a live store and mobile app, with the decisions and trade-offs along the way."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"></head><body><a class="skip-link" href="#main-content">Skip to content</a>
 <nav><div class="wrap"><a class="logo" href="../index.html">Kiran</a><div><a href="../index.html#work">All projects</a><a href="case-study-details.html#offgrid">Full documentation</a><a class="bt" style="margin-left:22px;padding:10px 20px" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Let's talk</a></div></div></nav>
 <main id="main-content" tabindex="-1">
@@ -86,4 +98,19 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.
 </main>
 <footer><div class="wrap">&copy; <span id="y">2026</span> Kiran · Bangalore, India</div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+
+<script>
+(()=>{
+ const main=document.querySelector('main')||document.body;
+ const sections=[...main.querySelectorAll(':scope > section, .wrap > section')].filter(s=>s.querySelector('h2'));
+ if(!sections.length)return;
+ const bar=document.createElement('div');bar.className='reading-progress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Case study reading progress');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');const fill=document.createElement('i');bar.append(fill);document.body.append(bar);
+ const nav=document.createElement('nav');nav.className='case-index';nav.setAttribute('aria-label','On this case study');const label=document.createElement('div');label.className='case-index-label';label.textContent='ON THIS PAGE';nav.append(label);
+ const links=sections.map((section,index)=>{const heading=section.querySelector('h2');let id=section.id;if(!id){id='chapter-'+(index+1);section.id=id}const a=document.createElement('a');a.href='#'+id;a.innerHTML='<span>0'+(index+1)+'</span><b></b>';a.querySelector('b').textContent=heading.textContent.trim();a.setAttribute('aria-label','Jump to '+heading.textContent.trim());nav.append(a);return {section,a}});
+ document.body.append(nav);
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;const pct=max>0?Math.min(100,Math.max(0,scrollY/max*100)):0;fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',String(Math.round(pct)))};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(item=>{if(item.section===entry.target)item.a.setAttribute('aria-current','location');else item.a.removeAttribute('aria-current')})}})},{rootMargin:'-20% 0px -65% 0px'});sections.forEach(s=>observer.observe(s))}
+})();
+</script>
 </body></html>
