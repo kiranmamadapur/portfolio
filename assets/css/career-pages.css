@@ -297,3 +297,42 @@ body:before{display:none!important;background:none!important}
 @keyframes pathway-object-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media(max-width:800px){.hero-art:after{width:70px;height:70px;right:5%;top:8%}.hero-note:after{width:46px;height:46px;right:15px;top:15px}}
 @media(prefers-reduced-motion:reduce){.hero-art:after,.hero-note:after{animation:none!important}.card:hover,.project:hover,.pathway-card:hover{transform:none}}
+
+
+/* CINEMATIC MONOCHROME — dedicated career pathways */
+:root{
+ --bg:#09090b;--panel:#121215;--panel2:#19191e;--line:#ffffff20;
+ --text:#f3f1ed;--muted:#a4a19b;--accent:#ff704f;--accent2:#ff947b;
+ --accent-soft:#ff704f18;--ink:#f3f1ed;--paper:#121215;--white:#f3f1ed;
+ --red:#ff704f;--blue:#ff947b;--lime:#ff704f;color-scheme:dark;
+}
+html,body{background:#09090b!important;color:#f3f1ed!important}
+body:before{display:block!important;content:""!important;background:radial-gradient(ellipse at 78% 8%,#ff704f18,transparent 35%),radial-gradient(ellipse at 5% 45%,#ffffff08,transparent 34%),linear-gradient(130deg,#09090b,#0d0d10 55%,#09090b)!important}
+.top{background:#09090be8!important;border-color:#ffffff20!important;box-shadow:0 10px 35px #0006!important}
+.brand,.links,.links a{color:#f3f1ed!important}
+.links a:hover,.links a[aria-current=page]{color:#ff947b!important}
+.links .contact{border-color:#ff704f80!important;color:#ff947b!important}
+.hero{background:radial-gradient(ellipse at 78% 42%,#ff704f12,transparent 42%),radial-gradient(ellipse at 10% 65%,#ffffff08,transparent 36%)!important}
+.hero h1,.section-head h2,.body h3,.hero-note strong{color:#f3f1ed!important}
+.hero h1 em,.section-head h2 em{color:#ff8061!important}
+.lead,.section-head p,.hero-note p,.body p,.muted{color:#aaa7a1!important}
+.kicker,.eyebrow,.meta{color:#ff947b!important}
+.hero-note,.hero-art{background:linear-gradient(145deg,#1b1b20,#101013)!important;border:1px solid #ffffff24!important;box-shadow:0 30px 80px #0009!important}
+.metric{background:#ffffff08!important;border-color:#ffffff20!important}
+.metric b{color:#ff947b!important}.metric span{color:#aaa7a1!important}
+.btn{border-color:#ffffff35!important;color:#f3f1ed!important;border-radius:999px!important}
+.btn.primary{background:#ff704f!important;border-color:#ff704f!important;color:#111!important}
+.btn:hover{border-color:#ff947b!important}
+.section{border-color:#ffffff20!important}
+.card,.principle,.next a,.tool,.step,.pathway-card{background:linear-gradient(150deg,#17171b,#101013)!important;border:1px solid #ffffff20!important;border-radius:14px!important;color:#f3f1ed!important;box-shadow:0 18px 45px #0006!important}
+.card h3,.card p,.principle h3,.tool h3,.step h3{color:#f3f1ed!important}
+.card:hover,.next a:hover,.card:hover,.project:hover,.pathway-card:hover{border-color:#ff8061!important;box-shadow:0 24px 55px #0009,0 0 0 1px #ff704f20!important}
+.visual,.project-visual,.featured-media{background:radial-gradient(circle at 50% 30%,#28282f,#111114 70%)!important}
+.body{color:#f3f1ed!important}
+.body .meta,.card .meta{color:#ff947b!important}
+.footer{background:#101013!important;color:#f3f1ed!important;border-top:1px solid #ffffff20!important}
+.footer a{color:#ff947b!important}
+.hero-art:after,.hero-note:after{border-color:#ff947b88!important;background:linear-gradient(135deg,#ffffff18,#ff704f38 48%,#ffffff08)!important}
+.skip:focus{background:#ff704f!important;color:#111!important}
+:focus-visible{outline:3px solid #ff947b!important;outline-offset:4px!important}
+@media(prefers-reduced-motion:reduce){.hero-art:after,.hero-note:after{animation:none!important}}
