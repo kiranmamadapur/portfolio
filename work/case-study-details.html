@@ -296,6 +296,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nova-transfer-feedback.success{color:#237345}
 @media(max-width:560px){.nova-transfer-form{grid-template-columns:1fr}.nova-transfer-review dl{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){.nova-transfer-review{animation:novaReveal .24s ease-out}@keyframes novaReveal{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}}
+
+/* TalentBridge interactive hiring workflow */
+.tb-workflow{margin:26px 0;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 18px 48px #171a1809}
+.tb-workflow-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.tb-workflow-head h3{font:400 clamp(25px,4vw,36px) var(--se);margin:7px 0}
+.tb-workflow-flag{font:10px 'DM Mono',monospace;letter-spacing:.08em;padding:7px 10px;border:1px solid var(--line);border-radius:30px;color:var(--muted)}
+.tb-pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0}
+.tb-pipeline span{padding:10px 5px;text-align:center;border:1px solid var(--line);border-radius:8px;color:var(--muted);font:10px 'DM Mono',monospace}
+.tb-pipeline span[aria-current="step"]{background:#f2efff;border-color:#a18cff;color:#332a64}
+.tb-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px}
+.tb-field{display:grid;gap:6px;font-size:12px;font-weight:600}
+.tb-field input,.tb-field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:14px 'Hanken Grotesk',Arial}
+.tb-field small{font-size:10px;color:var(--muted);font-weight:400}
+.tb-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.tb-btn{border:1px solid #332a64;border-radius:30px;padding:11px 17px;background:#332a64;color:white;font:600 12px 'Hanken Grotesk',Arial;cursor:pointer}
+.tb-btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.tb-summary{max-width:700px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tb-summary[hidden],.tb-form[hidden]{display:none}
+.tb-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.tb-summary dt{font:10px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase}
+.tb-summary dd{margin:4px 0 0;font-weight:700}
+.tb-feedback{min-height:24px;margin-top:14px;font-size:12px;color:var(--muted)}
+.tb-feedback.success{color:#237345}
+@media(max-width:560px){.tb-form{grid-template-columns:1fr}.tb-pipeline span{font-size:8px;padding:8px 2px}.tb-summary dl{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){.tb-summary{animation:tbReveal .24s ease-out}@keyframes tbReveal{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}}
 </style>
 <style>
 :root{--bg:#0A0A0C;--paper:#121216;--ink:#F2EEE6;--muted:#9A968D;--line:#ffffff1c;--accent:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
@@ -431,11 +456,16 @@ p.journey.forEach((x,i)=>{const a=x.split(' — ');flow+='<div class="flow-step"
 let charts='<div class="visual-panel"><div class="artifact-label">KPI DASHBOARD CONCEPT</div><h3>Performance measurement</h3><div class="chart-grid">';
 p.kpis.forEach(k=>{charts+='<div class="chart-card"><b>'+esc(k[0])+'</b><p class="chart-note">'+esc(k[1])+'</p><p class="chart-note">'+esc(k[2])+'</p><div class="ux-kpi-status">Evidence status <strong>'+(p.id==="offgrid"?"Pending live usage":"Illustrative / baseline to validate")+'</strong></div></div>';});
 charts+='</div><p class="chart-note">No fabricated KPI values are plotted. Concept-project baselines and targets require validation.</p></div>';
-return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+walkthrough+(p.id==="novabank"?novaTransferPrototype():"")+comparison+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>'+artifactLab(p);
+return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+walkthrough+(p.id==="novabank"?novaTransferPrototype():"")+(p.id==="talentbridge"?talentBridgePrototype():"")+comparison+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>'+artifactLab(p);
 }
 
 function novaTransferPrototype(){
 return '<section class="nova-transfer" id="nova-transfer-simulator" aria-labelledby="nova-transfer-title"><div class="nova-transfer-head"><div><div class="artifact-label">INTERACTIVE PRODUCT DEMO / NOVABANK</div><h3 id="nova-transfer-title">Try the transfer journey.</h3><p class="ux-intro">A small, self-contained prototype showing recipient selection, amount review and confirmation states.</p></div><span class="nova-transfer-flag">SIMULATED · NO MONEY MOVES</span></div><div class="nova-transfer-steps" aria-label="Transfer progress"><div class="nova-transfer-step" data-nova-progress="1" aria-current="step">01 / DETAILS</div><div class="nova-transfer-step" data-nova-progress="2">02 / REVIEW</div><div class="nova-transfer-step" data-nova-progress="3">03 / CONFIRM</div></div><form class="nova-transfer-form" data-nova-form><label class="nova-transfer-field">Payee<select name="payee" required><option value="">Choose a saved beneficiary</option><option value="Aarav Sharma · •••• 9012">Aarav Sharma · •••• 9012</option><option value="Meera Rao · •••• 3176">Meera Rao · •••• 3176</option></select><small>Saved beneficiaries in this fictional demo.</small></label><label class="nova-transfer-field">Transfer amount (₹)<input name="amount" type="number" min="1" step="1" placeholder="e.g. 2500" required><small>Enter a positive whole-rupee amount.</small></label><div class="nova-transfer-field"><span>From account</span><div class="nova-transfer-review"><b>Savings account</b><small>•••• 4821 · Demo account</small></div></div><div class="nova-transfer-field"><span>Transfer type</span><div class="nova-transfer-review"><b>Domestic transfer</b><small>Illustrative product scenario</small></div></div><div class="nova-transfer-actions"><button class="nova-transfer-btn" type="submit">Review transfer →</button></div></form><div class="nova-transfer-review" data-nova-review hidden><div class="artifact-label">CHECK BEFORE SENDING</div><h4>Review your transfer</h4><dl><div><dt>Payee</dt><dd data-nova-payee></dd></div><div><dt>Amount</dt><dd data-nova-amount></dd></div><div><dt>From</dt><dd>Savings · •••• 4821</dd></div><div><dt>Transfer type</dt><dd>Domestic</dd></div></dl><div class="nova-transfer-actions"><button class="nova-transfer-btn" type="button" data-nova-confirm>Confirm demo transfer</button><button class="nova-transfer-btn secondary" type="button" data-nova-edit>← Edit details</button></div></div><p class="nova-transfer-feedback" data-nova-feedback aria-live="polite">Choose a beneficiary and enter an amount to begin.</p><p class="chart-note">Concept interaction only: no bank connection, OTP, account validation or payment is performed. Production flows require secure authentication, server-side limit checks and transaction-status handling.</p></section>';
+}
+
+
+function talentBridgePrototype(){
+return '<section class="tb-workflow" id="talentbridge-workflow" aria-labelledby="tb-title"><div class="tb-workflow-head"><div><div class="artifact-label">INTERACTIVE PRODUCT DEMO / TALENTBRIDGE</div><h3 id="tb-title">Move a candidate forward.</h3><p class="ux-intro">Explore a lightweight recruiter workflow from candidate review to interview scheduling.</p></div><span class="tb-workflow-flag">SIMULATED · NO INVITATION SENT</span></div><div class="tb-pipeline" aria-label="Hiring pipeline"><span data-tb-stage="Applied" aria-current="step">APPLIED</span><span data-tb-stage="Screening">SCREENING</span><span data-tb-stage="Interview">INTERVIEW</span><span data-tb-stage="Offer">OFFER</span></div><form class="tb-form" data-tb-form><label class="tb-field">Candidate<select name="candidate" required><option value="">Select candidate</option><option value="Aanya Shah · Product Analyst">Aanya Shah · Product Analyst</option><option value="Rohan Mehta · Business Analyst">Rohan Mehta · Business Analyst</option><option value="Ishita Rao · UX Researcher">Ishita Rao · UX Researcher</option></select><small>Fictional candidate records for this portfolio demo.</small></label><label class="tb-field">Move to stage<select name="stage" required><option value="Screening">Screening</option><option value="Interview">Interview</option><option value="Offer">Offer</option></select></label><label class="tb-field">Interview date<input type="date" name="date" required></label><label class="tb-field">Interview time<select name="time" required><option value="">Choose a slot</option><option>10:00 AM</option><option>11:30 AM</option><option>02:00 PM</option></select><small>Scheduling details are illustrative.</small></label><div class="tb-actions"><button class="tb-btn" type="submit">Review candidate update →</button></div></form><div class="tb-summary" data-tb-summary hidden><div class="artifact-label">REVIEW WORKFLOW UPDATE</div><h4>Check the next step</h4><dl><div><dt>Candidate</dt><dd data-tb-candidate></dd></div><div><dt>New stage</dt><dd data-tb-stage-value></dd></div><div><dt>Interview date</dt><dd data-tb-date></dd></div><div><dt>Interview time</dt><dd data-tb-time></dd></div></dl><div class="tb-actions"><button class="tb-btn" type="button" data-tb-confirm>Confirm demo update</button><button class="tb-btn secondary" type="button" data-tb-edit>← Edit details</button></div></div><p class="tb-feedback" data-tb-feedback aria-live="polite">Select a candidate and proposed next step to begin.</p><p class="chart-note">Concept interaction only: no applicant data is stored, no calendar is connected and no interview invitation is sent. A production workflow would require role-based access, availability checks, consent and notification handling.</p></section>';
 }
 
 function artifactLab(p){
@@ -623,6 +653,33 @@ document.addEventListener("click",event=>{
  review.querySelectorAll("button").forEach(button=>button.disabled=true);
  root.querySelectorAll("[data-nova-progress]").forEach(step=>{step.removeAttribute("aria-current");if(step.dataset.novaProgress==="3")step.setAttribute("aria-current","step")});
  feedback.classList.add("success");feedback.textContent="Demo complete — simulated transfer confirmed. Reference: NB-DEMO-2048. No money was moved.";
+ confirm.textContent="Demo confirmed";
+});
+</script>
+
+<script>
+document.addEventListener("submit",event=>{
+ const form=event.target.closest("[data-tb-form]");if(!form)return;
+ event.preventDefault();if(!form.reportValidity())return;
+ const root=form.closest("#talentbridge-workflow");if(!root)return;
+ const data=new FormData(form),candidate=String(data.get("candidate")||""),stage=String(data.get("stage")||""),date=String(data.get("date")||""),time=String(data.get("time")||"");
+ if(!candidate||!stage||!date||!time){root.querySelector("[data-tb-feedback]").textContent="Complete each field before reviewing.";return;}
+ const parsed=new Date(date+"T12:00:00");if(Number.isNaN(parsed.getTime()))return;
+ root.querySelector("[data-tb-candidate]").textContent=candidate;
+ root.querySelector("[data-tb-stage-value]").textContent=stage;
+ root.querySelector("[data-tb-date]").textContent=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric"}).format(parsed);
+ root.querySelector("[data-tb-time]").textContent=time;
+ root.querySelector("[data-tb-form]").hidden=true;root.querySelector("[data-tb-summary]").hidden=false;
+ root.querySelectorAll("[data-tb-stage]").forEach(el=>{el.removeAttribute("aria-current");if(el.dataset.tbStage===stage)el.setAttribute("aria-current","step")});
+ root.querySelector("[data-tb-feedback]").textContent="Review the candidate and proposed interview details.";
+});
+document.addEventListener("click",event=>{
+ const confirm=event.target.closest("[data-tb-confirm]"),edit=event.target.closest("[data-tb-edit]");if(!confirm&&!edit)return;
+ const root=event.target.closest("#talentbridge-workflow");if(!root)return;
+ const form=root.querySelector("[data-tb-form]"),summary=root.querySelector("[data-tb-summary]"),feedback=root.querySelector("[data-tb-feedback]");
+ if(edit){summary.hidden=true;form.hidden=false;feedback.textContent="Edit the candidate workflow, then review again.";form.querySelector('[name="candidate"]').focus();return;}
+ summary.querySelectorAll("button").forEach(button=>button.disabled=true);
+ feedback.classList.add("success");feedback.textContent="Demo update confirmed. Reference: TB-DEMO-1042. No invitation was sent.";
  confirm.textContent="Demo confirmed";
 });
 </script>
