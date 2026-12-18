@@ -11,7 +11,28 @@ h2{font:400 clamp(2rem,4vw,2.9rem)/1.05 var(--se)!important;letter-spacing:-.02e
 .notice{background:#d7ff6410!important;border-left-color:var(--green)!important;color:#d8d3c8!important;border-radius:0 12px 12px 0}.table th{background:#181820!important;color:var(--muted)!important;font-family:var(--sa)!important}.table td,.table th{border-color:var(--line)!important}.pill{background:#d7ff6418!important;color:var(--green)!important}.arrow{color:var(--green)!important}.offgrid-visuals img{background:#17171d!important}
 .back{border:1px solid #ffffff30;border-radius:99px;padding:12px 22px!important;transition:.25s;font-family:var(--sa)}.back:hover{background:var(--green);color:#0A0A0C;border-color:var(--green)}
 @media(max-width:640px){.nav .bt{display:none}}
-</style><link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml"><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style><meta property="og:title" content="Business Analysis Toolkit — Kiran"><meta property="og:description" content="Illustrative business analysis artefacts: problem statement, stakeholder map, user stories, acceptance criteria, requirements traceability and UAT examples."><meta property="og:type" content="article"><meta property="og:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Business Analysis Toolkit — Kiran"><meta name="twitter:description" content="Illustrative business analysis artefacts: problem statement, stakeholder map, user stories, acceptance criteria, requirements traceability and UAT examples."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"><link rel="stylesheet" href="../assets/css/case-study-system.css">
+<style>
+/* Interactive traceability explorer */
+.trace-explorer{margin-top:22px;padding:clamp(20px,4vw,32px);border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.trace-explorer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}
+.trace-explorer-head h3{margin:5px 0;font-size:1.1rem}
+.trace-explorer-head p{margin:0;font-size:.82rem;color:var(--muted)!important}
+.trace-selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.trace-selectors button{min-height:74px;padding:13px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#19191f;color:var(--ink);font:600 .82rem/1.45 var(--sa);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.trace-selectors button span{display:block;margin-bottom:6px;color:var(--green);font:600 .65rem var(--sa);letter-spacing:.08em}
+.trace-selectors button:hover{transform:translateY(-2px);border-color:var(--green)}
+.trace-selectors button[aria-pressed=true]{border-color:var(--green);background:#d7ff6412;box-shadow:inset 0 0 0 1px #d7ff6430}
+.trace-selectors button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.trace-detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.trace-detail article{min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#17171d}
+.trace-detail small{display:block;color:var(--green);font:600 .65rem var(--sa);letter-spacing:.08em;text-transform:uppercase}
+.trace-detail b{display:block;margin:8px 0 5px;font-size:.9rem}
+.trace-detail p{margin:0;color:#b9b4a9!important;font-size:.78rem;overflow-wrap:anywhere}
+.trace-detail [data-trace-tests]{font-family:ui-monospace,monospace;color:var(--ink)!important}
+.trace-explorer-note{margin:14px 0 0;color:var(--muted)!important;font-size:.72rem}
+@media(max-width:650px){.trace-selectors,.trace-detail{grid-template-columns:1fr}.trace-selectors button{min-height:0}.trace-explorer-head{display:block}}
+@media(prefers-reduced-motion:reduce){.trace-selectors button{transition:none}.trace-selectors button:hover{transform:none}}
+</style></style><link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml"><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style><meta property="og:title" content="Business Analysis Toolkit — Kiran"><meta property="og:description" content="Illustrative business analysis artefacts: problem statement, stakeholder map, user stories, acceptance criteria, requirements traceability and UAT examples."><meta property="og:type" content="article"><meta property="og:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Business Analysis Toolkit — Kiran"><meta name="twitter:description" content="Illustrative business analysis artefacts: problem statement, stakeholder map, user stories, acceptance criteria, requirements traceability and UAT examples."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"><link rel="stylesheet" href="../assets/css/case-study-system.css">
 </head><body><div class="wrap"><nav class="nav"><a href="../index.html">← Kiran</a><a class="bt" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Let's talk</a></nav><main><header class="hero"><div class="eyebrow">PRACTICAL ARTEFACTS / 01</div><h1>Turn ambiguity<br>into <em>clarity.</em></h1><p class="lead">A compact set of business analysis examples showing how I structure a problem, capture requirements, define acceptance and connect delivery back to business needs.</p><div class="notice"><strong>Portfolio demonstration only.</strong> The example below uses a fictional online retail scenario and illustrative requirements. It is not a client deliverable, production specification or evidence of a live implementation.</div></header>
 <section class="section"><div class="label">01 / PROBLEM DEFINITION</div><h2>Start with the business problem.</h2><p class="desc">Scenario: customers struggle to find the right product variant before adding an item to their basket. The retailer wants to reduce avoidable selection errors and make product discovery clearer.</p><div class="sheet"><h3>Problem statement</h3><p>Customers need a clearer way to identify available product sizes and colours because variant information is not consistently visible during product selection. This creates uncertainty and may interrupt the shopping journey.</p><h3>Business objective</h3><p>Improve clarity of product-variant selection and make availability information easier to understand.</p><h3>In scope (illustrative)</h3><ul><li>Display available size and colour options.</li><li>Indicate unavailable variants.</li><li>Require a valid variant selection before adding to basket.</li></ul></div></section>
 <section class="section"><div class="label">02 / STAKEHOLDER VIEW</div><h2>Understand who needs what.</h2><div class="sheet"><table class="table"><thead><tr><th>Stakeholder</th><th>Interest / need</th><th>Engagement</th></tr></thead><tbody><tr><td>Customer</td><td>Understand available options before purchase.</td><td>Journey review / usability feedback</td></tr><tr><td>Store / catalogue team</td><td>Maintain accurate variant and stock information.</td><td>Requirements discussion</td></tr><tr><td>Product owner</td><td>Prioritise scope against business value.</td><td>Scope and acceptance review</td></tr><tr><td>Development team</td><td>Clear rules, states and edge cases.</td><td>Refinement and clarification</td></tr></tbody></table></div></section>
@@ -19,6 +40,25 @@ h2{font:400 clamp(2rem,4vw,2.9rem)/1.05 var(--se)!important;letter-spacing:-.02e
 <section class="section"><div class="label">04 / USER STORY + ACCEPTANCE</div><h2>Define what “done” means.</h2><div class="sheet"><h3>User story — US-01</h3><p>As a shopper, I want to see which product sizes are available, so that I can select a valid option with confidence.</p><h3>Acceptance criteria</h3><p><strong>Given</strong> a product has multiple size variants<br><strong>When</strong> I open its product page<br><strong>Then</strong> each available size is presented as a selectable option.</p><p><strong>Given</strong> a size is unavailable<br><strong>When</strong> I view the size selector<br><strong>Then</strong> that size is clearly marked unavailable and cannot be selected.</p><p><strong>Given</strong> I have not selected a size<br><strong>When</strong> I try to add the product to my basket<br><strong>Then</strong> I am prompted to select a valid size.</p></div></section>
 <section class="section"><div class="label">05 / PROCESS VIEW</div><h2>Show the happy path and decision.</h2><div class="sheet"><h3>Variant selection — simplified flow</h3><div class="flow"><span class="node">Open product</span><span class="arrow">→</span><span class="node">View variants</span><span class="arrow">→</span><span class="node">Choose size</span><span class="arrow">→</span><span class="node">Check availability</span><span class="arrow">→</span><span class="node">Add to basket</span></div><p><strong>Exception:</strong> if the selected variant is unavailable, prevent basket addition and guide the shopper to choose another available option.</p></div></section>
 <section class="section"><div class="label">06 / TRACEABILITY</div><h2>Connect need to validation.</h2><div class="sheet"><table class="table"><thead><tr><th>Business need</th><th>Requirement</th><th>User story</th><th>Test reference</th></tr></thead><tbody><tr><td>Clear size availability</td><td>FR-01, FR-02</td><td>US-01</td><td>UAT-01, UAT-02</td></tr><tr><td>Prevent invalid selection</td><td>FR-03</td><td>US-01</td><td>UAT-03</td></tr><tr><td>Mobile usability</td><td>NFR-01</td><td>US-01</td><td>UAT-04</td></tr></tbody></table></div></section>
+<section class="section" id="traceability-explorer">
+ <div class="label">INTERACTIVE BA ARTEFACT / TRACEABILITY</div>
+ <h2>Follow a business need through to a test.</h2>
+ <p class="desc">Select a business need to inspect the linked functional requirements, user story and UAT references. This demonstrates how traceability helps keep scope and validation connected.</p>
+ <div class="trace-explorer">
+  <div class="trace-explorer-head"><div><span class="pill">LIVE EXPLORER</span><h3 data-trace-title>Clear size availability</h3><p>Choose a need to update its trace.</p></div><span class="label">NEED → REQUIREMENT → STORY → TEST</span></div>
+  <div class="trace-selectors" role="group" aria-label="Select a business need">
+   <button type="button" data-trace-choice="0" aria-pressed="true"><span>NEED 01</span>Clear size availability</button>
+   <button type="button" data-trace-choice="1" aria-pressed="false"><span>NEED 02</span>Prevent invalid selection</button>
+   <button type="button" data-trace-choice="2" aria-pressed="false"><span>NEED 03</span>Mobile usability</button>
+  </div>
+  <div class="trace-detail" aria-live="polite" aria-atomic="true">
+   <article><small>01 / REQUIREMENTS</small><b data-trace-req>FR-01 · FR-02</b><p>Show available sizes and clearly distinguish unavailable variants.</p></article>
+   <article><small>02 / USER STORY</small><b data-trace-story>US-01</b><p>As a shopper, see available sizes so I can select a valid option confidently.</p></article>
+   <article><small>03 / UAT REFERENCES</small><b data-trace-tests>UAT-01 · UAT-02</b><p>Verify selectable options and unavailable-size behaviour.</p></article>
+  </div>
+  <p class="trace-explorer-note">All links reflect the illustrative requirements and test cases documented in this fictional retail scenario.</p>
+ </div>
+</section>
 <section class="section"><div class="label">07 / UAT EXAMPLES</div><h2>Validate from the user's perspective.</h2><div class="sheet"><table class="table"><thead><tr><th>Test ID</th><th>Scenario</th><th>Expected result</th></tr></thead><tbody><tr><td>UAT-01</td><td>Open a product with available sizes.</td><td>Available sizes are visible and selectable.</td></tr><tr><td>UAT-02</td><td>View a product with one unavailable size.</td><td>Unavailable size is identified and disabled.</td></tr><tr><td>UAT-03</td><td>Attempt basket addition without selecting a size.</td><td>Action is blocked and a helpful prompt appears.</td></tr><tr><td>UAT-04</td><td>Use the size selector on a narrow mobile viewport.</td><td>Options remain readable and operable.</td></tr></tbody></table></div></section>
 
 <section class="section" id="downloadable-templates">
@@ -33,4 +73,23 @@ h2{font:400 clamp(2rem,4vw,2.9rem)/1.05 var(--se)!important;letter-spacing:-.02e
     <article class="sheet"><span class="pill">CSV · Download</span><h3>UAT test cases</h3><p>Capture preconditions, steps, expected and actual results, defects and execution.</p><a class="bt" download href="../documents/uat-test-case-template.csv">Download CSV ↓</a></article>
   </div>
   <div class="notice"><strong>How to use:</strong> Open an HTML template, enter your project information, then use your browser’s Print → Save as PDF. CSV files can be opened in Excel, Google Sheets or imported into compatible backlog tools. Replace all sample rows before project use.</div>
-</section></main><footer class="footer"><a href="../index.html" style="color:inherit;text-decoration:none">← RETURN TO PORTFOLIO</a><span>ILLUSTRATIVE SAMPLE / NOT CLIENT WORK</span></footer></div></body></html>
+</section></main><footer class="footer"><a href="../index.html" style="color:inherit;text-decoration:none">← RETURN TO PORTFOLIO</a><span>ILLUSTRATIVE SAMPLE / NOT CLIENT WORK</span></footer></div><script>
+(()=> {
+ const root=document.querySelector('#traceability-explorer');if(!root)return;
+ const records=[
+  {title:'Clear size availability',req:'FR-01 · FR-02',reqCopy:'Show available sizes and clearly distinguish unavailable variants.',story:'US-01',storyCopy:'As a shopper, see available sizes so I can select a valid option confidently.',tests:'UAT-01 · UAT-02',testCopy:'Verify selectable options and unavailable-size behaviour.'},
+  {title:'Prevent invalid selection',req:'FR-03',reqCopy:'Require a valid size selection before allowing basket addition.',story:'US-01',storyCopy:'As a shopper, choose a valid size before adding a product to my basket.',tests:'UAT-03',testCopy:'Attempt basket addition without a selected size and confirm the action is blocked with guidance.'},
+  {title:'Mobile usability',req:'NFR-01',reqCopy:'Keep variant controls usable on supported mobile and desktop layouts.',story:'US-01',storyCopy:'As a shopper, use the size selector comfortably on my device.',tests:'UAT-04',testCopy:'Use the selector at a narrow mobile viewport and confirm options remain readable and operable.'}
+ ];
+ const buttons=[...root.querySelectorAll('[data-trace-choice]')];
+ const title=root.querySelector('[data-trace-title]'),req=root.querySelector('[data-trace-req]'),story=root.querySelector('[data-trace-story]'),tests=root.querySelector('[data-trace-tests]');
+ const descriptions=[...root.querySelectorAll('.trace-detail article p')];
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  const item=records[Number(button.dataset.traceChoice)];if(!item)return;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(b===button)));
+  title.textContent=item.title;req.textContent=item.req;story.textContent=item.story;tests.textContent=item.tests;
+  descriptions[0].textContent=item.reqCopy;descriptions[1].textContent=item.storyCopy;descriptions[2].textContent=item.testCopy;
+ }));
+})();
+</script>
+</body></html>
