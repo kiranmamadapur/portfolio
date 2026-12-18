@@ -1,0 +1,58 @@
+/* Shared visual system for Kiran's Business Analysis and Product Design pages */
+:root{
+  --bg:#090b10;--panel:#11151e;--panel2:#151b26;--line:#ffffff20;
+  --text:#f4f3ef;--muted:#a4a9b5;--accent:#c7f36b;--accent2:#83d9e7;
+  --accent-soft:#c7f36b18;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif;
+  --serif:'Playfair Display',serif;
+}
+html{scroll-padding-top:96px}
+body:before{
+  background:
+    radial-gradient(ellipse at 78% 8%,#34436a38,transparent 35%),
+    radial-gradient(ellipse at 5% 45%,#253e4230,transparent 34%),
+    linear-gradient(130deg,#090b10,#0b0e15 55%,#0a0b11);
+}
+.top{z-index:50;background:#090b10e8;border-bottom:1px solid var(--line)}
+.nav{min-height:78px}
+.brand{font-size:25px;color:var(--text)}
+.brand span{color:var(--accent)}
+.links{gap:clamp(12px,2vw,24px);font:600 12px var(--sans);color:#c4c8d1}
+.links a{transition:color .2s ease}
+.links a:hover,.links a[aria-current=page]{color:var(--accent)}
+.links .contact{border:1px solid #c7f36b80;color:var(--accent);padding:10px 16px;border-radius:99px}
+.hero{isolation:isolate}
+.kicker,.eyebrow{color:var(--accent)}
+.kicker:before{background:var(--accent)}
+.hero h1,.section-head h2{color:var(--text)}
+.hero h1 em,.section-head h2 em{color:var(--accent)}
+.btn{min-height:46px;border-radius:8px;font:700 12px var(--display);transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#10150a}
+.btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card,.hero-note,.principle,.next a,.tool,.step{border-color:var(--line);box-shadow:none}
+.card{background:linear-gradient(145deg,#151b26,#0e121a);border-radius:16px}
+.card:hover{border-color:#c7f36b80}
+.card-link,.text-link{color:var(--accent)}
+.tags span{border-color:#ffffff25}
+.section{border-color:var(--line)}
+.metric b,.step b{color:var(--accent)}
+.next a{transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.next a:hover{transform:translateY(-3px);border-color:#c7f36b80;background:#c7f36b08}
+.footer{border-color:var(--line);color:#929baa}
+.footer a:hover{color:var(--accent)}
+::selection{background:var(--accent);color:#10150a}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:800px){
+  .nav{min-height:70px}
+  .links{gap:12px}
+}
+@media(max-width:600px){
+  .nav{height:auto;min-height:66px;gap:12px}
+  .brand{font-size:23px;flex:0 0 auto}
+  .links{display:flex;flex:1;justify-content:flex-end;gap:clamp(7px,2vw,12px);font-size:10px;white-space:nowrap}
+  .links a:nth-child(2){display:inline}
+  .links .contact{padding:8px 10px}
+  .hero{padding-top:72px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
