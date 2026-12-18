@@ -186,3 +186,46 @@ img{max-width:100%}
 .product-design-page .depth-toggle[aria-checked=true]{background:#ffb09c!important}
 .product-design-page .story-step[aria-pressed=true]{background:#171717!important;border-color:#171717!important}
 .product-design-page .object-controls button[aria-pressed=true]{background:#171717!important;border-color:#171717!important}
+
+/* Re-art-direct the 3D lab as part of the same dark editorial portfolio */
+.product-design-page .three-showcase{
+  background:radial-gradient(ellipse at 88% 0%,rgba(255,112,79,.12),transparent 38%),linear-gradient(145deg,#171a1f,#0e1013)!important;
+  border:1px solid rgba(255,255,255,.2)!important;border-radius:20px!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.35)!important;color:#f4f3ef!important
+}
+.product-design-page .three-showcase:before,.product-design-page .three-showcase:after{border-color:rgba(255,112,79,.22)!important}
+.product-design-page .three-heading{color:#f4f3ef!important}
+.product-design-page .three-intro{color:#a7a9ad!important}
+.product-design-page .lab-stamp{border-color:rgba(255,255,255,.3)!important;color:#f4f3ef!important}
+.product-design-page .lab-stamp span{color:#ff947b!important}
+.product-design-page .three-card{
+  background:linear-gradient(150deg,#20242b,#14171b)!important;border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:14px!important;color:#f4f3ef!important;box-shadow:0 16px 40px rgba(0,0,0,.22)!important
+}
+.product-design-page .three-card h3,.product-design-page .object-copy h3{color:#f4f3ef!important}
+.product-design-page .three-card>p,.product-design-page .object-copy p{color:#a7a9ad!important}
+.product-design-page .lab-card-top,.product-design-page .three-kicker{color:#ff947b!important}
+.product-design-page .component-stage,.product-design-page .device-stage{background:radial-gradient(ellipse at center,rgba(255,112,79,.08),transparent 70%)}
+.product-design-page .component-shadow{background:rgba(0,0,0,.38)!important}
+.product-design-page .depth-button{background:#ff704f!important;color:#111!important;border-color:#ff947b!important;box-shadow:0 7px 0 #6f3023,0 14px 28px rgba(0,0,0,.4)!important}
+.product-design-page .depth-button:hover{box-shadow:0 10px 0 #6f3023,0 20px 32px rgba(0,0,0,.48)!important}
+.product-design-page .depth-toggle{background:#292d34!important;border-color:#777!important}
+.product-design-page .depth-toggle:after{background:#f4f3ef!important}
+.product-design-page .depth-toggle[aria-checked=true]{background:#ff704f!important}
+.product-design-page .story-panel{background:#111317!important;border-color:rgba(255,255,255,.2)!important}
+.product-design-page .story-panel strong{color:#f4f3ef!important}
+.product-design-page .story-panel p{color:#a7a9ad!important}
+.product-design-page .story-step{background:#20242b!important;color:#f4f3ef!important;border-color:rgba(255,255,255,.22)!important}
+.product-design-page .story-step[aria-pressed=true]{background:#ff704f!important;color:#111!important;border-color:#ff704f!important}
+.product-design-page .spatial-stage,.product-design-page .object-stage{
+  background:radial-gradient(ellipse at 50% 45%,#292d34,#111317 75%)!important
+}
+.product-design-page .spatial-orbit{border-color:rgba(255,148,123,.7)!important}
+.product-design-page .spatial-panel{background:#20242b!important;border-color:rgba(255,255,255,.25)!important;box-shadow:8px 8px 0 #ff704f!important}
+.product-design-page .spatial-panel b{color:#f4f3ef!important}
+.product-design-page .spatial-panel span{color:#a7a9ad!important}
+.product-design-page .spatial-dots i{background:#ff704f!important}
+.product-design-page .object-card{background:linear-gradient(145deg,#171a1f,#101216)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:18px!important;box-shadow:0 24px 60px rgba(0,0,0,.32)!important}
+.product-design-page .object-caption{color:#c5c5c0!important}
+.product-design-page .object-controls button{background:#20242b!important;color:#f4f3ef!important;border-color:rgba(255,255,255,.24)!important}
+.product-design-page .object-controls button[aria-pressed=true]{background:#ff704f!important;color:#111!important;border-color:#ff704f!important}
