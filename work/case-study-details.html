@@ -545,4 +545,29 @@ document.addEventListener("click",event=>{const button=event.target.closest("[da
 })();
 </script>
 
+
+<script>
+(()=>{
+ const app=document.querySelector('#app');if(!app)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const sections=()=>[...app.querySelectorAll('.case-section[id]')];
+ const tocLinks=()=>[...app.querySelectorAll('.editorial-layout .toc a[href^="#s"]')];
+ const markActive=id=>{tocLinks().forEach(a=>{const active=a.getAttribute('href')==='#'+id;if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});sections().forEach(s=>s.classList.toggle('is-story-active',s.id===id))};
+ let sectionObserver;
+ const observeStory=()=>{
+  if(sectionObserver)sectionObserver.disconnect();
+  const all=sections();if(!all.length)return;
+  if(!('IntersectionObserver'in window)){markActive(all[0].id);return}
+  sectionObserver=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)markActive(visible.target.id)},{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});
+  all.forEach(s=>sectionObserver.observe(s));
+ };
+ const focusSection=section=>{if(!section)return;section.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});if(!section.hasAttribute('tabindex'))section.setAttribute('tabindex','-1');section.focus({preventScroll:true});history.replaceState(null,'','#'+section.id);markActive(section.id)};
+ app.addEventListener('click',event=>{const link=event.target.closest('.editorial-layout .toc a[href^="#s"]');if(!link)return;const target=app.querySelector(link.getAttribute('href'));if(target){event.preventDefault();focusSection(target)}});
+ const setupSwipe=()=>app.querySelectorAll('.ux-walkthrough').forEach(walk=>{if(walk.dataset.swipeReady)return;walk.dataset.swipeReady='1';let startX=0,startY=0;walk.addEventListener('touchstart',e=>{if(e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY}},{passive:true});walk.addEventListener('touchend',e=>{if(!startX||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;startX=0;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;const tabs=[...walk.querySelectorAll('.ux-demo-tab')],active=tabs.findIndex(t=>t.getAttribute('aria-pressed')==='true');const next=Math.max(0,Math.min(tabs.length-1,active+(dx<0?1:-1)));if(tabs[next]&&next!==active)tabs[next].click()},{passive:true});});};
+ const refresh=()=>{observeStory();setupSwipe()};
+ refresh();new MutationObserver(refresh).observe(app,{childList:true,subtree:true});
+ window.addEventListener('hashchange',()=>{const target=app.querySelector(location.hash);if(target?.classList.contains('case-section'))markActive(target.id)});
+})();
+</script>
+
 </body></html>
