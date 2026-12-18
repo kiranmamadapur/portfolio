@@ -70,3 +70,28 @@
   .center-hero-content .hero-proof{max-width:300px;margin-inline:auto;line-height:1.8}
 }
 @media(prefers-reduced-motion:reduce){.center-portrait-image{transform:none}}
+
+
+/* Recruiter-first credibility strip and clearer primary conversion */
+.credibility-strip{position:relative;z-index:2;border-block:1px solid var(--line);background:linear-gradient(90deg,#111317,#17191d 50%,#111317)}
+.credibility-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.credibility-item{display:flex;min-height:112px;flex-direction:column;justify-content:center;gap:5px;padding:18px 24px;border-right:1px solid var(--line)}
+.credibility-item:first-child{border-left:1px solid var(--line)}
+.credibility-value{color:var(--ink);font:850 clamp(19px,2.2vw,27px)/1 var(--sans);letter-spacing:-.06em}
+.credibility-item:first-child .credibility-value,.credibility-item:nth-child(2) .credibility-value{color:var(--accent)}
+.credibility-label{color:var(--muted);font:700 9px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.hero-resume-link{padding:10px 0;border-bottom:1px solid #ffffff55}
+.hero-resume-link:hover{border-color:var(--accent)}
+@media(max-width:760px){
+ .credibility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .credibility-item{min-height:92px;padding:15px 17px;border-bottom:1px solid var(--line)}
+ .credibility-item:nth-child(odd){border-left:1px solid var(--line)}
+ .credibility-item:nth-child(even){border-right:1px solid var(--line)}
+ .center-hero-content .brutal-actions{flex-wrap:wrap;gap:14px 20px}
+}
+@media(max-width:440px){
+ .credibility-item{min-height:84px;padding:13px}
+ .credibility-label{font-size:8px}
+ .center-hero-content .brutal-actions{flex-direction:column;gap:13px}
+ .center-hero-content .hero-resume-link{margin-top:1px}
+}
