@@ -345,6 +345,56 @@ html.js .reveal.visible{opacity:1;transform:none}
   .education-mark{min-height:54px}
   .contact-inner .actions{align-items:center}
 }
+/* Mobile refinement — touch, safe-area and drawer resilience */
+@media(max-width:650px){
+  .topbar{padding-top:env(safe-area-inset-top)}
+  .nav{height:64px}
+  .menu-toggle{width:46px;height:46px;display:grid;align-content:center;justify-items:center}
+  .menu-toggle span{width:20px}
+  .navlinks{top:calc(64px + env(safe-area-inset-top));max-height:calc(100dvh - 64px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;padding:10px var(--gutter) max(22px,env(safe-area-inset-bottom))}
+  .navlinks a{display:flex;min-height:48px;align-items:center;padding:12px 4px;font-size:14px}
+  .navlinks .nav-cta{justify-content:center;min-height:48px}
+  .reference-hero{padding-top:calc(104px + env(safe-area-inset-top))}
+  .brutal-copy h1{max-width:10ch}
+  .brutal-copy h2,.brutal-intro{max-width:58ch}
+  .brutal-actions{gap:13px}
+  .ref-button,.btn{min-height:46px}
+  .work-filters{width:100%;gap:8px}
+  .work-filter{min-height:44px;padding:10px 14px;font-size:11px}
+  .featured-copy{padding:24px 20px}
+  .project{min-height:0}
+  .project-body{padding:20px}
+  .pathway-card{min-height:270px}
+  .contact-email{overflow-wrap:anywhere}
+}
+@media(max-width:440px){
+  .wrap{width:calc(100% - 36px)}
+  .section{padding-block:66px}
+  .reference-hero{padding-bottom:42px}
+  .brutal-kicker{max-width:100%;border-radius:12px;line-height:1.6}
+  .brutal-copy h1{font-size:clamp(52px,13vw,68px)}
+  .ref-stage{min-height:340px}
+  .brutal-portrait-wrap{left:21%;width:59%}
+  .portfolio-3d-object{left:-2%;top:10%;width:106px;height:106px}
+  .ref-panel{right:-1%;bottom:4%;width:120px}
+  .ref-panel span{font-size:6px}
+  .ref-panel img{height:98px}
+  .hero-proof{max-width:34ch;line-height:1.8}
+  .featured-media,.featured-media img{min-height:230px}
+  .project-visual{min-height:205px}
+  .project-visual>img{height:205px}
+  .experience-card{padding:19px}
+  .contact-inner h2{font-size:clamp(43px,12vw,58px)}
+  .footer .wrap{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(hover:none){
+  .pathway-card:hover,.project:hover,.skill:hover,.ref-button:hover,.btn:hover{transform:none}
+}
+@media(max-width:760px) and (orientation:landscape){
+  .reference-hero{padding-top:110px}
+  .ref-stage{min-height:360px;max-width:420px}
+  .brutal-portrait-wrap{height:86%}
+}
 @keyframes object-float{0%,100%{transform:translateY(0) rotateZ(0)}50%{transform:translateY(-9px) rotateZ(3deg)}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
