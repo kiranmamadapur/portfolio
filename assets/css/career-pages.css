@@ -279,3 +279,21 @@ body:before{display:none!important;background:none!important}
 .top .links a:hover:not(.contact):after,.top .links a[aria-current="page"]:after{transform:scaleX(1)}
 .top .links a:focus-visible{outline:3px solid var(--blue,#2857d8);outline-offset:5px}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}.top .links a,.top .links a:after{transition:none!important}}
+
+
+/* 3D art direction carried across both career pathways */
+.hero-art{perspective:1100px;transform-style:preserve-3d}
+.hero-art:after{content:"";position:absolute;z-index:4;right:9%;top:12%;width:104px;height:104px;border:1px solid #83d9e7a8;border-radius:28px;background:linear-gradient(135deg,#ffffff75,#83d9e722 48%,#a99aff55);box-shadow:inset 0 0 28px #fff8,0 24px 45px #0008;transform:rotateX(58deg) rotateY(-28deg) rotateZ(34deg);backdrop-filter:blur(8px);pointer-events:none;animation:pathway-object-float 8s ease-in-out infinite}
+.hero-art:before{z-index:2}
+.art-phone{transform-style:preserve-3d;box-shadow:18px 28px 45px #000b,inset 0 0 0 1px #fff8}
+.art-phone.two{transform:rotateY(-12deg) rotateX(5deg) rotateZ(8deg) translateZ(28px)}
+.art-phone:not(.two){transform:rotateY(12deg) rotateX(-4deg) rotateZ(-8deg) translateZ(55px)}
+.hero-note{perspective:900px;transform-style:preserve-3d}
+.hero-note:after{content:"";position:absolute;right:24px;top:28px;width:66px;height:66px;border:1px solid #c7f36b80;background:linear-gradient(135deg,#c7f36b44,#83d9e733);box-shadow:inset 0 0 18px #fff6,10px 14px 0 #0004;transform:rotateX(55deg) rotateY(-34deg) rotateZ(35deg);pointer-events:none;animation:pathway-object-float 7s ease-in-out infinite}
+.card,.project,.pathway-card,.principle,.step{transform-style:preserve-3d}
+.card:hover,.project:hover,.pathway-card:hover{box-shadow:0 24px 55px #0005;transform:translateY(-7px) rotateX(1deg)}
+.visual,.project-visual,.featured-media{perspective:900px;transform-style:preserve-3d}
+.visual img,.project-visual img{filter:drop-shadow(12px 18px 18px #0008);transform:translateZ(16px)}
+@keyframes pathway-object-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media(max-width:800px){.hero-art:after{width:70px;height:70px;right:5%;top:8%}.hero-note:after{width:46px;height:46px;right:15px;top:15px}}
+@media(prefers-reduced-motion:reduce){.hero-art:after,.hero-note:after{animation:none!important}.card:hover,.project:hover,.pathway-card:hover{transform:none}}
