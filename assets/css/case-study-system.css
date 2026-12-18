@@ -391,3 +391,53 @@ td,.table td{background:#111114!important;color:#c5c2bc!important;border-color:#
 @media(max-width:640px){.case-index-inner{width:calc(100% - 32px);display:block;padding:10px 0 8px;}.case-index-label{display:block;margin-bottom:3px;}.case-index-links{margin:0 -2px;padding:6px 2px 9px;}.case-index-links a{min-height:42px;}
 .process-map-head{display:block;}.process-map-head>.artifact-tag{display:inline-flex;margin-top:12px;}.process-map-track{grid-template-columns:1fr;gap:8px;}.process-map-step{min-height:0;padding:15px!important;}.process-map-step small{margin-bottom:7px;}.process-map-branch{grid-template-columns:1fr;}.comparison-grid,.state-compare{grid-template-columns:1fr;gap:10px;}.state-arrow{transform:rotate(90deg);margin:0 auto;}.process-lane{grid-template-columns:1fr;}.crm-bridge{grid-template-columns:1fr;}.crm-connector{display:none!important;}.evidence-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.evidence-chart-row{grid-template-columns:minmax(0,1fr) 42px;gap:7px;}.evidence-chart-track{grid-column:1/-1;grid-row:2;}.evidence-chart-row strong{grid-column:2;grid-row:1;}}
 @media(prefers-reduced-motion:reduce){.process-map,.comparison-panel,.state-card,.evidence-panel{scroll-behavior:auto;transition:none!important;}}
+
+
+/* 2026-12-18 — editorial case-study covers and interface gallery presentation */
+.hero:not(.case-hero){
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(54px,8vw,104px) clamp(20px,5vw,72px) clamp(38px,5vw,64px)!important;
+  margin:0 auto 28px!important;
+  border:1px solid #ffffff1c!important;border-radius:22px!important;
+  background:radial-gradient(ellipse at 88% 8%,#ff641f20,transparent 36%),linear-gradient(145deg,#19191e 0%,#101013 72%)!important;
+  box-shadow:0 28px 80px #0005!important;
+}
+.hero:not(.case-hero):before{content:"";position:absolute;z-index:-1;inset:auto -8% -46% 44%;height:78%;border:1px solid #ff641f35;border-radius:50%;transform:rotate(-12deg);box-shadow:0 0 0 28px #ff641f08,0 0 0 58px #ff641f05;pointer-events:none}
+.hero:not(.case-hero)>h1{max-width:13ch;font-size:clamp(2.9rem,7vw,6.3rem)!important;line-height:.94!important;letter-spacing:-.075em!important}
+.hero:not(.case-hero)>h1 em{display:block;margin-top:14px;color:#f0ece5!important;font:italic 400 clamp(1.8rem,3.8vw,3.3rem)/1.05 "Instrument Serif",Georgia,serif!important;letter-spacing:-.025em!important}
+.hero:not(.case-hero)>.lead{max-width:66ch;font-size:clamp(1rem,1.35vw,1.14rem)!important;line-height:1.8!important;color:#bdb9b2!important}
+.hero:not(.case-hero)>.eyebrow{color:#ff895d!important;font-size:.68rem!important;letter-spacing:.16em!important}
+.hero:not(.case-hero)>.meta{display:flex;flex-wrap:wrap;gap:9px!important;margin-top:24px!important}
+.hero:not(.case-hero)>.meta>*{padding:9px 12px!important;border:1px solid #ffffff20!important;border-radius:999px!important;background:#ffffff08!important;color:#d5d0c8!important;font-size:.62rem!important;letter-spacing:.1em!important}
+.health-hero-proof,.retail-hero-proof{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important;margin-top:28px!important}
+.health-hero-proof>div,.retail-hero-proof>div{min-width:0;padding:16px!important;border:1px solid #ffffff20!important;border-radius:13px!important;background:linear-gradient(145deg,#ffffff0b,#ffffff04)!important}
+.health-hero-proof b,.retail-hero-proof b{display:block;color:#ff895d!important;font-size:clamp(1.1rem,2vw,1.65rem)!important;letter-spacing:-.04em}
+.health-hero-proof span,.retail-hero-proof span{display:block;margin-top:6px;color:#c5c0b8!important;font-size:.72rem!important;line-height:1.45!important}
+.health-hero-note,.retail-hero-note{margin-top:18px!important;padding:12px 14px!important;border:1px solid #ff641f40!important;border-radius:10px!important;background:#ff641f0c!important;color:#ffb092!important;font-size:.7rem!important;line-height:1.6!important}
+.product-screen-section{position:relative;isolation:isolate;padding:clamp(32px,5vw,58px) 0!important}
+.product-screen-section:before{content:"";position:absolute;z-index:-1;inset:0 -3vw;background:linear-gradient(180deg,#ffffff04,transparent 68%);pointer-events:none}
+.product-screen-section>.eyebrow{color:#ff895d!important;font-size:.65rem!important;letter-spacing:.15em!important}
+.product-screen-section>h2{max-width:14ch!important;font-size:clamp(2.4rem,5.2vw,4.6rem)!important;line-height:.98!important}
+.product-screen-section>h2 em{color:#ff895d!important}
+.product-screen-section .screen-intro{max-width:62ch!important;font-size:.98rem!important;line-height:1.8!important;color:#b8b3ab!important}
+.product-screen-grid{align-items:stretch!important;gap:clamp(12px,2vw,20px)!important;margin:32px 0!important;perspective:1600px}
+.product-screen-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(13px,1.8vw,20px)!important;border:1px solid #ffffff24!important;border-radius:17px!important;background:linear-gradient(155deg,#1c1c21,#111114)!important;box-shadow:0 18px 42px #0005!important;overflow:hidden}
+.product-screen-card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(130deg,#ffffff0d,transparent 35%,transparent 72%,#ff641f08);pointer-events:none}
+.product-screen-caption{position:relative;z-index:1;min-height:76px!important;align-content:start!important;margin:2px 2px 16px!important}
+.product-screen-caption span{color:#ff946f!important;font-size:.61rem!important;letter-spacing:.14em!important}
+.product-screen-caption b{color:#f2eee8!important;font-size:clamp(1.05rem,1.5vw,1.28rem)!important;line-height:1.22!important}
+.health-ui,.crm-ui{position:relative;z-index:1;flex:1;min-height:390px!important;border-radius:12px!important;box-shadow:0 16px 34px #0003,inset 0 0 0 1px #0000000c!important}
+.crm-screen-grid .crm-wide{grid-column:1/-1}
+.crm-screen-grid .crm-wide .crm-ui{min-height:330px!important}
+.product-screen-card:hover{transform:translateY(-6px) rotateX(1deg)!important;border-color:#ff895d70!important;box-shadow:0 26px 54px #0007!important}
+.product-screen-card:nth-child(2):hover,.product-screen-card:nth-child(3):hover{transform:translateY(-6px) rotateX(1deg)!important}
+.artifact-note{max-width:90ch!important;margin-top:18px!important;padding:14px 17px!important;border-left:2px solid #ff7849!important;background:#ffffff07!important;color:#aaa69f!important;line-height:1.7!important}
+.case-hero-visual{box-shadow:0 38px 100px #000b,0 0 0 1px #ffffff12!important}
+.case-hero-visual:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,#ffffff10,transparent 32%,transparent 75%,#ff641f12)}
+.offgrid-3d{border-radius:22px!important;border-color:#ffffff24!important;box-shadow:0 28px 75px #0007!important}
+.offgrid-device-scene:after{content:"";position:absolute;z-index:-1;width:90%;height:22%;bottom:8%;border-radius:50%;background:#ff641f18;filter:blur(36px)}
+.offgrid-feature-grid article{background:linear-gradient(145deg,#ffffff0d,#ffffff04)!important;border-color:#ffffff20!important;border-radius:12px!important}
+@media(max-width:900px){.hero:not(.case-hero){padding:48px 26px 38px!important}.product-screen-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.product-screen-card:last-child:nth-child(odd){grid-column:1/-1}.health-hero-proof,.retail-hero-proof{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.hero:not(.case-hero){padding:38px 18px 28px!important;border-radius:16px!important}.hero:not(.case-hero)>h1{font-size:clamp(2.6rem,13vw,4.4rem)!important}.health-hero-proof,.retail-hero-proof{gap:8px!important}.health-hero-proof>div,.retail-hero-proof>div{padding:12px!important}.product-screen-grid,.crm-screen-grid{grid-template-columns:1fr!important}.crm-wide,.product-screen-card:last-child:nth-child(odd){grid-column:auto!important}.product-screen-caption{min-height:0!important}.health-ui,.crm-ui{min-height:350px!important}.crm-screen-grid .crm-wide .crm-ui{min-height:350px!important}}
+@media(hover:none){.product-screen-card:hover{transform:none!important;box-shadow:0 18px 42px #0005!important}}
+@media(prefers-reduced-motion:reduce){.product-screen-card,.case-hero-visual,.offgrid-phone{transition:none!important}.product-screen-card:hover{transform:none!important}}
