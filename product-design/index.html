@@ -126,30 +126,4 @@
 <section class="section" style="text-align:center"><div class="wrap"><div class="eyebrow" style="justify-content:center">Let's design something useful</div><h2 style="font:800 clamp(36px,6vw,64px)/1.05 var(--display);letter-spacing:-.07em;margin:18px 0">Make every interaction<br><em style="font:italic 500 1em var(--serif);color:var(--accent)">count.</em></h2><p style="color:var(--muted)">Open to entry-level UI/UX Designer, Junior Product Designer and UX-focused opportunities across India.</p><div class="actions" style="justify-content:center"><a class="btn primary" href="mailto:kiranmamadapurr@gmail.com?subject=Product%20Design%20Opportunity">Email Kiran ↗</a><a class="btn" href="https://www.linkedin.com/in/kiran-mamadapur/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></section>
 </main><footer class="footer"><div class="wrap"><span>© 2026 Kiran · Product Design</span><span><a href="../">Main portfolio</a> · <a href="../business-analysis/">Business Analysis</a></span></div></footer>
 
-<script>
-(()=>{const button=document.getElementById('depth-demo-button'),toggle=document.getElementById('depth-demo-toggle'),range=document.getElementById('depth-demo-range');if(!button||!toggle||!range)return;
-const sync=()=>{const pressed=button.getAttribute('aria-pressed')==='true';toggle.setAttribute('aria-checked',String(pressed));button.style.transform=pressed?'rotateX(0deg) translateY(5px)':'rotateX(18deg) rotateY(-18deg)';button.style.boxShadow=pressed?'0 2px 0 #171717':'0 7px 0 #171717,0 13px 24px #17171725'};
-button.addEventListener('click',()=>{button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));sync()});
-toggle.addEventListener('click',()=>{const next=toggle.getAttribute('aria-checked')!=='true';toggle.setAttribute('aria-checked',String(next));button.setAttribute('aria-pressed',String(next));sync()});
-range.addEventListener('input',()=>{const d=Number(range.value);button.style.transform='rotateX(18deg) rotateY(-18deg) translateZ('+d+'px)'});
-const stories=[['Discover the task',"Start with the user's goal and the information they need."],['Shape the interaction','Make the next action clear with useful feedback and helpful states.'],['Confirm the outcome','Show completion, status and a clear route to the next step.']];
-document.querySelectorAll('[data-story-step]').forEach(control=>control.addEventListener('click',()=>{const index=Number(control.dataset.storyStep);document.querySelectorAll('[data-story-step]').forEach(x=>x.setAttribute('aria-pressed',String(x===control)));document.getElementById('story-title').textContent=stories[index][0];document.getElementById('story-copy').textContent=stories[index][1]}));
-})();
-</script>
-<script id="interactive-design-lab-v2-script">
-(()=>{const button=document.getElementById('depth-demo-button'),toggle=document.getElementById('depth-demo-toggle'),range=document.getElementById('depth-demo-range'),value=document.getElementById('depth-value');if(!button||!toggle||!range)return;
-const renderDepth=()=>{const depth=Number(range.value),pressed=button.getAttribute('aria-pressed')==='true';if(value)value.textContent=String(depth);button.style.transform='rotateX('+(18-depth*.25)+'deg) rotateY(-17deg) translateZ('+depth+'px)';button.style.boxShadow='0 '+(5+depth*.17)+'px 0 #171717,0 '+(12+depth*.3)+'px 28px #17171730';toggle.setAttribute('aria-checked',String(pressed));};
-button.addEventListener('click',()=>{button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));toggle.setAttribute('aria-checked',button.getAttribute('aria-pressed'));renderDepth()});
-toggle.addEventListener('click',()=>{const next=toggle.getAttribute('aria-checked')!=='true';toggle.setAttribute('aria-checked',String(next));button.setAttribute('aria-pressed',String(next));renderDepth()});
-range.addEventListener('input',renderDepth);renderDepth();
-const stories=[['Discover the task',"Understand the user's goal and what they need to move forward.",'Find the next step.','View overview'],['Shape the interaction','Make the next action clear with useful feedback and helpful states.','Make the next move clear.','Continue workflow'],['Confirm the outcome','Show completion, status and a clear route to the next step.','You are all set.','View confirmation']];
-document.querySelectorAll('[data-story-step]').forEach(control=>control.addEventListener('click',()=>{const index=Number(control.dataset.storyStep),story=stories[index],visual=document.getElementById('story-visual');document.querySelectorAll('[data-story-step]').forEach(x=>x.setAttribute('aria-pressed',String(x===control)));document.getElementById('story-title').textContent=story[0];document.getElementById('story-copy').textContent=story[1];document.getElementById('story-visual-title').textContent=story[2];document.getElementById('story-visual-action').firstChild.textContent=story[3];visual.classList.remove('is-changing');void visual.offsetWidth;visual.classList.add('is-changing')}));
-})();
-
-<script id="object-studio-interaction">
-(()=>{const object=document.getElementById('product-object');if(!object)return;
-const views={front:'rotateX(0deg) rotateY(0deg)',side:'rotateX(-8deg) rotateY(-90deg)',top:'rotateX(-90deg) rotateY(-22deg)'};
-document.querySelectorAll('[data-object-view]').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.objectView;object.style.transform=views[view];document.querySelectorAll('[data-object-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)))}));
-const finish=document.getElementById('object-finish');finish?.addEventListener('click',()=>{const dark=object.classList.toggle('finish-dark');finish.setAttribute('aria-pressed',String(dark));finish.textContent=dark?'LIGHT FINISH':'DARK FINISH'});
-})();
-</script></script></body></html>
+</body></html>
