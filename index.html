@@ -34,9 +34,9 @@
 <h1 id="hero-title">I design<br><span>digital</span><br>things <em>that work.</em></h1>
 <h2>I'm Kiran — Product Designer &amp; UI/UX Designer, with a Business Analysis foundation.</h2>
 <p class="brutal-intro">I turn user needs and business goals into thoughtful digital experiences — from the first journey map to the final interaction. I bring product thinking, UX craft and technical understanding together.</p>
-<div class="brutal-actions"><a class="ref-button" href="#work" data-work-filter="design">VIEW PRODUCT DESIGN WORK <span aria-hidden="true">↗</span></a><a class="hero-text-link" href="#work">See selected projects ↓</a><a class="hero-text-link" href="Kiran-Mamadapur-Resume.pdf" download>Download résumé ↓</a></div><div class="hero-proof"><span>PAID CLIENT DELIVERY</span><i></i><span>BA INTERNSHIP</span><i></i><span>PRODUCT DESIGN + ANALYSIS</span></div>
+<div class="brutal-actions"><a class="ref-button" href="#work" data-work-filter="design">VIEW PRODUCT DESIGN WORK <span aria-hidden="true">↗</span></a><a class="hero-text-link" href="#work">See selected projects ↓</a></div><div class="hero-proof"><span>PAID CLIENT DELIVERY</span><i></i><span>BA INTERNSHIP</span><i></i><span>PRODUCT DESIGN + ANALYSIS</span></div>
 </div>
-<div class="ref-stage brutal-stage" aria-label="Kiran portrait with a 3D design element and a product interface preview">
+<div class="ref-stage brutal-stage" data-tilt-stage aria-label="Kiran portrait with a 3D design element and a product interface preview">
 <div class="portfolio-3d-object" aria-hidden="true"><span class="p3d-orbit p3d-orbit-a"></span><span class="p3d-orbit p3d-orbit-b"></span><span class="p3d-crystal"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="p3d-glass"></span><span class="p3d-object-label">FORM / 03</span></div>
 <div class="brutal-portrait-wrap"><img class="ref-photo" src="kiran-profile.webp" alt="Portrait of Kiran" width="800" height="1000" fetchpriority="high" decoding="async"></div>
 <a class="ref-panel ref-nova ref-screen brutal-float brutal-float-one" href="work/case-study-details.html#novabank-prototype" aria-label="Explore NovaBank interface"><span>PRODUCT INTERFACE / NOVABANK</span><img src="assets/ui/novabank-hifi-1.svg" alt="NovaBank banking interface preview" width="360" height="600" decoding="async"></a>
@@ -146,21 +146,6 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 document.querySelectorAll('.brutal-float').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(800px) rotateX('+(-y*5)+'deg) rotateY('+(x*5)+'deg) translateZ(12px)'});card.addEventListener('pointerleave',()=>{card.style.transform=''})})}
 })();
 </script>
-<script>
-(()=>{
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const root=document.documentElement;
- const prepare=scope=>{
-  if(reduce)return;
-  const candidates=scope.querySelectorAll('main > section, .section, .card, .project-card, .tool, .principle, .step, .case-section, .chapter-marker, .artifact-lab');
-  candidates.forEach((el,i)=>{if(el.hasAttribute('data-motion-reveal'))return;el.setAttribute('data-motion-reveal','');if(el.matches('.card,.project-card,.tool,.principle,.step'))el.style.setProperty('--motion-delay',(i%4)*65+'ms')});
-  if(!('IntersectionObserver' in window)){candidates.forEach(el=>el.classList.add('is-visible'));return}
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
-  scope.querySelectorAll('[data-motion-reveal]:not(.is-visible)').forEach(el=>observer.observe(el));
- };
- if(!reduce){root.classList.add('motion-enhanced');prepare(document);const app=document.querySelector('#app');if(app&&'MutationObserver'in window)new MutationObserver(()=>prepare(app)).observe(app,{childList:true,subtree:true});}
- document.addEventListener('click',event=>{const control=event.target.closest('button,[role="button"],.btn');if(control&&!reduce){control.animate([{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}});
-})();
-</script>
+
 
 </body></html>
