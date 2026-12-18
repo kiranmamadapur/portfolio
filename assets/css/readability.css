@@ -1,0 +1,75 @@
+/* Readability and layout safety pass — shared across portfolio and case studies */
+:root{scroll-padding-top:100px}
+html{overflow-x:clip}
+body{overflow-x:clip;overflow-wrap:break-word}
+main,section,article,aside,header,footer,.wrap,.container,.content,.section,.case-section,.case-snapshot,.editorial-layout,.editorial-main,.case-content{min-width:0}
+section,.section,.case-section,.case-snapshot{overflow:visible}
+h1,h2,h3,h4,h5,h6{max-width:100%;overflow:visible;text-wrap:pretty;overflow-wrap:anywhere;hyphens:auto}
+p,li,dd,dt,td,th,figcaption,label,small,.lead,.hero-intro,.section-head p,.body p,.meta span{overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+p{max-width:72ch}
+img,svg,video,canvas{max-width:100%}
+.grid,.cards,.project-grid,.gallery-grid,.ref-gallery-grid,.tool-grid,.process-grid,.hero-grid,.editorial-layout,.case-grid,.split,.two,.featured{min-width:0}
+.grid>* ,.cards>* ,.project-grid>* ,.gallery-grid>* ,.ref-gallery-grid>* ,.tool-grid>* ,.process-grid>* ,.hero-grid>* ,.editorial-layout>* ,.case-grid>* ,.split>* ,.two>* ,.featured>*{min-width:0}
+.hero,.hero-universe,.reference-hero{min-height:0;overflow:visible}
+.hero h1,.hero-copy h1,.brutal-copy h1{line-height:1.06!important;padding-block:.06em}
+.hero-visual,.universe-stage,.brutal-stage,.ref-stage{max-width:100%}
+.project-visual{height:auto!important;min-height:220px;max-height:none;padding:18px;display:grid;place-items:center}
+.project-visual img{width:100%;height:auto!important;max-height:360px;object-fit:contain!important;object-position:center}
+.gallery-item,.ref-gallery-card,.screen-gallery-item,.ux-screen-card,.product-screen-card{min-width:0}
+.gallery-item img,.screen-gallery-item img,.ux-screen-card img,.product-screen-card img{max-width:100%;height:auto;object-fit:contain}
+.visual,.visual.dashboard{height:auto!important;min-height:210px;max-height:none;overflow:visible}
+.visual img{width:100%;height:auto;max-height:340px;object-fit:contain!important}
+.hero-art{max-width:100%;min-width:0}
+.hero-note,.card,.project,.pathway-card,.tool,.principle,.step,.evidence-panel,.research-lab,.journey-explorer{min-width:0;overflow-wrap:anywhere}
+.editorial-layout{grid-template-columns:minmax(190px,.28fr) minmax(0,1fr)!important}
+.editorial-main,.case-content,.case-section,.artifact-lab{min-width:0;max-width:100%}
+.case-section h2,.case-section h3{line-height:1.15;overflow-wrap:anywhere}
+.process-map,.process-lane,.artifact-flow,.benchmark-wrap,.table-wrap,.chart-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.process-map-step,.process-node,.artifact-step{min-width:150px;height:auto;overflow:visible;overflow-wrap:anywhere}
+.screen-gallery,.shots,.gallery-track{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+table{max-width:100%;border-collapse:collapse}
+td,th{vertical-align:top;overflow-wrap:anywhere}
+button,a,.btn{max-width:100%;white-space:normal}
+@media(max-width:900px){
+ .editorial-layout{grid-template-columns:1fr!important}
+ .editorial-layout .toc{position:relative!important;top:auto!important;max-height:none!important}
+ .hero-grid,.brutal-hero-grid,.ref-layout{grid-template-columns:minmax(0,1fr)!important}
+ .hero-visual{height:auto;min-height:430px}
+ .brutal-stage{height:500px}
+}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 32px)!important}
+ .hero,.hero-universe,.reference-hero{padding-top:clamp(88px,18vw,120px)!important}
+ .section,.case-section{padding-block:clamp(42px,9vw,68px)!important}
+ .section-head{align-items:flex-start;gap:12px}
+ .section-head h2{font-size:clamp(30px,9vw,46px)!important;line-height:1.08!important}
+ .hero h1,.hero-copy h1,.brutal-copy h1{font-size:clamp(42px,12vw,64px)!important;line-height:1.08!important}
+ .lead,.hero-intro{font-size:16px!important;line-height:1.7!important}
+ .hero-visual{min-height:380px;height:auto}
+ .universe-stage{height:470px}
+ .brutal-stage{height:420px}
+ .ref-stage{height:430px}
+ .project-grid,.cards,.gallery-grid,.ref-gallery-grid,.tool-grid,.process-grid{grid-template-columns:minmax(0,1fr)!important}
+ .featured{grid-template-columns:minmax(0,1fr)!important}
+ .project-visual{min-height:190px;padding:12px}
+ .project-visual img{max-height:280px}
+ .evidence-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .meta{gap:8px!important}
+ .meta>div,.meta>span{min-width:0}
+ .process-map,.process-lane,.artifact-flow{padding:12px;overflow-x:auto}
+ .process-map-step,.process-node,.artifact-step{min-width:190px}
+ .research-grid,.research-method{grid-template-columns:minmax(0,1fr)!important}
+ .research-worksheet form{grid-template-columns:minmax(0,1fr)!important}
+ .research-worksheet .research-note-field{grid-column:auto!important}
+ .footer .wrap{display:block!important}
+}
+@media(max-width:420px){
+ .evidence-metrics{grid-template-columns:minmax(0,1fr)!important}
+ .hero-visual{min-height:340px}
+ .universe-stage{height:410px}
+ .brutal-stage{height:380px}
+ .ref-stage{height:390px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
