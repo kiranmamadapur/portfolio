@@ -459,3 +459,19 @@ td,.table td{background:#111114!important;color:#c5c2bc!important;border-color:#
 .decision-story-grid article small{display:block;padding-top:12px;border-top:1px solid #ffffff17;color:#99958f!important;font-size:.72rem!important;line-height:1.65!important}
 @media(max-width:700px){.decision-story{padding:22px!important;border-radius:15px!important}.decision-story-grid{grid-template-columns:1fr}.decision-story-grid article:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.decision-story-grid article{transition:none!important}.decision-story-grid article:hover{transform:none}}
+
+
+/* Recruiter evidence-gap panels: distinguish proof, assumptions and next work */
+.evidence-gaps{position:relative;margin:clamp(38px,6vw,76px) 0;padding:clamp(24px,4vw,46px)!important;border:1px solid #ffffff20!important;border-radius:20px!important;background:linear-gradient(145deg,#17171c,#101013)!important;box-shadow:0 22px 60px #0005!important;overflow:hidden}
+.evidence-gaps>.eyebrow{color:#ff946f!important;font-size:.63rem!important;letter-spacing:.15em!important}
+.evidence-gaps>h2{max-width:17ch!important;margin:12px 0!important;color:#f2eee8!important;font-size:clamp(2rem,4.2vw,3.55rem)!important;line-height:1!important;letter-spacing:-.055em!important}
+.evidence-gaps>h2 em{color:#ff946f!important}
+.evidence-gaps-intro{max-width:72ch!important;margin:0 0 25px!important;color:#bdb8b0!important;font-size:.9rem!important;line-height:1.8!important}
+.evidence-gaps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.evidence-gaps-grid article{display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2.2vw,23px)!important;border:1px solid #ffffff1c!important;border-radius:12px!important;background:linear-gradient(145deg,#ffffff0a,#ffffff03)!important}
+.evidence-gaps-grid article>span{color:#ff946f!important;font-size:.59rem!important;font-weight:800;letter-spacing:.13em!important;margin-bottom:14px}
+.evidence-gaps-grid article h3{color:#f1ede7!important;font-size:clamp(1rem,1.45vw,1.18rem)!important;line-height:1.3!important;margin:0 0 9px!important}
+.evidence-gaps-grid article p{color:#bcb7af!important;font-size:.79rem!important;line-height:1.72!important;margin:0 0 14px!important}
+.evidence-gaps-grid article small{display:block;margin-top:auto;padding-top:12px;border-top:1px solid #ffffff18;color:#99958e!important;font-size:.68rem!important;line-height:1.65!important}
+@media(max-width:850px){.evidence-gaps-grid{grid-template-columns:1fr 1fr}.evidence-gaps-grid article:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:620px){.evidence-gaps{padding:21px!important;border-radius:15px!important}.evidence-gaps-grid{grid-template-columns:1fr}.evidence-gaps-grid article:last-child:nth-child(odd){grid-column:auto}}
