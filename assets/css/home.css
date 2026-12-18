@@ -300,3 +300,22 @@ button{font:inherit}
 @media(max-width:800px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.process-grid li:nth-child(3){border-left:0;border-top:1px solid var(--line)}.process-grid li:nth-child(4){border-top:1px solid var(--line)}}
 @media(max-width:700px){.hero-proof{gap:8px;font-size:7px}.work-toolbar{align-items:flex-start;flex-direction:column;margin-top:-5px}.work-hint{display:none}.process-grid li{min-height:185px;padding:19px 16px}.process-grid h3{margin-top:28px;font-size:18px}}
 @media(max-width:420px){.brutal-actions{align-items:flex-start;flex-direction:column}.hero-text-link{padding:6px 2px}.hero-proof{line-height:1.8}.process-grid{grid-template-columns:1fr}.process-grid li+li,.process-grid li:nth-child(3),.process-grid li:nth-child(4){border-left:0;border-top:1px solid var(--line)}.process-grid li{min-height:150px}.process-grid h3{margin-top:20px}}
+
+/* Fine-pointer interaction polish */
+.ref-stage[data-tilt-stage]{
+  transform-style:preserve-3d;
+  transition:transform .28s var(--ease);
+  will-change:transform;
+}
+.ref-stage[data-tilt-stage] .brutal-portrait-wrap,
+.ref-stage[data-tilt-stage] .portfolio-3d-object,
+.ref-stage[data-tilt-stage] .ref-panel{
+  backface-visibility:hidden;
+}
+.ref-panel:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:5px;
+}
+@media(prefers-reduced-motion:reduce){
+  .ref-stage[data-tilt-stage]{transform:none!important;transition:none!important}
+}
