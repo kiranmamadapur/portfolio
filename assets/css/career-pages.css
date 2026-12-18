@@ -251,3 +251,17 @@ body:before{display:none!important;background:none!important}
 .skip{background:#c9ef78!important;color:#171717!important}
 ::selection{background:#c9ef78!important;color:#171717!important}
 :focus-visible{outline-color:#2857d8!important}
+
+
+/* MOTION POLISH — progressive enhancement, never required to reveal content */
+:where(a,button,[role="button"],.btn,.card,.project-card,.artifact-image-open){-webkit-tap-highlight-color:transparent}
+:where(a,button,[role="button"],.btn):focus-visible{outline:3px solid var(--red,#ff5a36);outline-offset:4px}
+:where(a,button,[role="button"],.btn):active{transform:translateY(1px) scale(.985)}
+:where(button,.btn,[role="button"]){transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+.motion-enhanced [data-motion-reveal]{opacity:0;transform:translate3d(0,22px,0);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--motion-delay,0ms)}
+.motion-enhanced [data-motion-reveal].is-visible{opacity:1;transform:none}
+.motion-enhanced [data-motion-reveal][data-motion-kind="left"]{transform:translate3d(-22px,0,0)}
+.motion-enhanced [data-motion-reveal][data-motion-kind="right"]{transform:translate3d(22px,0,0)}
+.motion-enhanced [data-motion-reveal][data-motion-kind="left"].is-visible,.motion-enhanced [data-motion-reveal][data-motion-kind="right"].is-visible{transform:none}
+@media(hover:hover){.card,.project-card,.tool,.principle,.step{will-change:transform}.card:hover,.project-card:hover,.tool:hover,.principle:hover,.step:hover{transform:translate3d(0,-4px,0)}}
+@media(prefers-reduced-motion:reduce){.motion-enhanced [data-motion-reveal],.motion-enhanced [data-motion-reveal].is-visible{opacity:1!important;transform:none!important;transition:none!important}:where(a,button,[role="button"],.btn):active{transform:none}}
