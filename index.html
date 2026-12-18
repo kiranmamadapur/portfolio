@@ -575,6 +575,24 @@ body:before{display:none}
 .pathway-footnote{color:#8e98a7;font-size:11px;margin:18px 0 0}
 @media(max-width:700px){.pathways-section{padding:65px 0}.pathway-grid{grid-template-columns:1fr}.pathway-card{min-height:320px;padding:25px}.navlinks{gap:15px}.navlinks a{font-size:11px}}
 
+
+/* Integrated 3D art direction: hero object sits inside the existing portrait/interface composition */
+.portfolio-3d-object{position:absolute;z-index:2;right:7%;top:29%;width:150px;height:150px;perspective:900px;pointer-events:none;transform-style:preserve-3d;animation:p3d-float 7s ease-in-out infinite}
+.p3d-crystal{position:absolute;left:34px;top:34px;width:82px;height:82px;transform-style:preserve-3d;transform:rotateX(-27deg) rotateY(36deg);animation:p3d-turn 18s linear infinite}
+.p3d-crystal i{position:absolute;inset:0;border:1px solid #17171788;background:linear-gradient(145deg,#d9f5ffcc,#8a9cff66 55%,#f8f7ef99);backdrop-filter:blur(5px);box-shadow:inset 0 0 22px #fff9}
+.p3d-crystal i:nth-child(1){transform:translateZ(41px)}.p3d-crystal i:nth-child(2){transform:rotateY(180deg) translateZ(41px)}
+.p3d-crystal i:nth-child(3){transform:rotateY(90deg) translateZ(41px)}.p3d-crystal i:nth-child(4){transform:rotateY(-90deg) translateZ(41px)}
+.p3d-crystal i:nth-child(5){transform:rotateX(90deg) translateZ(41px)}.p3d-crystal i:nth-child(6){transform:rotateX(-90deg) translateZ(41px)}
+.p3d-orbit{position:absolute;left:0;top:29px;width:145px;height:90px;border:1px solid #2857d8a0;border-radius:50%;transform:rotateX(68deg) rotateZ(-28deg)}
+.p3d-orbit-b{transform:rotateY(62deg) rotateZ(28deg);border-color:#ff5a3688}
+.p3d-glass{position:absolute;left:57px;top:58px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff,#8edcf4a8 28%,#8e80ff66 62%,#3157d844);box-shadow:0 0 35px #8edcf477;transform:translateZ(90px)}
+.p3d-object-label{position:absolute;right:-18px;bottom:1px;font:900 8px 'Manrope',sans-serif;letter-spacing:.16em;color:#171717;background:#c9ef78;border:1.5px solid #171717;padding:5px 7px;transform:rotate(-7deg)}
+@keyframes p3d-float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@keyframes p3d-turn{to{transform:rotateX(-27deg) rotateY(396deg)}}
+.brutal-stage{transform-style:preserve-3d}.brutal-portrait-wrap{transform:rotate(2deg) translateZ(32px)}
+.brutal-float-one{transform:rotate(5deg) translateZ(110px)}.brutal-float-two{transform:rotate(-6deg) translateZ(135px)}.brutal-float-three{transform:rotate(4deg) translateZ(155px)}
+@media(max-width:760px){.portfolio-3d-object{right:1%;top:24%;transform:scale(.72);transform-origin:top right}.brutal-float-three{display:none}}
+@media(prefers-reduced-motion:reduce){.portfolio-3d-object,.p3d-crystal{animation:none!important}}
 </style>
 <style id="homepage-light-theme">
 :root{color-scheme:light;--bg:#f4f1e9;--panel:#fffdf8;--panel2:#e9e5dc;--line:#17171730;--text:#171717;--muted:#625e56;--lime:#ff5a36;--cyan:#2857d8;--violet:#7257b8}
@@ -663,7 +681,7 @@ main .pathway-card em,main .section-head h2 .accent{color:#ff5a36!important}
 <p class="brutal-intro">I connect business thinking with human-centred design — turning messy problems into clear requirements, useful products and interfaces people enjoy using.</p>
 <div class="brutal-actions"><a class="ref-button" href="#work">EXPLORE SELECTED WORK <span aria-hidden="true">↗</span></a><a class="ref-button outline" href="#about">MORE ABOUT ME <span aria-hidden="true">↓</span></a></div>
 <div class="brutal-hero-meta"><span>BA / UX / UI</span><span>STRATEGY TO SHIP</span><span>VIJAYAPURA · INDIA</span></div></div>
-<div class="ref-stage brutal-stage" data-tilt-stage aria-label="Kiran portrait and selected product interface previews"><div class="brutal-stage-grid"></div><div class="brutal-stage-label">SELECTED INTERFACES <b>01—03</b></div>
+<div class="ref-stage brutal-stage" data-tilt-stage aria-label="Kiran portrait and selected product interface previews"><div class="brutal-stage-grid"></div><div class="portfolio-3d-object" aria-hidden="true"><span class="p3d-orbit p3d-orbit-a"></span><span class="p3d-orbit p3d-orbit-b"></span><span class="p3d-crystal"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="p3d-glass"></span><span class="p3d-object-label">FORM / 03</span></div><div class="brutal-stage-label">SELECTED INTERFACES <b>01—03</b></div>
 <div class="brutal-portrait-wrap"><span class="brutal-portrait-number">KM—01</span><img class="ref-photo" src="kiran-profile.webp" alt="Portrait of Kiran" width="800" height="1000" fetchpriority="high" decoding="async"><span class="brutal-portrait-caption">DESIGNING WITH INTENT.</span></div>
 <a class="ref-panel ref-nova ref-screen brutal-float brutal-float-one" href="work/case-study-details.html#novabank-prototype" aria-label="Explore NovaBank interface"><span>01 / FINTECH · NOVABANK</span><img src="assets/ui/novabank-hifi-1.svg" alt="NovaBank banking interface preview" width="360" height="600" decoding="async"></a>
 <a class="ref-panel ref-med ref-screen brutal-float brutal-float-two" href="work/case-study-details.html#medicare-prototype" aria-label="Explore MediCare Plus interface"><span>02 / HEALTHTECH · MEDICARE PLUS</span><img src="assets/ui/medicare-hifi-1.svg" alt="MediCare Plus healthcare interface preview" width="360" height="600" decoding="async"></a>
