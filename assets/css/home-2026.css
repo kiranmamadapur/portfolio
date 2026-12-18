@@ -361,3 +361,69 @@
  .signature-hero-frame .center-portrait-index{top:13px;right:13px}
 }
 @media(prefers-reduced-motion:reduce){.signature-artifact,.signature-primary-cta{transition:none}.signature-hero-frame:hover .signature-artifact{transform:rotate(-3deg)}}
+
+
+/* KIRAN identity hero — oversized wordmark + editorial profile ID card */
+.signature-hero-frame{background:radial-gradient(ellipse at 77% 48%,#34363a 0%,#17191d 34%,#0b0d10 74%)}
+.hero-name-backdrop{position:absolute;z-index:0;left:2%;right:0;top:50%;transform:translateY(-54%);white-space:nowrap;color:rgba(244,242,237,.075);font:900 clamp(150px,26vw,370px)/.78 var(--sans);letter-spacing:-.115em;pointer-events:none;user-select:none}
+.signature-hero-shade{background:linear-gradient(90deg,#0b0d10 0%,rgba(11,13,16,.96) 35%,rgba(11,13,16,.52) 58%,rgba(11,13,16,.08) 100%),linear-gradient(0deg,rgba(8,9,11,.62),transparent 42%)}
+.signature-hero-content{width:54%;padding-right:25px}
+.signature-hero-content h1{font-size:clamp(58px,6.6vw,88px)}
+.kiran-id-card{position:absolute;z-index:4;right:8%;top:50%;width:min(345px,29%);padding:13px;border:1px solid #ffffff58;background:linear-gradient(145deg,rgba(35,38,43,.96),rgba(13,15,18,.97) 68%);box-shadow:0 35px 90px #000b,0 0 0 7px #ffffff08;transform:translateY(-45%) rotate(3deg);backdrop-filter:blur(18px);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.signature-hero-frame:hover .kiran-id-card{transform:translateY(-48%) rotate(1deg);border-color:#ff8b70a6}
+.kiran-id-card-top,.kiran-id-card-bottom{display:flex;align-items:center;justify-content:space-between;color:#aeb0b3;font:800 7px var(--sans);letter-spacing:.16em}
+.kiran-id-card-top{padding:2px 2px 12px}
+.kiran-id-card-top b{color:#f3f0ea;font:900 14px var(--sans);letter-spacing:-.08em}
+.kiran-id-card-top b i{color:var(--accent);font-style:normal}
+.kiran-id-photo{position:relative;height:270px;overflow:hidden;background:#24272c}
+.kiran-id-photo img{width:100%;height:100%;object-fit:cover;object-position:center 16%;filter:grayscale(100%) contrast(1.08) brightness(.88)}
+.id-photo-index{position:absolute;left:11px;bottom:10px;padding:6px 8px;border:1px solid #ffffff55;background:#08090bcc;color:#f1efea;font:800 7px var(--sans);letter-spacing:.13em}
+.kiran-id-details{padding:17px 8px 14px}
+.id-eyebrow{color:#ff947b;font:800 7px var(--sans);letter-spacing:.18em}
+.kiran-id-details h2{margin:6px 0 3px;color:#f5f2ec;font:900 38px/.95 var(--sans);letter-spacing:-.09em}
+.kiran-id-details h2 span{color:var(--accent)}
+.kiran-id-details p{margin:8px 0 13px;color:#c2c3c3;font:500 10px/1.65 var(--body)}
+.id-card-divider{height:1px;background:#ffffff24}
+.id-card-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:11px}
+.id-card-meta span{color:#85898e;font:800 6px var(--sans);letter-spacing:.13em}
+.id-card-meta strong{display:block;margin-top:5px;color:#e8e5df;font:800 8px var(--sans);letter-spacing:.04em}
+.kiran-id-card-bottom{padding:11px 2px 2px;border-top:1px solid #ffffff20;font-size:6px}
+.id-card-code{color:#ff947b;font-size:8px}
+.signature-artifact{right:3%;bottom:5%;width:210px;padding:10px;opacity:.92;transform:rotate(-4deg) scale(.82);transform-origin:bottom right}
+.signature-artifact .artifact-screen-body{min-height:64px}
+.signature-artifact .artifact-flow{padding:9px 0}
+@media(max-width:1000px){
+ .signature-hero-content{width:57%;padding-left:38px}
+ .signature-hero-content h1{font-size:clamp(54px,7vw,72px)}
+ .kiran-id-card{right:5%;width:31%}
+ .kiran-id-photo{height:235px}
+ .signature-artifact{display:none}
+}
+@media(max-width:760px){
+ .signature-hero-frame{min-height:1030px}
+ .hero-name-backdrop{top:24%;left:0;font-size:clamp(130px,29vw,230px);transform:translateY(-50%)}
+ .signature-hero-shade{background:linear-gradient(180deg,rgba(8,9,11,.05),rgba(8,9,11,.3) 25%,#0d0f12 49%,#0d0f12 100%)}
+ .signature-hero-content{width:100%;min-height:0;justify-content:flex-start;padding:505px 30px 20px}
+ .signature-hero-topline{margin-bottom:20px}
+ .signature-hero-content h1{font-size:clamp(49px,9vw,68px)}
+ .kiran-id-card{top:68px;right:50%;width:min(285px,68%);padding:10px;transform:translateX(50%) rotate(2deg)}
+ .signature-hero-frame:hover .kiran-id-card{transform:translateX(50%) rotate(1deg)}
+ .kiran-id-photo{height:205px}
+ .kiran-id-details{padding:12px 7px 10px}
+ .kiran-id-details h2{font-size:30px}
+ .kiran-id-details p{font-size:9px;margin:5px 0 9px}
+ .id-card-meta{padding-top:8px}
+ .signature-hero-actions{margin-top:22px}
+ .signature-scroll{display:none}
+ .signature-hero-frame .center-portrait-index{display:none}
+}
+@media(max-width:480px){
+ .signature-hero-frame{min-height:1060px}
+ .signature-hero-content{padding:490px 20px 24px}
+ .kiran-id-card{top:62px;width:70%}
+ .kiran-id-photo{height:190px}
+ .signature-hero-content h1{font-size:clamp(46px,11vw,58px)}
+ .signature-hero-topline{font-size:6px}
+ .hero-name-backdrop{font-size:30vw}
+}
+@media(prefers-reduced-motion:reduce){.kiran-id-card{transition:none}.signature-hero-frame:hover .kiran-id-card{transform:translateY(-45%) rotate(3deg)}}
