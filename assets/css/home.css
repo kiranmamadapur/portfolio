@@ -261,10 +261,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent-strong);outl
 .footer a{color:#d5d6d7;transition:color .2s}
 .footer a:hover{color:var(--accent)}
 
-/* Reveal is enabled only after JS opts in; content remains visible without JS */
+/* Progressive reveal: visible by default, animated only when JS is available */
 .reveal{opacity:1;transform:none}
-.motion-enhanced .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
-.motion-enhanced .reveal.is-visible{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+html.js .reveal.visible{opacity:1;transform:none}
 
 /* Responsive */
 @media(max-width:980px){
@@ -348,7 +348,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent-strong);outl
 @keyframes object-float{0%,100%{transform:translateY(0) rotateZ(0)}50%{transform:translateY(-9px) rotateZ(3deg)}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .motion-enhanced .reveal{opacity:1;transform:none}
+  html.js .reveal{opacity:1;transform:none}
   .portfolio-3d-object{animation:none}
   .brutal-stage{transform:none!important}
 }
