@@ -165,3 +165,37 @@ html,body{background:var(--paper)!important;color:var(--ink)!important}body{font
 @media(max-width:900px){.hero{padding:125px 0 68px!important}.hero-grid{grid-template-columns:1fr!important;gap:26px!important}.hero:after{right:0;top:38%;width:220px;height:220px}.section{padding:72px 0!important}.section-head{display:block!important}.section-head p{margin-top:13px!important}}
 @media(max-width:600px){.wrap{width:calc(100% - 34px)!important}.top,.nav{height:68px!important}.brand{font-size:23px!important}.links{gap:clamp(7px,2vw,12px)!important;font-size:9px!important}.links a:nth-child(2){display:inline!important}.links .contact{padding:8px 9px!important}.hero{padding:108px 0 48px!important;min-height:0}.hero h1{font-size:clamp(46px,13vw,66px)!important}.lead{font-size:16px!important}.cards,.next{grid-template-columns:1fr!important}.visual{height:220px}.body{padding:20px!important}.section{padding:62px 0!important}.tool-grid,.process{grid-template-columns:repeat(2,1fr)!important}.principles{grid-template-columns:1fr!important}.footer .wrap{display:block!important}.footer span{display:block;margin:5px 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* HERO FINISHING PASS — role-specific storytelling inside one shared editorial system */
+.hero-grid:has(.hero-note){grid-template-columns:minmax(0,1.08fr) minmax(330px,.82fr)!important;gap:clamp(34px,5vw,72px)!important}
+.hero-note{min-height:350px!important;display:flex;flex-direction:column;justify-content:center!important;box-shadow:9px 9px 0 var(--ink),15px 15px 0 #2857d82b!important}
+.hero-note .eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px!important}
+.hero-note .eyebrow:before{content:"";width:24px;height:3px;background:var(--red);display:inline-block}
+.hero-note strong{font-size:clamp(19px,2vw,25px)!important;letter-spacing:-.045em!important;line-height:1.2}
+.hero-note p{font-size:13px!important;line-height:1.7!important;max-width:390px}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:24px!important;gap:9px!important}
+.metric{min-height:78px!important;padding:13px!important;display:flex;flex-direction:column;justify-content:center}
+.metric b{font-size:clamp(17px,2vw,22px)!important;line-height:1.15}
+.metric span{font:800 9px 'Manrope',sans-serif!important;letter-spacing:.07em;text-transform:uppercase;margin-top:5px}
+.hero-grid:has(.hero-art){grid-template-columns:minmax(0,.92fr) minmax(390px,1.08fr)!important;gap:clamp(28px,4vw,58px)!important}
+.hero-art{height:450px!important;min-height:390px;box-shadow:9px 9px 0 var(--ink),15px 15px 0 #ff5a3630!important;background-color:#e9e5dc!important}
+.hero-art:after{content:"01 / INTERFACE STUDIES";position:absolute;left:20px;top:18px;z-index:3;padding:8px 10px;background:var(--lime);border:1.5px solid var(--ink);color:var(--ink);font:900 9px 'Manrope',sans-serif;letter-spacing:.12em}
+.art-phone{width:31%!important;height:70%!important;top:17%!important;left:15%!important;padding:6px!important;background:#fff!important;transform:rotate(-7deg) translateY(4px)!important;transition:transform .35s ease!important}
+.art-phone.two{left:49%!important;top:22%!important;transform:rotate(7deg) translateY(-4px)!important}
+.hero-art:hover .art-phone{transform:rotate(-9deg) translateY(-5px)!important}
+.hero-art:hover .art-phone.two{transform:rotate(9deg) translateY(-13px)!important}
+.art-phone img{object-fit:contain!important}
+.art-label{position:absolute!important;bottom:18px!important;left:20px!important;right:20px!important;text-align:right;font:900 9px 'Manrope',sans-serif!important;letter-spacing:.12em!important;color:var(--ink)!important}
+@media(max-width:900px){
+ .hero-grid:has(.hero-note),.hero-grid:has(.hero-art){grid-template-columns:1fr!important}
+ .hero-note{min-height:0!important}
+ .hero-art{height:420px!important}
+}
+@media(max-width:600px){
+ .hero-note{padding:22px!important;box-shadow:6px 6px 0 var(--ink)!important}
+ .hero-art{height:340px!important;min-height:320px}
+ .art-phone{height:68%!important;width:34%!important;left:12%!important}
+ .art-phone.two{left:50%!important}
+ .art-label{font-size:8px!important;letter-spacing:.07em!important}
+}
