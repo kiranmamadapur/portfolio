@@ -20,6 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
+/* ==================================================
+   KIRAN PORTFOLIO — HOMEPAGE STYLES
+   Base layout, components, responsive rules and motion
+   ================================================== */
 :root{--bg:#090b10;--panel:#11151e;--panel2:#151b26;--line:#ffffff18;--text:#f4f3ef;--muted:#a4a9b5;--lime:#c7f36b;--cyan:#83d9e7;--violet:#a99aff;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif;--serif:'Playfair Display',serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 8%,#34436a38,transparent 35%),radial-gradient(ellipse at 5% 45%,#253e4230,transparent 34%),linear-gradient(130deg,#090b10,#0b0e15 55%,#0a0b11)}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(1200px,calc(100% - 52px));margin:auto}.eyebrow{display:flex;align-items:center;gap:11px;color:var(--lime);font:700 11px var(--display);letter-spacing:.17em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:currentColor}.muted{color:var(--muted)}.serif{font-family:var(--serif);font-weight:500;font-style:italic}.accent{color:var(--lime)}.section{padding:112px 0;position:relative}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.section-head h2{font:600 clamp(36px,5vw,62px)/1.05 var(--display);letter-spacing:-.055em;margin:15px 0 0}.section-head p{max-width:390px;color:var(--muted);margin:0}.topbar{position:fixed;z-index:50;top:0;left:0;right:0;border-bottom:1px solid transparent;transition:.3s;background:#090b10a8;backdrop-filter:blur(18px)}.topbar.scrolled{border-color:var(--line);background:#090b10e8}.nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{font:800 25px var(--display);letter-spacing:-.08em}.brand span{color:var(--lime)}.navlinks{display:flex;align-items:center;gap:30px}.navlinks a{font-size:13px;color:#c4c8d1;transition:.2s}.navlinks a:hover{color:var(--lime)}.nav-cta{padding:11px 18px;border:1px solid #c7f36b80;border-radius:99px;color:var(--lime)!important}
@@ -1127,66 +1131,10 @@ body:before{z-index:-1;background:radial-gradient(ellipse at 78% 8%,#5c70d83d,tr
 @media(max-width:600px){.topbar,.topbar.scrolled{backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.float-card{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
 @media(prefers-reduced-transparency:reduce){.float-card,.topbar,.featured,.project,.gallery-item,.skill,.process,.contact-inner{backdrop-filter:none;-webkit-backdrop-filter:none;background:#111c2d}}
 
-</style>
-<style id="homepage-light-theme">
-:root{color-scheme:light;--bg:#f4f1e9;--panel:#fffdf8;--panel2:#e9e5dc;--line:#17171730;--text:#171717;--muted:#625e56;--lime:#ff5a36;--cyan:#2857d8;--violet:#7257b8}
-html,body{background:#f4f1e9!important;color:#171717!important}
-body:before{display:none!important;content:none!important}
-.topbar,.topbar.scrolled{background:rgba(244,241,233,.94)!important;border-color:#17171730!important}
-.navlinks a{color:#393630!important}.navlinks a:hover,.nav-cta{color:#ff5a36!important}.nav-cta{border-color:#ff5a36!important}
-.brand,.hero h1,.section-head h2,.featured-copy h3,.project h3,.pathway-card,.about-card,.process,.timeline-item,.contact{color:#171717!important}
-.eyebrow,.brutal-kicker,.brutal-overline,.brutal-hero-meta,.number,.text-link,.pathway-link{color:#ff5a36!important}
-.hero-intro,.section-head p,.featured-copy p,.project p,.muted,.about-copy,.about-detail,.pathway-footnote,.timeline-item p,.process p{color:#625e56!important}
-.hero h1 .serif,.accent{color:#ff5a36!important}
-.availability{background:#fffdf8!important;color:#2857d8!important;border-color:#2857d8!important}
-.availability i{background:#2857d8!important;box-shadow:none!important}
-.btn,.ref-button{background:#fffdf8!important;color:#171717!important;border:1.5px solid #171717!important;border-radius:2px!important;box-shadow:4px 4px 0 #171717!important}
-.btn.primary,.ref-button:not(.outline){background:#ff5a36!important;color:#fff!important;border-color:#171717!important}
-.btn.secondary,.ref-button.outline{background:#fffdf8!important;color:#171717!important}
-.btn:hover,.ref-button:hover{background:#c9ef78!important;color:#171717!important}
-.hero,.section,.pathways-section,.contact{background:transparent!important}
-.topbar,.pathway-card,.featured,.project,.gallery-item,.about-card,.skill,.process,.timeline-item,.contact-inner,.ref-panel,.ref-gallery-card{background:#fffdf8!important;border:1px solid #17171730!important;box-shadow:5px 5px 0 #171717!important;border-radius:3px!important}
-.featured-media,.project-visual,.gallery-item,.ref-gallery-card{background:#e9e5dc!important}
-.featured-media:after{background:linear-gradient(transparent,#17171750)!important}
-.media-caption{color:#fff!important}
-.chips span,.project-meta,.card-label,.brutal-stage-label,.brutal-portrait-number,.brutal-portrait-caption,.ref-gallery-label{color:#625e56!important;border-color:#17171735!important}
-.pathway-symbol,.design-symbol,.symbol{background:#c9ef78!important;color:#171717!important;border:1px solid #171717!important}
-.brutal-stage,.ref-stage,.brutal-stage-grid{background:#e9e5dc!important;border-color:#171717!important}
-.brutal-portrait-wrap,.ref-photo{background:#d9d3c7!important;border-color:#171717!important;box-shadow:8px 8px 0 #171717!important}
-.brutal-float,.float-card,.ref-panel{background:#fffdf8!important;color:#171717!important;border:1px solid #171717!important;box-shadow:5px 5px 0 #171717!important}
-.brutal-float strong,.float-card strong,.ref-panel strong{color:#171717!important}
-.brutal-dot{background:#ff5a36!important}
-.marquee{background:#e9e5dc!important;border-color:#171717!important}
-.marquee-track{color:#393630!important}.marquee-track span:after{color:#ff5a36!important}
-.project,.pathway-card,.featured,.gallery-item,.about-card,.skill,.process,.timeline-item{color:#171717!important}
-.project-body,.featured-copy,.pathway-card,.about-card,.contact-inner{color:#171717!important}
-.project-meta,.project p,.chips span{color:#625e56!important}
-.contact-email{color:#ff5a36!important}
-.footer{background:#171717!important;color:#f4f1e9!important;border-top:2px solid #171717!important}
-.footer a{color:#c9ef78!important}
-::selection{background:#c9ef78!important;color:#171717!important}
-@media(max-width:650px){.navlinks{background:#f4f1e9!important;border:1px solid #171717!important}.menu-toggle{color:#171717!important;border-color:#171717!important}}
+/* ==================================================
+   CONSOLIDATED HOMEPAGE STYLESHEET — NEXT SECTION
+   ================================================== */
 
-/* Contrast pass: ensure every homepage text element is readable on paper surfaces */
-main :is(h1,h2,h3,h4,p,span,strong,b,small,time,em,a,li,label){color:#171717!important}
-main .brutal-copy h1 span,main .brutal-copy h1 em,main .serif.accent,main .accent,
-main .eyebrow,main .brutal-kicker,main .brutal-overline,main .brutal-kicker-index,
-main .number,main .text-link,main .pathway-link,main .contact-email{color:#ff5a36!important}
-main .brutal-hero-meta,main .brutal-stage-label,main .brutal-stage-foot,
-main .brutal-portrait-number,main .brutal-portrait-caption,main .ref-tools span,
-main .pathway-top,main .pathway-footnote,main .project-meta,main .chips span,
-main .card-label,main .ref-panel span{color:#625e56!important}
-main .ref-button,main .btn,main .ref-button *,main .btn *{color:#171717!important}
-main .ref-button:not(.outline),main .btn.primary,main .ref-button:not(.outline) * ,main .btn.primary *{color:#fff!important}
-main .media-caption{color:#fff!important}
-main .dash-mock,main .dash-mock *{color:#f4f1e9!important}
-main .dash-mock small{color:#d2d5dc!important}
-main .footer,main .footer *{color:#f4f1e9!important}
-main .footer a{color:#c9ef78!important}
-main .pathway-card em,main .section-head h2 .accent{color:#ff5a36!important}
-</style>
-
-<style id="portfolio-navigation-motion">
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:portfolio-page-out .18s ease both}
 ::view-transition-new(root){animation:portfolio-page-in .28s cubic-bezier(.2,.7,.2,1) both}
@@ -1198,9 +1146,11 @@ main .pathway-card em,main .section-head h2 .accent{color:#ff5a36!important}
 .navlinks a:hover:not(.nav-cta):after,.navlinks a[aria-current="location"]:after{transform:scaleX(1)}
 .navlinks a:focus-visible,.menu-toggle:focus-visible{outline:3px solid var(--lime,#c9ef78);outline-offset:5px}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}.navlinks a,.navlinks a:after{transition:none!important}}
-</style>
-<link rel="stylesheet" href="assets/css/readability.css?v=20261218-readability">
-<style id="experience-section-upgrade">
+
+/* ==================================================
+   CONSOLIDATED HOMEPAGE STYLESHEET — NEXT SECTION
+   ================================================== */
+
 .experience-section{position:relative}.experience-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.75fr);gap:30px;align-items:start}.experience-label{display:flex;justify-content:space-between;gap:12px;padding:0 0 12px;border-bottom:2px solid #171717;font:900 9px 'Manrope',sans-serif;letter-spacing:.13em;color:#2857d8}.experience-main,.experience-side{min-width:0}.experience-card{position:relative;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:25px 22px;margin-top:14px;background:#fffdf8;border:2px solid #171717;box-shadow:5px 5px 0 #171717}.experience-card.featured-experience{background:#fffdf8}.experience-card-index{font:900 30px/.9 'Manrope',sans-serif;letter-spacing:-.08em;color:#ff5a36}.experience-card-content{min-width:0}.experience-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.experience-meta time,.experience-status,.education-type{font:900 8px 'Manrope',sans-serif;letter-spacing:.12em;color:#625e56}.experience-status{display:inline-flex;align-items:center;gap:7px;color:#2857d8}.experience-status i{width:7px;height:7px;border-radius:50%;background:#c9ef78;border:1px solid #171717}.experience-status.internship{color:#b84a2e}.experience-status.internship i{background:#ffb18d}.experience-card h3{font:900 clamp(21px,2.5vw,30px)/1.03 'Manrope',sans-serif;letter-spacing:-.06em;margin:17px 0 7px;color:#171717}.experience-card h3 em{font-style:normal;color:#2857d8}.experience-company{font:900 10px 'Manrope',sans-serif;letter-spacing:.08em;color:#171717}.experience-company span{font-weight:600;color:#625e56}.experience-card p{font-size:12px;line-height:1.65;color:#514e48;margin:13px 0}.experience-card ul{padding-left:17px;margin:12px 0;color:#514e48;font-size:11px;line-height:1.7}.experience-card li{padding:2px 0}.experience-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.experience-tags span{padding:6px 8px;border:1px solid #17171745;background:#f4f1e9;font:800 8px 'Manrope',sans-serif;color:#393631}.experience-link{display:inline-flex;gap:10px;margin-top:18px;color:#2857d8!important;font:900 10px 'Manrope',sans-serif;text-decoration:none}.experience-evidence{padding:10px 12px;background:#f4f1e9;border-left:3px solid #ff5a36;font-size:10px!important}.education-card{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;padding:18px 15px;margin-top:14px;background:#fffdf8;border:2px solid #171717;box-shadow:4px 4px 0 #171717}.education-mark{width:58px;height:58px;display:grid;place-items:center;background:#c9ef78;border:1.5px solid #171717;font:900 15px 'Manrope',sans-serif;letter-spacing:-.06em}.education-copy h3{font:900 16px/1.1 'Manrope',sans-serif;letter-spacing:-.04em;margin:7px 0;color:#171717}.education-copy p{font-size:10px;line-height:1.5;color:#625e56;margin:0 0 9px}.education-copy strong{font:900 14px 'Manrope',sans-serif;color:#2857d8}.credentials-card{margin-top:24px;padding:17px;background:#e9e5dc;border:2px solid #171717}.credentials-card .experience-label{font-size:8px}.credentials-card ul{list-style:none;margin:10px 0 0;padding:0}.credentials-card li{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #17171728;font-size:10px;line-height:1.45}.credentials-card li:last-child{border-bottom:0}.credentials-card li b{font:900 9px 'Manrope',sans-serif;color:#2857d8}.credentials-card li span{color:#514e48}.experience-note{margin-top:14px;padding:19px;background:#171717;color:#fffdf8;box-shadow:5px 5px 0 #ff5a36}.experience-note>span{font:900 8px 'Manrope',sans-serif;letter-spacing:.15em;color:#c9ef78}.experience-note p{font:800 16px/1.35 'Manrope',sans-serif;letter-spacing:-.04em;color:#fffdf8;margin:12px 0 16px}.experience-note a{font:900 9px 'Manrope',sans-serif;color:#c9ef78;text-decoration:none}
 @media(max-width:850px){.experience-layout{grid-template-columns:1fr}.experience-side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.experience-side>.experience-label{grid-column:1/-1}.education-card,.credentials-card,.experience-note{margin-top:0}.experience-note{grid-column:1/-1}}
 @media(max-width:560px){.experience-card{grid-template-columns:32px 1fr;gap:9px;padding:18px 13px}.experience-card-index{font-size:22px}.experience-card h3{font-size:21px}.experience-meta{align-items:flex-start;flex-direction:column;gap:7px}.experience-side{grid-template-columns:1fr}.experience-side>.experience-label,.experience-note{grid-column:auto}.education-card,.credentials-card,.experience-note{margin-top:0}}
@@ -1254,7 +1204,10 @@ main .pathway-card em,main .section-head h2 .accent{color:#ff5a36!important}
 }
 @media(prefers-reduced-motion:reduce){.portfolio-3d-object{animation:none!important}}
 
-</style><style id="homepage-glass-refinement">
+/* ==================================================
+   CONSOLIDATED HOMEPAGE STYLESHEET — NEXT SECTION
+   ================================================== */
+
 /* One coherent futuristic glass direction */
 :root{color-scheme:dark;--bg:#080d17;--panel:rgba(18,29,47,.72);--panel2:rgba(24,39,62,.76);--line:rgba(173,207,255,.2);--text:#edf4ff;--muted:#a9b8cb;--lime:#9ce8f3;--cyan:#72c9ed;--violet:#a99cff}
 html,body{background:#080d17!important;color:#edf4ff!important}
@@ -1285,6 +1238,11 @@ body:before{display:block!important;content:""!important;position:fixed!importan
 @media(max-width:650px){.navlinks{background:rgba(9,17,30,.97)!important;border:1px solid rgba(173,207,255,.2)!important;box-shadow:0 20px 50px rgba(0,0,0,.35)!important}.brutal-stage{overflow:visible}.brutal-portrait-wrap{z-index:2!important}.portfolio-3d-object{z-index:1!important}.brutal-float-one{z-index:4!important}}
 @media(prefers-reduced-transparency:reduce){.topbar,.brutal-float-one,.pathway-card,.featured,.project,.gallery-item,.about-card,.skill,.experience-card,.education-card,.credentials-card,.experience-note,.contact-inner{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#111d30!important}}
 </style>
+
+
+
+<link rel="stylesheet" href="assets/css/readability.css?v=20261218-readability">
+
 </head><body>
 <a class="skip-link" href="#main-content">Skip to content</a><header class="topbar" id="top"><div class="wrap nav"><a class="brand" href="#home" aria-label="Kiran home">Kiran</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span></button><nav class="navlinks" id="primary-navigation" aria-label="Main navigation"><a href="#work">Work</a><a href="product-design/">Product Design</a><a href="business-analysis/">Business Analysis</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact" class="nav-cta">Let’s talk ↗</a></nav></div></header>
 <main id="main-content"><div id="home" class="home-anchor" aria-hidden="true"></div>
