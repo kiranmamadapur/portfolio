@@ -239,3 +239,15 @@ footer,.foot{border-top:1px solid var(--cs-line)!important;color:var(--cs-muted)
 .process-step-list button{transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
 .process-step-list button:active,.ux-demo-tab:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.ux-demo-panel{animation:none!important}.process-step-list button,.editorial-layout .toc a{transition:none!important}}
+
+
+/* Editorial 3D treatment for case-study covers, artefacts and prototype surfaces */
+.editorial-hero,.hero{perspective:1200px;transform-style:preserve-3d;isolation:isolate}
+.editorial-hero:after,.hero:after{content:"";position:absolute;z-index:-1;right:5%;top:12%;width:clamp(90px,13vw,170px);height:clamp(90px,13vw,170px);border:1px solid #3157e866;background:linear-gradient(135deg,#ffffffb0,#d5f36b30 38%,#3157e833 72%,#ef513d44);box-shadow:inset 0 0 30px #fff9,18px 22px 0 #1717140b;transform:rotateX(58deg) rotateY(-28deg) rotateZ(36deg);pointer-events:none;animation:case-3d-drift 9s ease-in-out infinite}
+.editorial-hero:before,.hero:before{content:"";position:absolute;z-index:-1;right:11%;top:7%;width:clamp(125px,17vw,220px);height:clamp(125px,17vw,220px);border:1px solid #ef513d55;border-radius:50%;transform:rotateX(68deg) rotateZ(-24deg);pointer-events:none}
+.case-snapshot,.case-section .panel,.case-section .card,.artifact-card,.artifact-frame,.prototype-frame{transform-style:preserve-3d;box-shadow:7px 8px 0 #17171412;transition:transform .28s ease,box-shadow .28s ease}
+.case-section .card:hover,.artifact-card:hover{transform:translateY(-4px) rotateX(1deg);box-shadow:10px 14px 24px #17171415}
+.case-section img,.artifact-frame img,.prototype-frame img{filter:drop-shadow(8px 12px 12px #17171420)}
+@keyframes case-3d-drift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:5deg}}
+@media(max-width:700px){.editorial-hero:after,.hero:after{right:2%;top:4%;opacity:.55}.editorial-hero:before,.hero:before{right:5%;top:2%;opacity:.5}}
+@media(prefers-reduced-motion:reduce){.editorial-hero:after,.hero:after{animation:none!important}.case-section .card,.artifact-card{transition:none!important}}
