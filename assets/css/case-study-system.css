@@ -225,3 +225,17 @@ footer,.foot{border-top:1px solid var(--cs-line)!important;color:var(--cs-muted)
 .motion-enhanced [data-motion-reveal][data-motion-kind="left"].is-visible,.motion-enhanced [data-motion-reveal][data-motion-kind="right"].is-visible{transform:none}
 @media(hover:hover){.card,.project-card,.tool,.principle,.step{will-change:transform}.card:hover,.project-card:hover,.tool:hover,.principle:hover,.step:hover{transform:translate3d(0,-4px,0)}}
 @media(prefers-reduced-motion:reduce){.motion-enhanced [data-motion-reveal],.motion-enhanced [data-motion-reveal].is-visible{opacity:1!important;transform:none!important;transition:none!important}:where(a,button,[role="button"],.btn):active{transform:none}}
+
+
+/* CASE-STUDY STORYTELLING + PROTOTYPE MOTION */
+#bar{height:3px;transform-origin:left center;will-change:transform;box-shadow:0 0 12px #635bdb55}
+.editorial-layout .toc a{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
+.editorial-layout .toc a[aria-current="location"]{color:var(--accent)!important;background:var(--bg);border-left:2px solid var(--accent);font-weight:700}
+.case-section{scroll-margin-top:28px}
+.case-section.is-story-active .section-index{color:var(--accent);transition:color .25s ease}
+.ux-demo-panel{animation:prototype-panel-in .34s cubic-bezier(.2,.7,.2,1) both}
+@keyframes prototype-panel-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ux-demo-tab:focus-visible,.process-step-list button:focus-visible,.artifact-switch:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.process-step-list button{transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.process-step-list button:active,.ux-demo-tab:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.ux-demo-panel{animation:none!important}.process-step-list button,.editorial-layout .toc a{transition:none!important}}
