@@ -271,6 +271,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .artifact-viewer img{display:block;max-width:100%;max-height:calc(92dvh - 90px);width:auto;height:auto;margin:auto;object-fit:contain;border-radius:8px;background:#fff}
 .artifact-viewer-close:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.artifact-image-open img{transition:none}}
+
+/* NovaBank guided transfer prototype */
+.nova-transfer{margin:26px 0;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 18px 48px #171a1809}
+.nova-transfer-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.nova-transfer-head h3{font:400 clamp(25px,4vw,36px) var(--se);margin:7px 0}
+.nova-transfer-flag{font:10px 'DM Mono',monospace;letter-spacing:.08em;padding:7px 10px;border:1px solid var(--line);border-radius:30px;color:var(--muted)}
+.nova-transfer-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}
+.nova-transfer-step{padding:10px;border-top:2px solid var(--line);color:var(--muted);font:11px 'DM Mono',monospace}
+.nova-transfer-step[aria-current="step"]{border-color:var(--accent);color:var(--ink)}
+.nova-transfer-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:680px}
+.nova-transfer-field{display:grid;gap:6px;font-size:12px;font-weight:600}
+.nova-transfer-field input,.nova-transfer-field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:14px 'Hanken Grotesk',Arial}
+.nova-transfer-field small{font-size:10px;color:var(--muted);font-weight:400}
+.nova-transfer-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.nova-transfer-btn{border:1px solid var(--ink);border-radius:30px;padding:11px 17px;background:var(--ink);color:var(--paper);font:600 12px 'Hanken Grotesk',Arial;cursor:pointer}
+.nova-transfer-btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.nova-transfer-review{max-width:680px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.nova-transfer-review[hidden],.nova-transfer-form[hidden]{display:none}
+.nova-transfer-review dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.nova-transfer-review dt{font:10px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase}
+.nova-transfer-review dd{margin:4px 0 0;font-weight:700}
+.nova-transfer-feedback{min-height:24px;margin-top:14px;font-size:12px;color:var(--muted)}
+.nova-transfer-feedback.success{color:#237345}
+@media(max-width:560px){.nova-transfer-form{grid-template-columns:1fr}.nova-transfer-review dl{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){.nova-transfer-review{animation:novaReveal .24s ease-out}@keyframes novaReveal{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}}
 </style>
 <style>
 :root{--bg:#0A0A0C;--paper:#121216;--ink:#F2EEE6;--muted:#9A968D;--line:#ffffff1c;--accent:#D7FF64;--se:"Instrument Serif",Georgia,serif;--sa:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
@@ -406,8 +431,13 @@ p.journey.forEach((x,i)=>{const a=x.split(' — ');flow+='<div class="flow-step"
 let charts='<div class="visual-panel"><div class="artifact-label">KPI DASHBOARD CONCEPT</div><h3>Performance measurement</h3><div class="chart-grid">';
 p.kpis.forEach(k=>{charts+='<div class="chart-card"><b>'+esc(k[0])+'</b><p class="chart-note">'+esc(k[1])+'</p><p class="chart-note">'+esc(k[2])+'</p><div class="ux-kpi-status">Evidence status <strong>'+(p.id==="offgrid"?"Pending live usage":"Illustrative / baseline to validate")+'</strong></div></div>';});
 charts+='</div><p class="chart-note">No fabricated KPI values are plotted. Concept-project baselines and targets require validation.</p></div>';
-return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+walkthrough+comparison+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>'+artifactLab(p);
+return designSystemPanel(p,palette)+designRationalePanel(p)+interactionResponsivePanel(p)+decisionBoard(p)+walkthrough+(p.id==="novabank"?novaTransferPrototype():"")+comparison+'<section id="visual-bpmn"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Process maps & hand-offs</h2>'+flow+'</section><section id="visual-wireframes"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>Low-fidelity wireframes</h2>'+low+'</section><section id="visual-ui"><div class="eyebrow">03 · DESIGN ARTEFACTS</div><h2>High-fidelity UI concepts</h2>'+high+'</section><section id="visual-charts"><div class="eyebrow">04 · MEASUREMENT</div><h2>Charts & KPI dashboard</h2>'+charts+'</section>'+artifactLab(p);
 }
+
+function novaTransferPrototype(){
+return '<section class="nova-transfer" id="nova-transfer-simulator" aria-labelledby="nova-transfer-title"><div class="nova-transfer-head"><div><div class="artifact-label">INTERACTIVE PRODUCT DEMO / NOVABANK</div><h3 id="nova-transfer-title">Try the transfer journey.</h3><p class="ux-intro">A small, self-contained prototype showing recipient selection, amount review and confirmation states.</p></div><span class="nova-transfer-flag">SIMULATED · NO MONEY MOVES</span></div><div class="nova-transfer-steps" aria-label="Transfer progress"><div class="nova-transfer-step" data-nova-progress="1" aria-current="step">01 / DETAILS</div><div class="nova-transfer-step" data-nova-progress="2">02 / REVIEW</div><div class="nova-transfer-step" data-nova-progress="3">03 / CONFIRM</div></div><form class="nova-transfer-form" data-nova-form><label class="nova-transfer-field">Payee<select name="payee" required><option value="">Choose a saved beneficiary</option><option value="Aarav Sharma · •••• 9012">Aarav Sharma · •••• 9012</option><option value="Meera Rao · •••• 3176">Meera Rao · •••• 3176</option></select><small>Saved beneficiaries in this fictional demo.</small></label><label class="nova-transfer-field">Transfer amount (₹)<input name="amount" type="number" min="1" step="1" placeholder="e.g. 2500" required><small>Enter a positive whole-rupee amount.</small></label><div class="nova-transfer-field"><span>From account</span><div class="nova-transfer-review"><b>Savings account</b><small>•••• 4821 · Demo account</small></div></div><div class="nova-transfer-field"><span>Transfer type</span><div class="nova-transfer-review"><b>Domestic transfer</b><small>Illustrative product scenario</small></div></div><div class="nova-transfer-actions"><button class="nova-transfer-btn" type="submit">Review transfer →</button></div></form><div class="nova-transfer-review" data-nova-review hidden><div class="artifact-label">CHECK BEFORE SENDING</div><h4>Review your transfer</h4><dl><div><dt>Payee</dt><dd data-nova-payee></dd></div><div><dt>Amount</dt><dd data-nova-amount></dd></div><div><dt>From</dt><dd>Savings · •••• 4821</dd></div><div><dt>Transfer type</dt><dd>Domestic</dd></div></dl><div class="nova-transfer-actions"><button class="nova-transfer-btn" type="button" data-nova-confirm>Confirm demo transfer</button><button class="nova-transfer-btn secondary" type="button" data-nova-edit>← Edit details</button></div></div><p class="nova-transfer-feedback" data-nova-feedback aria-live="polite">Choose a beneficiary and enter an amount to begin.</p><p class="chart-note">Concept interaction only: no bank connection, OTP, account validation or payment is performed. Production flows require secure authentication, server-side limit checks and transaction-status handling.</p></section>';
+}
+
 function artifactLab(p){
 const exports={medicare:["medicare","MediCare Plus"],novabank:["novabank","NovaBank"],talentbridge:["talentbridge","TalentBridge"],quickbite:["quickbite","QuickBite"],urbanthread:["urbanthread","UrbanThread"]};
 const entry=exports[p.id];
@@ -570,4 +600,30 @@ document.addEventListener("click",event=>{const button=event.target.closest("[da
 })();
 </script>
 
+
+<script>
+document.addEventListener("submit",event=>{
+ const form=event.target.closest("[data-nova-form]");if(!form)return;
+ event.preventDefault();const root=form.closest("#nova-transfer-simulator");if(!root)return;
+ if(!form.reportValidity())return;
+ const data=new FormData(form),payee=String(data.get("payee")||""),amount=Number(data.get("amount"));
+ if(!payee||!Number.isSafeInteger(amount)||amount<1){root.querySelector("[data-nova-feedback]").textContent="Enter a valid beneficiary and whole-rupee amount.";return;}
+ root.dataset.payee=payee;root.dataset.amount=String(amount);
+ root.querySelector("[data-nova-payee]").textContent=payee;
+ root.querySelector("[data-nova-amount]").textContent=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(amount);
+ form.hidden=true;root.querySelector("[data-nova-review]").hidden=false;
+ root.querySelectorAll("[data-nova-progress]").forEach((step)=>{step.removeAttribute("aria-current");if(step.dataset.novaProgress==="2")step.setAttribute("aria-current","step")});
+ root.querySelector("[data-nova-feedback]").textContent="Review the recipient and amount before continuing.";
+});
+document.addEventListener("click",event=>{
+ const confirm=event.target.closest("[data-nova-confirm]"),edit=event.target.closest("[data-nova-edit]");
+ if(!confirm&&!edit)return;const root=event.target.closest("#nova-transfer-simulator");if(!root)return;
+ const form=root.querySelector("[data-nova-form]"),review=root.querySelector("[data-nova-review]"),feedback=root.querySelector("[data-nova-feedback]");
+ if(edit){review.hidden=true;form.hidden=false;root.querySelectorAll("[data-nova-progress]").forEach(step=>{step.removeAttribute("aria-current");if(step.dataset.novaProgress==="1")step.setAttribute("aria-current","step")});feedback.textContent="Update the details, then review again.";form.querySelector('[name="payee"]').focus();return;}
+ review.querySelectorAll("button").forEach(button=>button.disabled=true);
+ root.querySelectorAll("[data-nova-progress]").forEach(step=>{step.removeAttribute("aria-current");if(step.dataset.novaProgress==="3")step.setAttribute("aria-current","step")});
+ feedback.classList.add("success");feedback.textContent="Demo complete — simulated transfer confirmed. Reference: NB-DEMO-2048. No money was moved.";
+ confirm.textContent="Demo confirmed";
+});
+</script>
 </body></html>
