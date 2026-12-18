@@ -877,6 +877,54 @@ if(reset){root.querySelector("[data-qb-tracker]").hidden=true;root.querySelector
 @media(max-width:700px){.editorial-hero[data-project="talentbridge"]{padding:28px 22px}.editorial-hero[data-project="talentbridge"]:before{top:16px;right:18px;font-size:8px}.editorial-hero[data-project="talentbridge"] h1{font-size:clamp(54px,13.5vw,86px)}.editorial-hero[data-project="talentbridge"]:after{right:-38%;bottom:-22%;width:88vw}}
 @media(prefers-reduced-motion:reduce){.editorial-hero[data-project="talentbridge"] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* QUICKBITE — FOOD SYSTEMS EDITION */
+.editorial-hero[data-project="quickbite"]{--qb-accent:#ff9b51;--qb-ink:#fff8f0;position:relative;isolation:isolate;overflow:hidden;padding:clamp(34px,6vw,76px);background:radial-gradient(ellipse at 82% 14%,rgba(255,155,81,.2),transparent 33%),radial-gradient(ellipse at 8% 100%,rgba(244,197,112,.1),transparent 38%),linear-gradient(132deg,#1c1422 0%,#30203a 55%,#45266f 100%);border:1px solid rgba(255,155,81,.25);box-shadow:0 28px 90px #1c142238}
+.editorial-hero[data-project="quickbite"]:before{content:"FOOD SYSTEMS / 05";position:absolute;right:clamp(20px,4vw,58px);top:clamp(22px,4vw,50px);font:10px 'DM Mono',monospace;letter-spacing:.2em;color:rgba(255,190,137,.82)}
+.editorial-hero[data-project="quickbite"]:after{content:"";position:absolute;z-index:-1;right:-8%;bottom:-48%;width:min(48vw,540px);aspect-ratio:1;border:1px solid rgba(255,155,81,.25);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 34px,rgba(255,190,137,.07) 35px 36px);box-shadow:0 0 0 28px rgba(255,155,81,.03),0 0 0 62px rgba(255,155,81,.02);pointer-events:none}
+.editorial-hero[data-project="quickbite"] .hero-kicker .eyebrow,.editorial-hero[data-project="quickbite"] .hero-index,.editorial-hero[data-project="quickbite"] .hero-scroll-cue{color:var(--qb-accent)}
+.editorial-hero[data-project="quickbite"] h1{max-width:940px;font-size:clamp(62px,10.5vw,132px);line-height:.84;letter-spacing:-.09em;color:var(--qb-ink)}
+.editorial-hero[data-project="quickbite"] .hero-subtitle{max-width:690px;color:#f1d9cb;font-size:clamp(17px,2vw,22px);line-height:1.55}
+.editorial-hero[data-project="quickbite"] .hero-summary{max-width:610px;color:#d3c2d5}
+.editorial-hero[data-project="quickbite"] .tag{border-color:rgba(255,155,81,.34);background:rgba(255,155,81,.07);color:#ffe2cb}
+.editorial-hero[data-project="quickbite"] .visual-shortcuts{border-color:rgba(255,155,81,.24)}
+.editorial-hero[data-project="quickbite"] .visual-shortcuts>a:hover{color:var(--qb-accent)}
+.editorial-hero[data-project="quickbite"] .meta{border-color:rgba(255,155,81,.2);background:rgba(255,155,81,.16)}
+.editorial-hero[data-project="quickbite"] .meta>div{background:rgba(29,20,36,.9)}
+.editorial-hero[data-project="quickbite"] .meta small{color:var(--qb-accent)}
+.editorial-hero[data-project="quickbite"] .meta b{color:#fff2e8}
+#app:has(.editorial-hero[data-project="quickbite"]) .chapter-marker .eyebrow,#app:has(.editorial-hero[data-project="quickbite"]) .case-section .section-index{color:#b96a36}
+#app:has(.editorial-hero[data-project="quickbite"]) .artifact-tag{border-color:rgba(185,106,54,.4);color:#8c4d29}
+#app:has(.editorial-hero[data-project="quickbite"]) .ux-product-screen{--ux-brand:#45266f;--ux-accent:#e98542;--ux-surface:#fff1e5}
+#app:has(.editorial-hero[data-project="quickbite"]) .ux-screen-card{border-color:#5a3b6d;background:#21182a}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-demo{--qb-ink:#2c2030;--qb-muted:#766b73;--qb-line:#eadbd0;--qb-paper:#fffaf5;--qb-orange:#e98542;position:relative;overflow:hidden;padding:clamp(18px,3vw,32px);border:1px solid #e7d5c7;border-radius:22px;background:radial-gradient(circle at 100% 0%,#ffe7d5,transparent 35%),linear-gradient(145deg,#fffaf5,#f8eee6);color:var(--qb-ink);box-shadow:0 24px 65px #45266f12}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--qb-line)}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-head h3{font:600 clamp(25px,3vw,38px)/1.05 'Instrument Serif',serif;letter-spacing:-.035em;margin:10px 0;color:var(--qb-ink)}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-head .ux-intro{color:var(--qb-muted);margin:8px 0 0}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-flag{flex:0 0 auto;padding:7px 10px;border:1px solid #e9b58e;border-radius:99px;color:#94542e;background:#fff4e9;font:10px 'DM Mono',monospace;letter-spacing:.08em}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.75fr);gap:18px;margin-top:18px;align-items:start}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-order-form{display:contents}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-menu,#app:has(.editorial-hero[data-project="quickbite"]) .qb-cart,#app:has(.editorial-hero[data-project="quickbite"]) .qb-review,#app:has(.editorial-hero[data-project="quickbite"]) .qb-tracker{min-width:0;padding:18px;border:1px solid var(--qb-line);border-radius:15px;background:rgba(255,255,255,.82)}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-menu{grid-column:1;grid-row:1 / span 2}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-cart{grid-column:2;grid-row:1}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-review,#app:has(.editorial-hero[data-project="quickbite"]) .qb-tracker{grid-column:1/-1}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-item{grid-template-columns:minmax(0,1fr) auto 3.5rem;gap:12px;padding:1rem 0;border-color:var(--qb-line)}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-item b{font-size:.88rem;color:var(--qb-ink)}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-item small,#app:has(.editorial-hero[data-project="quickbite"]) .qb-cart p,#app:has(.editorial-hero[data-project="quickbite"]) .qb-eta{color:var(--qb-muted)}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-item strong{font-size:.84rem;color:#8c4d29}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-item input{width:3.5rem;border-color:#e5cbb9;background:#fff;color:var(--qb-ink)}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-total{border-color:var(--qb-line)}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-btn{background:#45266f;color:#fff;border:1px solid #45266f;transition:transform .2s,background .2s}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-btn:hover{transform:translateY(-2px);background:#5b358b}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-btn.secondary{background:transparent;color:#45266f;border-color:#d7c3df}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-timeline li{border-color:#eadbd0;background:#fffaf5;color:#766b73}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-timeline li[aria-current="step"]{border-color:#e98542;background:#fff0e4;color:#653a28}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-status{color:#45266f}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-demo [hidden]{display:none!important}
+#app:has(.editorial-hero[data-project="quickbite"]) .qb-demo :focus-visible{outline:3px solid #e98542;outline-offset:3px}
+@media(max-width:700px){.editorial-hero[data-project="quickbite"]{padding:28px 22px}.editorial-hero[data-project="quickbite"]:before{top:16px;right:18px;font-size:8px}.editorial-hero[data-project="quickbite"] h1{font-size:clamp(54px,13.5vw,86px)}.editorial-hero[data-project="quickbite"]:after{right:-38%;bottom:-22%;width:88vw}#app:has(.editorial-hero[data-project="quickbite"]) .qb-head{display:block}#app:has(.editorial-hero[data-project="quickbite"]) .qb-flag{display:inline-block;margin-top:10px}#app:has(.editorial-hero[data-project="quickbite"]) .qb-layout{grid-template-columns:1fr}#app:has(.editorial-hero[data-project="quickbite"]) .qb-menu,#app:has(.editorial-hero[data-project="quickbite"]) .qb-cart{grid-column:1;grid-row:auto}}
+@media(prefers-reduced-motion:reduce){.editorial-hero[data-project="quickbite"] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 <script>
 document.addEventListener("submit",event=>{
