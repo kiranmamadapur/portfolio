@@ -603,6 +603,19 @@ const body=sections.map((s,i)=>{const phase=s[0],chapter=phase!==lastPhase?(last
 const projectKind=p.type.includes("Real paid client")?"CLIENT ENGAGEMENT":"INDEPENDENT CONCEPT";
 const summary=p.type.includes("Real paid client")?"A delivered product experience, documented from requirements through implementation.":"A scenario-led product concept demonstrating analysis, interaction design and validation planning.";
 document.getElementById("app").innerHTML='<div class="hero editorial-hero" data-project='`+esc(p.id)+`'><div class="hero-kicker"><span class="eyebrow">CASE FILE / '+esc(projectKind)+'</span><span class="hero-index">BA × PRODUCT DESIGN</span></div><h1>'+esc(p.name)+'</h1><p class="hero-subtitle">'+esc(p.subtitle)+'</p><div class="hero-bottom"><p class="hero-summary">'+esc(summary)+'</p><div class="hero-tags">'+['Discovery','Requirements','User experience','Delivery'].map(x=>'<span class="tag">'+x+'</span>').join('')+'</div></div><nav class="visual-shortcuts" aria-label="Jump to visual artefacts"><span>JUMP TO VISUALS</span><a href="#visual-bpmn">Process maps</a><a href="#visual-wireframes">Wireframes</a><a href="#visual-ui">UI concepts</a><a href="#visual-charts">Measurement</a><a href="#ux-walkthrough">Interactive prototype</a></nav><div class="meta">'+[['My role',p.role],['Timeline',p.duration],['Engagement',p.type],['Toolkit',p.tools]].map(x=>'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div><div class="hero-scroll-cue"><span>SCROLL TO EXPLORE</span><i></i></div></div><div class="layout editorial-layout"><nav class="toc"><div class="toc-heading"><span class="eyebrow">CONTENTS</span><b>Case study index</b></div>'+nav+'</nav><main class="case-main">'+body+''+(()=>{const i=order.indexOf(p.id),pv=order[(i+order.length-1)%order.length],nx=order[(i+1)%order.length];return '<div class="pn"><a href="#'+pv+'"><small>Previous project</small><b>'+esc(projects[pv].name)+'</b></a><a href="#'+nx+'"><small>Next project</small><b>'+esc(projects[nx].name)+'</b></a></div>'})()+'</main></div>';
+document.title=String(p.name)+" — Case Study | Kiran";
+const pageDescription=String(p.overview||p.subtitle||"").replace(/\s+/g," ").slice(0,155);
+const descriptionTag=document.querySelector('meta[name="description"]');
+if(descriptionTag)descriptionTag.content=pageDescription;
+const socialTitle=String(p.name)+" — Case Study | Kiran";
+const ogTitle=document.querySelector('meta[property="og:title"]');
+if(ogTitle)ogTitle.content=socialTitle;
+const twitterTitle=document.querySelector('meta[name="twitter:title"]');
+if(twitterTitle)twitterTitle.content=socialTitle;
+const ogDescription=document.querySelector('meta[property="og:description"]');
+if(ogDescription)ogDescription.content=pageDescription;
+const twitterDescription=document.querySelector('meta[name="twitter:description"]');
+if(twitterDescription)twitterDescription.content=pageDescription;
 const app=document.getElementById("app");
 app.onclick=(event)=>{
 const tocLink=event.target.closest(".editorial-layout .toc a[href^=\"#s\"]");if(tocLink){const target=app.querySelector(tocLink.getAttribute("href"));target?.querySelectorAll("details.case-detail-fold").forEach(detail=>detail.open=true);}
