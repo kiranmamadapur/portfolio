@@ -265,3 +265,17 @@ body:before{display:none!important;background:none!important}
 .motion-enhanced [data-motion-reveal][data-motion-kind="left"].is-visible,.motion-enhanced [data-motion-reveal][data-motion-kind="right"].is-visible{transform:none}
 @media(hover:hover){.card,.project-card,.tool,.principle,.step{will-change:transform}.card:hover,.project-card:hover,.tool:hover,.principle:hover,.step:hover{transform:translate3d(0,-4px,0)}}
 @media(prefers-reduced-motion:reduce){.motion-enhanced [data-motion-reveal],.motion-enhanced [data-motion-reveal].is-visible{opacity:1!important;transform:none!important;transition:none!important}:where(a,button,[role="button"],.btn):active{transform:none}}
+
+
+/* Shared career-page navigation and progressive page transitions */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:career-page-out .18s ease both}
+::view-transition-new(root){animation:career-page-in .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes career-page-out{to{opacity:.84;transform:translateY(-4px)}}
+@keyframes career-page-in{from{opacity:.84;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.top .links a{position:relative;transition:color .2s ease,transform .2s ease}
+.top .links a:not(.contact):after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--red,#ff5a36);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.top .links a:hover:not(.contact),.top .links a[aria-current="page"]{transform:translateY(-1px)}
+.top .links a:hover:not(.contact):after,.top .links a[aria-current="page"]:after{transform:scaleX(1)}
+.top .links a:focus-visible{outline:3px solid var(--blue,#2857d8);outline-offset:5px}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}.top .links a,.top .links a:after{transition:none!important}}
