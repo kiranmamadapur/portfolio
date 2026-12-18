@@ -169,3 +169,20 @@ img{max-width:100%}
   .career-page *,.home-page *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .career-page .card:hover,.career-page .principle:hover,.career-page .next a:hover{transform:none!important}
 }
+
+/* Final accent normalization for the interactive product-design lab */
+.product-design-page .depth-button:focus-visible,
+.product-design-page .depth-toggle:focus-visible,
+.product-design-page .depth-range:focus-visible,
+.product-design-page .story-step:focus-visible,
+.product-design-page .object-controls button:focus-visible{outline:3px solid #ff704f!important;outline-offset:5px}
+.product-design-page .spatial-orbit{border-color:rgba(255,112,79,.68)!important}
+.product-design-page .spatial-panel{box-shadow:8px 8px 0 #ff704f!important}
+.product-design-page .spatial-dots i{background:#ff704f!important}
+.product-design-page .product-detail{border-color:rgba(255,112,79,.5)!important}
+.product-design-page .product-detail:before,.product-design-page .product-detail:after{background:#ff704f!important}
+.product-design-page .three-kicker,.product-design-page .lab-card-top{color:#d65336!important}
+.product-design-page .depth-range{accent-color:#ff704f!important}
+.product-design-page .depth-toggle[aria-checked=true]{background:#ffb09c!important}
+.product-design-page .story-step[aria-pressed=true]{background:#171717!important;border-color:#171717!important}
+.product-design-page .object-controls button[aria-pressed=true]{background:#171717!important;border-color:#171717!important}
