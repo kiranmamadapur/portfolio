@@ -309,3 +309,15 @@ td,.table td{background:#111114!important;color:#c5c2bc!important;border-color:#
 .case-section img,.artifact-frame img,.prototype-frame img{filter:drop-shadow(0 18px 28px #0008)!important}
 @media(max-width:760px){.case-index{display:none!important}.meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(prefers-reduced-motion:reduce){.editorial-hero:after,.hero:after{animation:none!important}}
+
+
+/* Case study navigation — concise wayfinding for long-form project stories */
+.case-index{position:relative;z-index:3;background:var(--panel, #111);border-top:1px solid var(--line,rgba(255,255,255,.1));border-bottom:1px solid var(--line,rgba(255,255,255,.1));}
+.case-index-inner{width:min(1180px,calc(100% - 48px));margin:0 auto;min-height:66px;display:flex;align-items:center;gap:22px;}
+.case-index-label{flex:0 0 auto;color:var(--muted,#999);font-size:.66rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;}
+.case-index-links{display:flex;align-items:center;gap:8px;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:10px 0;}
+.case-index-links a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:999px;color:var(--text,#eee);font-size:.78rem;text-decoration:none;white-space:nowrap;transition:border-color .2s ease,color .2s ease,background .2s ease;}
+.case-index-links a:hover,.case-index-links a:focus-visible{border-color:var(--accent,#e58b52);color:var(--accent,#e58b52);outline:none;}
+.case-index-links a:focus-visible{box-shadow:0 0 0 3px rgba(229,139,82,.2);}
+@media(max-width:640px){.case-index-inner{width:calc(100% - 32px);display:block;padding:12px 0 10px;}.case-index-label{display:block;margin-bottom:3px;}.case-index-links{margin:0 -2px;padding:6px 2px 9px;}}
+@media(prefers-reduced-motion:reduce){.case-index-links a{transition:none;}}
