@@ -69,6 +69,19 @@
 .screen-intro{max-width:680px;color:var(--muted);line-height:1.75}
 .product-screen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
 .product-screen-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--paper);overflow:hidden}
+/* 3D patient-screen cards: visual depth without changing the concept screens. */
+.product-screen-grid{perspective:1400px;perspective-origin:50% 45%;align-items:stretch}
+.product-screen-card{position:relative;transform:translateZ(0) rotateX(0) rotateY(0);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s,border-color .35s;box-shadow:0 8px 20px #17221b0a}
+.product-screen-card:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,#ffffff85,transparent 34%,transparent 72%,#174b5010);opacity:.6;transform:translateZ(2px)}
+.product-screen-card:hover{transform:translateY(-7px) rotateX(2deg) rotateY(-2deg);box-shadow:0 25px 48px #17221b1b;border-color:color-mix(in srgb,var(--accent,#c5f36b) 42%,var(--line))}
+.product-screen-card:nth-child(2):hover{transform:translateY(-7px) rotateX(2deg) rotateY(0deg)}
+.product-screen-card:nth-child(3):hover{transform:translateY(-7px) rotateX(2deg) rotateY(2deg)}
+.product-screen-caption,.product-screen-card .health-ui{transform:translateZ(10px);transform-style:preserve-3d}
+.product-screen-card .health-ui{transition:box-shadow .45s}
+.product-screen-card:hover .health-ui{box-shadow:0 14px 26px #174b501b,inset 0 0 0 1px #14201b12}
+@media(hover:none){.product-screen-card:hover,.product-screen-card:nth-child(2):hover,.product-screen-card:nth-child(3):hover{transform:none;box-shadow:0 8px 20px #17221b0a}}
+@media(prefers-reduced-motion:reduce){.product-screen-card,.product-screen-card .health-ui{transition:none!important}.product-screen-card:hover,.product-screen-card:nth-child(2):hover,.product-screen-card:nth-child(3):hover{transform:none}}
+
 .product-screen-caption{display:grid;gap:6px;margin:3px 3px 14px}
 .product-screen-caption span{font:600 .58rem var(--mono,monospace);letter-spacing:.12em;color:var(--accent,#c5f36b)}
 .product-screen-caption b{font:400 1.15rem/1.2 var(--se,serif)}
