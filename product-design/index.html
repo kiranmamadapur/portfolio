@@ -55,6 +55,40 @@
 .spatial-dots{display:flex;gap:5px;margin-top:12px}.spatial-dots i{width:24px;height:5px;background:#2857d8}
 @media(max-width:720px){.three-grid{grid-template-columns:1fr}.spatial-card{grid-column:auto;grid-template-columns:1fr}.device-stage{height:215px}.three-card{min-height:290px}}
 @media(prefers-reduced-motion:reduce){.depth-button,.depth-toggle:after,.device-phone,.device-laptop,.spatial-panel{transition:none!important}.device-stage:hover .device-phone,.device-stage:hover .device-laptop,.spatial-stage:hover .spatial-panel{transform:none}}
+
+/* 06 / Interactive 3D product-object study */
+.object-card{grid-column:1/-1;display:grid;grid-template-columns:.78fr 1.22fr;gap:24px;align-items:center;background:#fffdf8;border:1.5px solid #171717;min-height:390px;padding:clamp(20px,3vw,32px)}
+.object-copy h3{font:800 clamp(22px,3vw,32px)/1.05 var(--display);letter-spacing:-.05em;color:#171717;margin:12px 0}
+.object-copy p{font-size:12px;color:#625e56;max-width:390px}
+.object-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.object-controls button{border:1.5px solid #171717;background:#f4f1e9;color:#171717;padding:9px 12px;font:800 9px var(--display);letter-spacing:.06em;cursor:pointer}
+.object-controls button[aria-pressed=true]{background:#171717;color:#fff}
+.object-controls button:focus-visible{outline:3px solid #2857d8;outline-offset:4px}
+.object-stage{height:310px;position:relative;display:grid;place-items:center;perspective:1000px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#e3e0d7,#c9c4b8 72%)}
+.object-stage:before{content:"";position:absolute;width:260px;height:90px;bottom:42px;border:1px solid #2857d855;border-radius:50%;transform:rotateX(72deg);box-shadow:0 0 0 22px #2857d80b,0 0 0 45px #2857d807}
+.product-object{width:150px;height:150px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-34deg);transition:transform .65s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(22px 28px 18px #17171730)}
+.product-face{position:absolute;inset:0;border:1.5px solid #17171755;backface-visibility:hidden}
+.product-front{background:linear-gradient(145deg,#fff 0%,#d9e0e9 48%,#aeb9c8 100%);transform:translateZ(75px);display:grid;place-items:center}
+.product-front:before{content:"N / 01";font:900 18px var(--display);letter-spacing:-.08em;color:#2857d8}
+.product-back{background:linear-gradient(145deg,#aeb9c8,#6f7d90);transform:rotateY(180deg) translateZ(75px)}
+.product-right{width:150px;background:linear-gradient(90deg,#69798e,#d0d8e2);transform:rotateY(90deg) translateZ(75px)}
+.product-left{width:150px;background:linear-gradient(90deg,#e7ebf0,#9aa8ba);transform:rotateY(-90deg) translateZ(75px)}
+.product-top{height:150px;background:linear-gradient(135deg,#fff,#b9c5d4);transform:rotateX(90deg) translateZ(75px)}
+.product-bottom{height:150px;background:linear-gradient(135deg,#66758a,#aab6c5);transform:rotateX(-90deg) translateZ(75px)}
+.product-detail{position:absolute;inset:19px;border:1px solid #2857d855;transform:translateZ(1px)}
+.product-detail:before,.product-detail:after{content:"";position:absolute;background:#2857d8}
+.product-detail:before{width:34px;height:3px;left:0;bottom:0}
+.product-detail:after{width:3px;height:34px;right:0;top:0}
+.product-object.finish-dark .product-front{background:linear-gradient(145deg,#46536a,#172235 70%,#0d1420)}
+.product-object.finish-dark .product-front:before{color:#c9ef78}
+.product-object.finish-dark .product-right{background:linear-gradient(90deg,#111a2a,#53637a)}
+.product-object.finish-dark .product-left{background:linear-gradient(90deg,#6d7b90,#27354a)}
+.product-object.finish-dark .product-top{background:linear-gradient(135deg,#63728a,#202c40)}
+.product-object.finish-dark .product-back,.product-object.finish-dark .product-bottom{background:linear-gradient(135deg,#111a2a,#3a4960)}
+.object-caption{position:absolute;left:16px;bottom:13px;font:800 9px var(--display);letter-spacing:.13em;color:#393631}
+@media(max-width:720px){.object-card{grid-template-columns:1fr}.object-stage{height:270px}.product-object{transform:scale(.88) rotateX(-22deg) rotateY(-34deg)}}
+@media(prefers-reduced-motion:reduce){.product-object{transition:none!important}}
+
 </style>
 <link rel="stylesheet" href="../assets/css/career-pages.css?v=20261218-light2">
 
@@ -107,7 +141,12 @@ html,body,body:before{background:#f4f1e9!important;color:#171717!important}body:
 <article class="three-card story-card"><div class="lab-card-top"><span>03 / MOTION STUDY</span><span>USER JOURNEY</span></div><h3>One journey. Three moments.</h3><div class="story-visual" id="story-visual"><div class="story-rail"><i></i><i></i><i></i></div><div class="story-ui"><span class="story-ui-kicker">YOUR WORKSPACE</span><b id="story-visual-title">Find the next step.</b><div class="story-ui-line long"></div><div class="story-ui-line"></div><div class="story-ui-action" id="story-visual-action">View overview <span>↗</span></div></div><div class="story-float">01</div></div><div class="story-panel"><div><strong id="story-title">Discover the task</strong><p id="story-copy">Understand the user's goal and what they need to move forward.</p></div><div class="story-controls"><button class="story-step" type="button" data-story-step="0" aria-pressed="true">01</button><button class="story-step" type="button" data-story-step="1" aria-pressed="false">02</button><button class="story-step" type="button" data-story-step="2" aria-pressed="false">03</button></div></div></article>
 <article class="three-card illustration-card"><div class="lab-card-top"><span>04 / FORM & MATERIAL</span><span>3D COMPOSITION</span></div><h3>Shape, light and perspective.</h3><div class="abstract-stage" aria-label="Abstract 3D composition"><div class="abstract-ring"></div><div class="abstract-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="abstract-sphere"></div><div class="abstract-disc"></div><span class="abstract-index">Z / 03</span></div><div class="lab-footnote">GEOMETRY · SHADOW · SPATIALITY</div></article>
 <article class="three-card spatial-card"><div class="spatial-copy"><div class="lab-card-top"><span>05 / SPATIAL INTERFACE</span><span>FUTURE CONCEPT</span></div><h3>Information, beyond the screen.</h3><p>A floating workspace explores how a mixed-reality interface might layer context, tasks and live information. This is a visual concept—not a functional AR/VR product.</p><div class="spatial-tags"><span>01 / HIERARCHY</span><span>02 / DEPTH</span><span>03 / CONTEXT</span></div></div><div class="spatial-stage" role="img" aria-label="Spatial workspace concept with floating translucent information panels"><div class="spatial-grid"></div><div class="spatial-orbit"></div><div class="spatial-panel back-panel"><b>ACTIVITY</b><span>3 updates today</span><i></i><i></i></div><div class="spatial-panel main-panel"><span class="spatial-overline">PROJECT / OVERVIEW</span><b>Northstar</b><span>Product experience redesign</span><div class="spatial-progress"><i></i></div><small>68% COMPLETE</small></div><div class="spatial-panel side-panel"><b>UP NEXT</b><span>Review prototype</span><strong>14:30</strong></div><div class="spatial-crosshair">+</div></div></article>
-</div><div class="lab-bottomline"><span>DESIGN IS NOT STATIC.</span><span>IT RESPONDS.</span><span>SCROLL TO EXPLORE ↓</span></div>
+</div>
+<article class="three-card object-card" id="object-studio">
+<div class="object-copy"><div class="lab-card-top"><span>06 / 3D PRODUCT OBJECT</span><span>INTERACTIVE STUDY</span></div><h3>Form, material<br>and perspective.</h3><p>A compact modular product-object concept exploring volume, surface finish, edge detail and spatial presentation. Rotate the object and switch its finish to inspect the form from different angles.</p><div class="object-controls" aria-label="3D object controls"><button type="button" data-object-view="front" aria-pressed="false">FRONT VIEW</button><button type="button" data-object-view="side" aria-pressed="false">SIDE VIEW</button><button type="button" data-object-view="top" aria-pressed="false">TOP VIEW</button><button type="button" id="object-finish" aria-pressed="false">DARK FINISH</button></div><div class="lab-footnote">VOLUME · MATERIAL · LIGHT · FORM</div></div>
+<div class="object-stage" role="img" aria-label="Interactive three-dimensional modular product object with six visible faces and a geometric front detail"><div class="product-object" id="product-object"><div class="product-face product-front"><span class="product-detail"></span></div><div class="product-face product-back"></div><div class="product-face product-right"></div><div class="product-face product-left"></div><div class="product-face product-top"></div><div class="product-face product-bottom"></div></div><span class="object-caption">NORTHSTAR / MODULAR DEVICE CONCEPT</span></div>
+</article>
+<div class="lab-bottomline"><span>DESIGN IS NOT STATIC.</span><span>IT RESPONDS.</span><span>SCROLL TO EXPLORE ↓</span></div>
 </div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">My design process</div><h2>From user problem<br>to <em>usable product.</em></h2></div><p>A practical, collaborative approach that keeps the experience grounded in user goals and implementation realities.</p></div><div class="process"><div class="step"><b>01 / DISCOVER</b><h3>Understand people</h3><p>Clarify user needs, business goals, context, constraints and evidence.</p></div><div class="step"><b>02 / DEFINE</b><h3>Map the problem</h3><p>Personas where useful, journeys, task flows, information architecture and priorities.</p></div><div class="step"><b>03 / DESIGN</b><h3>Make it tangible</h3><p>Wireframes, interaction states, visual systems, responsive screens and prototypes.</p></div><div class="step"><b>04 / VALIDATE</b><h3>Improve with evidence</h3><p>Usability checks, accessibility, iteration and developer hand-off.</p></div></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">What I bring</div><h2>Design with product<br><em>thinking.</em></h2></div><p>My product-design practice is centred on user journeys, interaction patterns, information hierarchy, visual systems and usable interfaces. Business analysis is presented separately.</p></div><div class="principles"><div class="principle"><b>Business-aware design</b><p>Understand constraints, business rules and operational needs before polishing screens.</p></div><div class="principle"><b>Clear interactions</b><p>Make key tasks, feedback, empty states and edge cases easy to understand.</p></div><div class="principle"><b>Buildable systems</b><p>Use reusable components, responsive patterns and documented hand-offs.</p></div></div></div></section>
@@ -134,4 +173,11 @@ range.addEventListener('input',renderDepth);renderDepth();
 const stories=[['Discover the task',"Understand the user's goal and what they need to move forward.",'Find the next step.','View overview'],['Shape the interaction','Make the next action clear with useful feedback and helpful states.','Make the next move clear.','Continue workflow'],['Confirm the outcome','Show completion, status and a clear route to the next step.','You are all set.','View confirmation']];
 document.querySelectorAll('[data-story-step]').forEach(control=>control.addEventListener('click',()=>{const index=Number(control.dataset.storyStep),story=stories[index],visual=document.getElementById('story-visual');document.querySelectorAll('[data-story-step]').forEach(x=>x.setAttribute('aria-pressed',String(x===control)));document.getElementById('story-title').textContent=story[0];document.getElementById('story-copy').textContent=story[1];document.getElementById('story-visual-title').textContent=story[2];document.getElementById('story-visual-action').firstChild.textContent=story[3];visual.classList.remove('is-changing');void visual.offsetWidth;visual.classList.add('is-changing')}));
 })();
-</script></body></html>
+
+<script id="object-studio-interaction">
+(()=>{const object=document.getElementById('product-object');if(!object)return;
+const views={front:'rotateX(0deg) rotateY(0deg)',side:'rotateX(-8deg) rotateY(-90deg)',top:'rotateX(-90deg) rotateY(-22deg)'};
+document.querySelectorAll('[data-object-view]').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.objectView;object.style.transform=views[view];document.querySelectorAll('[data-object-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)))}));
+const finish=document.getElementById('object-finish');finish?.addEventListener('click',()=>{const dark=object.classList.toggle('finish-dark');finish.setAttribute('aria-pressed',String(dark));finish.textContent=dark?'LIGHT FINISH':'DARK FINISH'});
+})();
+</script></script></body></html>
