@@ -44,6 +44,35 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.
 @media(max-width:1100px){.case-index{right:12px;top:auto;bottom:14px;transform:none;display:flex;max-width:calc(100vw - 24px);overflow-x:auto;gap:3px;padding:6px;box-shadow:0 8px 30px #0002}.case-index-label{display:none}.case-index a{white-space:nowrap;padding:8px 9px}}
 @media(max-width:620px){.case-index{bottom:8px;max-width:calc(100vw - 16px);right:8px}.case-index a{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.case-index a,.reading-progress i{transition:none}}
+
+/* Interactive 3D product presentation — uses the existing live-store screenshots. */
+.offgrid-3d{background:linear-gradient(145deg,#111116,#17191a 62%,#101012);color:#f2eee6;border:1px solid #ffffff20;border-radius:28px;padding:clamp(22px,4vw,48px);margin:24px 0;overflow:hidden}
+.offgrid-3d .lb{color:var(--ac)}.offgrid-3d h2{color:#f2eee6;max-width:16ch}.offgrid-3d p{color:#bcb9b1}
+.offgrid-stage{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:28px}
+.offgrid-device-scene{min-height:510px;display:grid;place-items:center;perspective:1200px;position:relative;isolation:isolate}
+.offgrid-device-scene:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d7ff6424,transparent 68%);filter:blur(10px);z-index:-1}
+.offgrid-phone{width:min(270px,72vw);padding:10px;border-radius:38px;background:linear-gradient(135deg,#777b77,#25272a 30%,#08090a 72%,#858981);box-shadow:24px 30px 55px #0009,inset 0 0 0 1px #ffffff70;transform:rotateY(-16deg) rotateX(5deg);transition:transform .65s cubic-bezier(.2,.75,.25,1),box-shadow .65s;position:relative}
+.offgrid-phone:hover,.offgrid-phone:focus-within{transform:rotateY(-5deg) rotateX(1deg) translateY(-8px);box-shadow:30px 38px 65px #000b,inset 0 0 0 1px #ffffff70}
+.offgrid-phone:after{content:"";position:absolute;inset:2px;border-radius:36px;border:1px solid #ffffff50;pointer-events:none}
+.offgrid-phone-screen{position:relative;overflow:hidden;border-radius:29px;background:#111;aspect-ratio:640/1226}
+.offgrid-phone-screen img{width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
+.offgrid-phone-island{position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);width:76px;height:17px;background:#08090a;border-radius:99px}
+.offgrid-phone-glint{position:absolute;inset:0;background:linear-gradient(115deg,#ffffff20,transparent 25%,transparent 72%,#ffffff12);pointer-events:none;z-index:3}
+.offgrid-device-caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#bcb9b1;font:10px 'DM Mono',monospace;letter-spacing:.12em}
+.offgrid-screen-controls{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.offgrid-screen-controls button{border:1px solid #ffffff35;background:#ffffff08;color:#f2eee6;border-radius:99px;padding:10px 15px;font:600 12px var(--sa);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.offgrid-screen-controls button:hover{transform:translateY(-2px);border-color:var(--ac)}
+.offgrid-screen-controls button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#10110d}
+.offgrid-screen-controls button:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.offgrid-3d-copy h3{font:400 clamp(1.6rem,3vw,2.25rem)/1.1 var(--se);color:#f2eee6;margin:24px 0 8px}
+.offgrid-3d-copy .micro-label{font:10px 'DM Mono',monospace;letter-spacing:.13em;color:var(--ac);text-transform:uppercase}
+.offgrid-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.offgrid-feature-grid article{border:1px solid #ffffff20;background:#ffffff08;border-radius:16px;padding:16px}
+.offgrid-feature-grid b{display:block;color:#f2eee6;font-size:13px;margin-bottom:6px}
+.offgrid-feature-grid span{display:block;color:#bcb9b1;font-size:12px;line-height:1.55}
+.offgrid-3d-note{font-size:12px!important;color:#9d9b94!important;margin-top:18px}
+@media(max-width:760px){.offgrid-stage{grid-template-columns:1fr}.offgrid-device-scene{min-height:440px}.offgrid-phone{width:min(240px,65vw)}.offgrid-feature-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.offgrid-phone,.offgrid-phone-screen img,.offgrid-screen-controls button{transition:none!important}.offgrid-phone:hover,.offgrid-phone:focus-within{transform:none}}
 </style><style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}</style><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="THE OFF GRID: from idea to a live store and app | Kiran"><meta name="twitter:description" content="How I took THE OFF GRID, a D2C clothing brand, from benchmarking and requirements to a live store and mobile app, with the decisions and trade-offs along the way."><meta name="twitter:image" content="https://kiranmamadapur.github.io/portfolio/og-image.png"><link rel="stylesheet" href="../assets/css/case-study-system.css">
 </head><body><a class="skip-link" href="#main-content">Skip to content</a>
 <nav><div class="wrap"><a class="logo" href="../index.html">Kiran</a><div><a href="../index.html#work">All projects</a><a href="case-study-details.html#offgrid">Full documentation</a><a class="bt" style="margin-left:22px;padding:10px 20px" href="mailto:kiranmamadapurr@gmail.com?subject=Let%27s%20work%20together">Let's talk</a></div></div></nav>
@@ -113,6 +142,40 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.
 <div class="grid"><div><h3>Shopping</h3><p>Quick View, colour and fit filters, related and recently viewed products, reviews, coupons, loyalty points and a referral programme.</p></div><div><h3>After the sale</h3><p>Real authentication, cart, checkout and orders, plus returns and exchanges, gift cards and abandoned-cart recovery.</p></div><div><h3>Running the business</h3><p>An admin with SKU-level inventory, analytics and audit logs, and an installable web app (PWA) with structured data for search.</p></div></div>
 <div class="st"><span>React and Vite</span><span>React Native (Expo)</span><span>Node.js and Express</span><span>PostgreSQL</span><span>Vercel</span><span>Render</span><span>Figma</span></div></div></section>
 
+
+<section id="offgrid-3d-showcase" aria-labelledby="offgrid-3d-title">
+ <div class="wrap">
+  <div class="offgrid-3d">
+   <div class="lb">Product interaction / 3D presentation</div>
+   <h2 id="offgrid-3d-title">A closer look at the <em>shopping experience.</em></h2>
+   <p>Explore three real screens from the live store inside an interactive 3D device presentation. The device treatment is a portfolio presentation layer; the screens themselves are existing project captures.</p>
+   <div class="offgrid-stage">
+    <div class="offgrid-device-scene">
+     <div class="offgrid-phone" id="offgrid-phone">
+      <div class="offgrid-phone-screen"><div class="offgrid-phone-island" aria-hidden="true"></div><img id="offgrid-phone-image" src="../assets/screenshots/offgrid-1.webp" alt="THE OFF GRID mobile storefront home screen" width="640" height="1226" loading="lazy"><div class="offgrid-phone-glint" aria-hidden="true"></div></div>
+     </div>
+     <div class="offgrid-device-caption" id="offgrid-screen-caption" aria-live="polite">01 / HOME & DISCOVERY</div>
+    </div>
+    <div class="offgrid-3d-copy">
+     <div class="micro-label">SCREEN EXPLORER / 01—03</div>
+     <h3 id="offgrid-screen-title">Start with discovery.</h3>
+     <p id="offgrid-screen-description">The storefront home screen introduces the brand and gives shoppers a clear route into the catalogue.</p>
+     <div class="offgrid-screen-controls" role="group" aria-label="Choose a live-store screen">
+      <button type="button" data-offgrid-screen="0" aria-pressed="true">01 Home</button>
+      <button type="button" data-offgrid-screen="1" aria-pressed="false">02 Shop</button>
+      <button type="button" data-offgrid-screen="2" aria-pressed="false">03 Account</button>
+     </div>
+     <div class="offgrid-feature-grid">
+      <article><b>Discover</b><span>Browse categories, product cards, filters and Quick View.</span></article>
+      <article><b>Choose</b><span>Review product details and available colour and size variants.</span></article>
+      <article><b>Continue</b><span>Find account, support and policy information after browsing.</span></article>
+     </div>
+     <p class="offgrid-3d-note">Interaction: select a screen above. Keyboard users can tab to each control. The phone tilt is decorative and is disabled when reduced motion is preferred.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 <section><div class="wrap two"><div><div class="lb">Quality</div><h2>When things broke, I fixed the cause.</h2></div>
 <div><p>During hardening I audited the codebase and fixed real faults: carts that multiplied item quantities on page load, a server crash caused by a mis-exported route, a hard-coded product list that bypassed the database, and product pages that opened scrolled to the bottom.</p><p>I also added an error boundary so a crash shows a safe fallback instead of a blank page.</p></div></div></section>
 
@@ -141,6 +204,28 @@ footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:.
 </main>
 <footer><div class="wrap">&copy; <span id="y">2026</span> Kiran · Bangalore, India</div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<script>
+(()=>{
+ const screens=[
+  {src:'../assets/screenshots/offgrid-1.webp',alt:'THE OFF GRID mobile storefront home screen',caption:'01 / HOME & DISCOVERY',title:'Start with discovery.',description:'The storefront home screen introduces the brand and gives shoppers a clear route into the catalogue.'},
+  {src:'../assets/screenshots/offgrid-2.webp',alt:'THE OFF GRID shop screen with filters and product cards',caption:'02 / SHOP & PRODUCT DISCOVERY',title:'Narrow down the right product.',description:'The shop screen brings product cards, filters and Quick View into the browsing journey.'},
+  {src:'../assets/screenshots/offgrid-3.webp',alt:'THE OFF GRID account, support and policy screen',caption:'03 / ACCOUNT & SUPPORT',title:'Keep essential information close.',description:'The account screen groups account access, support and policy links for the post-browse experience.'}
+ ];
+ const image=document.getElementById('offgrid-phone-image');
+ const caption=document.getElementById('offgrid-screen-caption');
+ const title=document.getElementById('offgrid-screen-title');
+ const description=document.getElementById('offgrid-screen-description');
+ const controls=[...document.querySelectorAll('[data-offgrid-screen]')];
+ if(!image||!caption||!title||!description||!controls.length)return;
+ controls.forEach((button,index)=>button.addEventListener('click',()=>{
+  const screen=screens[index];if(!screen)return;
+  image.src=screen.src;image.alt=screen.alt;caption.textContent=screen.caption;
+  title.textContent=screen.title;description.textContent=screen.description;
+  controls.forEach((control,i)=>control.setAttribute('aria-pressed',String(i===index)));
+ }));
+})();
+</script>
+
 
 <script>
 (()=>{
