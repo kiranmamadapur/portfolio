@@ -14,6 +14,47 @@
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:25px}.hero{padding:72px 0 55px}.hero-art{height:360px}.section-head{display:block}.section-head p{margin-top:12px}.process{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}.nav{height:66px}.links{gap:12px;font-size:10px}.links a:nth-child(2){display:none}.hero h1{font-size:clamp(47px,13vw,66px)}.lead{font-size:16px}.cards,.next{grid-template-columns:1fr}.visual{height:235px}.body{padding:20px}.section{padding:58px 0}.principles{grid-template-columns:1fr}.footer .wrap{display:block}.footer span{display:block;margin:5px 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* 3D product-design showcase — CSS-first, responsive and accessible */
+.three-showcase{position:relative;overflow:hidden;background:#fffdf8;border:1.5px solid #171717;border-radius:4px;padding:clamp(22px,4vw,42px);box-shadow:9px 9px 0 #171717}
+.three-showcase:before,.three-showcase:after{content:"";position:absolute;border:1px solid #2857d82b;border-radius:50%;pointer-events:none}
+.three-showcase:before{width:390px;height:390px;right:-120px;top:-180px}.three-showcase:after{width:250px;height:250px;left:-120px;bottom:-160px}
+.three-kicker{font:800 10px var(--display);letter-spacing:.16em;color:#2857d8;text-transform:uppercase}
+.three-heading{font:800 clamp(30px,4vw,46px)/1.05 var(--display);letter-spacing:-.06em;margin:12px 0;color:#171717}
+.three-intro{max-width:660px;color:#625e56;font-size:13px}
+.three-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;position:relative;z-index:1}
+.three-card{min-width:0;min-height:320px;background:#f4f1e9;border:1.5px solid #171717;padding:20px;perspective:1100px;overflow:hidden}
+.three-card h3{font:800 16px var(--display);margin:0 0 6px;color:#171717}.three-card>p{font-size:12px;color:#625e56;margin:0}
+.component-stage{height:185px;display:grid;place-items:center;perspective:800px}
+.depth-button{border:1.5px solid #171717;border-radius:12px;background:#2857d8;color:white;padding:17px 28px;font:800 13px var(--display);box-shadow:0 7px 0 #171717,0 13px 24px #17171725;transform:rotateX(18deg) rotateY(-18deg);transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+.depth-button:hover{transform:rotateX(8deg) rotateY(-8deg) translateY(-4px);box-shadow:0 11px 0 #171717,0 20px 28px #17171725}
+.depth-button:active,.depth-button[aria-pressed=true]{transform:rotateX(0) translateY(5px);box-shadow:0 2px 0 #171717;background:#ff5a36}
+.depth-button:focus-visible,.depth-toggle:focus-visible,.depth-range:focus-visible,.story-step:focus-visible{outline:3px solid #2857d8;outline-offset:5px}
+.component-controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.depth-toggle{width:62px;height:34px;border:1.5px solid #171717;border-radius:99px;background:#d8d3c8;padding:3px;cursor:pointer;transition:background .2s}
+.depth-toggle:after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:#171717;transition:transform .22s}
+.depth-toggle[aria-checked=true]{background:#c9ef78}.depth-toggle[aria-checked=true]:after{transform:translateX(28px)}
+.depth-range{width:min(170px,55%);accent-color:#2857d8}
+.device-stage{height:240px;display:flex;align-items:center;justify-content:center;gap:0;perspective:1100px;transform-style:preserve-3d}
+.device-phone{width:112px;height:210px;border:6px solid #171717;border-radius:20px;background:#fff;overflow:hidden;padding:5px;box-shadow:12px 16px 25px #17171735;transform:rotateY(-18deg) rotateX(5deg) translateZ(18px);transition:transform .35s}
+.device-phone img{width:100%;height:100%;object-fit:contain}
+.device-laptop{width:200px;height:130px;border:7px solid #171717;border-bottom-width:12px;border-radius:9px;background:#fff;overflow:hidden;box-shadow:12px 18px 25px #17171725;transform:rotateY(17deg) rotateX(4deg) translateZ(-8px);transition:transform .35s}
+.device-laptop img{width:100%;height:100%;object-fit:contain}
+.device-stage:hover .device-phone{transform:rotateY(-8deg) rotateX(0) translateY(-6px) translateZ(24px)}
+.device-stage:hover .device-laptop{transform:rotateY(8deg) rotateX(0) translateY(-4px) translateZ(-2px)}
+.story-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:18px;padding:15px;border:1px solid #171717;background:#fff}
+.story-panel strong{display:block;font:800 13px var(--display);color:#171717}.story-panel p{font-size:11px;color:#625e56;margin:4px 0 0}
+.story-controls{display:flex;gap:6px}.story-step{border:1px solid #171717;background:#f4f1e9;color:#171717;border-radius:3px;padding:8px 10px;font:800 10px var(--display);cursor:pointer}
+.story-step[aria-pressed=true]{background:#171717;color:#fff}
+.spatial-card{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}
+.spatial-stage{height:230px;position:relative;display:grid;place-items:center;perspective:900px;overflow:hidden;background:radial-gradient(circle at center,#e1dfd7,#c9c4b8)}
+.spatial-orbit{position:absolute;width:175px;height:175px;border:1px solid #2857d8a0;border-radius:50%;transform:rotateX(66deg) rotateZ(-18deg)}
+.spatial-panel{position:relative;width:160px;padding:15px;background:#fffdf8;border:1.5px solid #171717;box-shadow:8px 8px 0 #2857d8;transform:rotateY(-15deg) rotateX(8deg);transition:transform .3s}
+.spatial-panel b{font:800 11px var(--display);color:#171717}.spatial-panel span{display:block;font-size:9px;color:#625e56;margin-top:6px}
+.spatial-stage:hover .spatial-panel{transform:rotateY(0) rotateX(0) translateZ(18px)}
+.spatial-dots{display:flex;gap:5px;margin-top:12px}.spatial-dots i{width:24px;height:5px;background:#2857d8}
+@media(max-width:720px){.three-grid{grid-template-columns:1fr}.spatial-card{grid-column:auto;grid-template-columns:1fr}.device-stage{height:215px}.three-card{min-height:290px}}
+@media(prefers-reduced-motion:reduce){.depth-button,.depth-toggle:after,.device-phone,.device-laptop,.spatial-panel{transition:none!important}.device-stage:hover .device-phone,.device-stage:hover .device-laptop,.spatial-stage:hover .spatial-panel{transform:none}}
 </style>
 <link rel="stylesheet" href="../assets/css/career-pages.css?v=20261218-light2">
 
@@ -39,9 +80,42 @@ html,body,body:before{background:#f4f1e9!important;color:#171717!important}body:
 <a class="card" href="../work/case-study-details.html#talentbridge"><div class="visual pair"><img src="../assets/ui/talentbridge-lofi-1.svg" alt="TalentBridge wireframe"><img src="../assets/ui/talentbridge-hifi-1.svg" alt="TalentBridge dashboard design"></div><div class="body"><div class="meta"><span>04 · Independent concept</span><span>HR technology</span></div><h3>TalentBridge</h3><p>Designed a recruiter workspace that makes candidate progress, interview coordination, next actions and team activity easier to scan.</p><div class="tags"><span>Dashboard UX</span><span>Information architecture</span><span>Data hierarchy</span><span>Workflow design</span></div><span class="card-link">Explore design case study ↗</span></div></a>
 <a class="card" href="../work/case-study-details.html#quickbite"><div class="visual"><img src="../assets/ui/quickbite-hifi-1.svg" alt="QuickBite food ordering interface"></div><div class="body"><div class="meta"><span>05 · Independent concept</span><span>Food delivery</span></div><h3>QuickBite</h3><p>Connected customer, restaurant and rider tasks into a coherent ordering and fulfilment experience, with attention to service hand-offs and status visibility.</p><div class="tags"><span>Service design</span><span>Journey mapping</span><span>Multi-sided flows</span><span>UI design</span></div><span class="card-link">Explore design case study ↗</span></div></a>
 </div></div></section>
+
+<section class="section" id="3d-studio"><div class="wrap">
+<div class="three-showcase">
+<div class="three-kicker">Interactive design lab · 3D / motion / spatial</div>
+<h2 class="three-heading">Interfaces with a little<br><em style="font:italic 500 1em var(--serif);color:#ff5a36">more dimension.</em></h2>
+<p class="three-intro">A small interactive showcase exploring depth, feedback, product presentation and spatial interface concepts. These are portfolio demonstrations—not claims of a shipped AR/VR product.</p>
+<div class="three-grid">
+<article class="three-card"><h3>01 / 3D UI components</h3><p>Press the control and adjust its depth.</p>
+<div class="component-stage"><button class="depth-button" id="depth-demo-button" type="button" aria-pressed="false">Press to interact ↗</button></div>
+<div class="component-controls"><button class="depth-toggle" id="depth-demo-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle 3D component state"></button><label for="depth-demo-range" style="font-size:10px;color:#625e56">Depth</label><input class="depth-range" id="depth-demo-range" type="range" min="0" max="30" value="18" aria-label="Adjust component depth"></div>
+</article>
+<article class="three-card"><h3>02 / 3D product mockups</h3><p>Responsive device presentation using existing interface artwork.</p>
+<div class="device-stage"><div class="device-phone"><img src="../assets/ui/novabank-hifi-1.svg" alt="NovaBank mobile UI displayed in a 3D phone mockup"></div><div class="device-laptop"><img src="../assets/ui/talentbridge-hifi-1.svg" alt="TalentBridge dashboard displayed in a laptop mockup"></div></div>
+</article>
+<article class="three-card"><h3>03 / Micro-interaction storytelling</h3><p>Move through a simplified product journey.</p>
+<div class="story-panel"><div><strong id="story-title">Discover the task</strong><p id="story-copy">Start with the user's goal and the information they need.</p></div><div class="story-controls"><button class="story-step" type="button" data-story-step="0" aria-pressed="true">01</button><button class="story-step" type="button" data-story-step="1" aria-pressed="false">02</button><button class="story-step" type="button" data-story-step="2" aria-pressed="false">03</button></div></div>
+</article>
+<article class="three-card"><h3>04 / 3D illustration & depth</h3><p>Abstract geometry creates a visual stage without competing with the content.</p>
+<div class="component-stage" aria-hidden="true"><div style="width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,#2857d8,#83a7ff);transform:rotateX(55deg) rotateZ(-35deg);box-shadow:18px 22px 0 #171717,30px 34px 35px #17171735"></div><div style="position:absolute;width:55px;height:55px;border-radius:50%;background:#c9ef78;transform:translate(60px,-48px);box-shadow:8px 10px 0 #171717"></div><div style="position:absolute;width:24px;height:24px;background:#ff5a36;transform:translate(-75px,45px) rotate(25deg)"></div></div>
+</article>
+<article class="three-card spatial-card"><div><h3>05 / Spatial UI concept</h3><p>A floating information panel explores hierarchy and spatial placement for a future mixed-reality interface. The concept is illustrative and not a functional AR/VR prototype.</p><div class="tags" style="margin-top:14px"><span>Spatial hierarchy</span><span>Floating panels</span><span>Mixed reality concept</span></div></div><div class="spatial-stage" role="img" aria-label="Conceptual floating spatial interface panel with orbit rings"><div class="spatial-orbit"></div><div class="spatial-panel"><b>SPATIAL WORKSPACE</b><span>Project overview</span><div class="spatial-dots"><i></i><i></i><i></i></div><span>Tasks · Insights · Activity</span></div></div></article>
+</div></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">My design process</div><h2>From user problem<br>to <em>usable product.</em></h2></div><p>A practical, collaborative approach that keeps the experience grounded in user goals and implementation realities.</p></div><div class="process"><div class="step"><b>01 / DISCOVER</b><h3>Understand people</h3><p>Clarify user needs, business goals, context, constraints and evidence.</p></div><div class="step"><b>02 / DEFINE</b><h3>Map the problem</h3><p>Personas where useful, journeys, task flows, information architecture and priorities.</p></div><div class="step"><b>03 / DESIGN</b><h3>Make it tangible</h3><p>Wireframes, interaction states, visual systems, responsive screens and prototypes.</p></div><div class="step"><b>04 / VALIDATE</b><h3>Improve with evidence</h3><p>Usability checks, accessibility, iteration and developer hand-off.</p></div></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">What I bring</div><h2>Design with product<br><em>thinking.</em></h2></div><p>My product-design practice is centred on user journeys, interaction patterns, information hierarchy, visual systems and usable interfaces. Business analysis is presented separately.</p></div><div class="principles"><div class="principle"><b>Business-aware design</b><p>Understand constraints, business rules and operational needs before polishing screens.</p></div><div class="principle"><b>Clear interactions</b><p>Make key tasks, feedback, empty states and edge cases easy to understand.</p></div><div class="principle"><b>Buildable systems</b><p>Use reusable components, responsive patterns and documented hand-offs.</p></div></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">One connected practice</div><h2>Good design starts<br>with good questions.</h2></div><p>Explore the companion Business Analysis portfolio to see the requirements, process and decision-making behind product work.</p></div><div class="next"><a href="../business-analysis/"><b>Explore Business Analysis ↗</b><span>Requirements, BPMN, data analysis, traceability and delivery.</span></a><a href="../"><b>Back to Kiran's homepage ↗</b><span>See the complete profile, experience, education and selected work.</span></a></div></div></section>
 <section class="section" style="text-align:center"><div class="wrap"><div class="eyebrow" style="justify-content:center">Let's design something useful</div><h2 style="font:800 clamp(36px,6vw,64px)/1.05 var(--display);letter-spacing:-.07em;margin:18px 0">Make every interaction<br><em style="font:italic 500 1em var(--serif);color:var(--accent)">count.</em></h2><p style="color:var(--muted)">Open to entry-level UI/UX Designer, Junior Product Designer and UX-focused opportunities across India.</p><div class="actions" style="justify-content:center"><a class="btn primary" href="mailto:kiranmamadapurr@gmail.com?subject=Product%20Design%20Opportunity">Email Kiran ↗</a><a class="btn" href="https://www.linkedin.com/in/kiran-mamadapur/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></section>
 </main><footer class="footer"><div class="wrap"><span>© 2026 Kiran · Product Design</span><span><a href="../">Main portfolio</a> · <a href="../business-analysis/">Business Analysis</a></span></div></footer>
+
+<script>
+(()=>{const button=document.getElementById('depth-demo-button'),toggle=document.getElementById('depth-demo-toggle'),range=document.getElementById('depth-demo-range');if(!button||!toggle||!range)return;
+const sync=()=>{const pressed=button.getAttribute('aria-pressed')==='true';toggle.setAttribute('aria-checked',String(pressed));button.style.transform=pressed?'rotateX(0deg) translateY(5px)':'rotateX(18deg) rotateY(-18deg)';button.style.boxShadow=pressed?'0 2px 0 #171717':'0 7px 0 #171717,0 13px 24px #17171725'};
+button.addEventListener('click',()=>{button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));sync()});
+toggle.addEventListener('click',()=>{const next=toggle.getAttribute('aria-checked')!=='true';toggle.setAttribute('aria-checked',String(next));button.setAttribute('aria-pressed',String(next));sync()});
+range.addEventListener('input',()=>{const d=Number(range.value);button.style.transform='rotateX(18deg) rotateY(-18deg) translateZ('+d+'px)'});
+const stories=[['Discover the task',"Start with the user's goal and the information they need."],['Shape the interaction','Make the next action clear with useful feedback and helpful states.'],['Confirm the outcome','Show completion, status and a clear route to the next step.']];
+document.querySelectorAll('[data-story-step]').forEach(control=>control.addEventListener('click',()=>{const index=Number(control.dataset.storyStep);document.querySelectorAll('[data-story-step]').forEach(x=>x.setAttribute('aria-pressed',String(x===control)));document.getElementById('story-title').textContent=stories[index][0];document.getElementById('story-copy').textContent=stories[index][1]}));
+})();
+</script>
 </body></html>
