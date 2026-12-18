@@ -722,4 +722,22 @@ if(!reduce&&window.matchMedia('(pointer:fine)').matches){const stage=document.qu
 document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3)+'deg) translateY(-3px)';});card.addEventListener('pointerleave',()=>{card.style.transform=''})});
 document.querySelectorAll('.brutal-float').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(800px) rotateX('+(-y*5)+'deg) rotateY('+(x*5)+'deg) translateZ(12px)'});card.addEventListener('pointerleave',()=>{card.style.transform=''})})}
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const root=document.documentElement;
+ const prepare=scope=>{
+  if(reduce)return;
+  const candidates=scope.querySelectorAll('main > section, .section, .card, .project-card, .tool, .principle, .step, .case-section, .chapter-marker, .artifact-lab');
+  candidates.forEach((el,i)=>{if(el.hasAttribute('data-motion-reveal'))return;el.setAttribute('data-motion-reveal','');if(el.matches('.card,.project-card,.tool,.principle,.step'))el.style.setProperty('--motion-delay',(i%4)*65+'ms')});
+  if(!('IntersectionObserver' in window)){candidates.forEach(el=>el.classList.add('is-visible'));return}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  scope.querySelectorAll('[data-motion-reveal]:not(.is-visible)').forEach(el=>observer.observe(el));
+ };
+ if(!reduce){root.classList.add('motion-enhanced');prepare(document);const app=document.querySelector('#app');if(app&&'MutationObserver'in window)new MutationObserver(()=>prepare(app)).observe(app,{childList:true,subtree:true});}
+ document.addEventListener('click',event=>{const control=event.target.closest('button,[role="button"],.btn');if(control&&!reduce){control.animate([{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}});
+})();
+</script>
+
+</body></html>
