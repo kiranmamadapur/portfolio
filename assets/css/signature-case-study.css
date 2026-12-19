@@ -1,0 +1,42 @@
+/* KIRAN / signature case-study skin: cinematic editorial, evidence-first */
+:root{--sig-ink:#f2f0eb;--sig-muted:#b0b1b2;--sig-line:#ffffff24;--sig-accent:#ff7658;--sig-soft:#ff76581c}
+html{background:#090a0c;scroll-behavior:smooth;scroll-padding-top:105px}
+body{background:radial-gradient(ellipse at 86% 0%,#ff765811,transparent 34%),linear-gradient(145deg,#090a0c,#101317 58%,#090a0c)!important;color:var(--sig-ink)!important;font-family:"DM Sans","Hanken Grotesk",system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+::selection{background:var(--sig-accent);color:#101114}a{color:inherit;text-underline-offset:4px}
+:where(a,button,[role=button],[tabindex]):focus-visible{outline:2px solid #ff9a82!important;outline-offset:4px!important}
+.wrap{max-width:1200px!important}
+nav,.nav,.top{background:#090a0ce8!important;color:var(--sig-ink)!important;border-bottom:1px solid var(--sig-line)!important;backdrop-filter:blur(18px);box-shadow:0 10px 40px #0003!important}
+nav a,.nav a,.top a,.logo{color:var(--sig-ink)!important}.logo{font-family:"Manrope",sans-serif!important;font-weight:900!important;letter-spacing:-.09em!important}
+.bt,.back,.cta .bt,.nav .bt,.top .bt{background:var(--sig-accent)!important;color:#111!important;border:1px solid var(--sig-accent)!important;border-radius:999px!important;padding:12px 19px!important;font-weight:800!important;transition:transform .25s,box-shadow .25s!important}
+.bt:hover,.back:hover,.cta .bt:hover,.nav .bt:hover,.top .bt:hover{transform:translateY(-2px)!important;box-shadow:0 12px 30px #ff765833!important}
+.hero,.editorial-hero{position:relative;isolation:isolate;padding:clamp(75px,10vw,145px) 0 clamp(50px,7vw,90px)!important;border-bottom:1px solid var(--sig-line)!important;background:linear-gradient(115deg,#101317,#171a1e 58%,#211511)!important;overflow:hidden}
+.hero:before,.editorial-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,#000,transparent 92%)}
+.hero h1,.editorial-hero h1{max-width:1050px;font:900 clamp(3.1rem,9vw,8.5rem)/.88 "Manrope",sans-serif!important;letter-spacing:-.095em!important;color:var(--sig-ink)!important;text-wrap:balance}
+.hero h1 em,.editorial-hero h1 em,.hero em{color:var(--sig-accent)!important;font-style:normal!important}
+.hero .lead,.hero .sub,.hero-subtitle,.hero-summary,.lead,.sub{max-width:760px!important;color:#c2c3c3!important;font-size:clamp(1.03rem,1.7vw,1.3rem)!important;line-height:1.7!important}
+.lb,.eyebrow,.hero-kicker,.hero-index,.meta small,.label,.artifact-tag,.artifact-label,.chapter-marker span,.section-heading .eyebrow{color:#ff987f!important;letter-spacing:.14em!important}
+.meta{gap:10px!important}.meta>div,.meta>span{background:#171a1f!important;border:1px solid var(--sig-line)!important;border-radius:12px!important;color:#b6b7b8!important}.meta b,.meta strong{color:#f2f0eb!important}
+.case-snapshot,.section,.case-section,.design-system-section,.product-screen-section{border-color:var(--sig-line)!important}
+h2,.case-section>h2,.section-heading+h2{font:850 clamp(2.15rem,5vw,4.5rem)/.98 "Manrope",sans-serif!important;letter-spacing:-.075em!important;color:var(--sig-ink)!important}h2 em,.case-section h2 em{color:var(--sig-accent)!important}h3{color:var(--sig-ink)!important}
+p,.desc,.muted,.mu,.artifact-note,.chart-note,.process-caption{color:var(--sig-muted)!important}
+.card,.panel,.journey-explorer,.artifact,.evidence-panel,.visual-panel,.ux-panel,.chart-card,.ux-screen-card,.screen-gallery-item,.product-screen-card,.design-system-card,.rationale-item,.decision-card,.callout,.story-card,.artifact-lab,.ds-board,.state-board,.responsive-board{background:linear-gradient(145deg,#191d22,#111418)!important;border:1px solid var(--sig-line)!important;border-radius:14px!important;box-shadow:0 15px 45px #0003!important}
+.card,.decision-card,.rationale-item,.design-system-card,.product-screen-card{transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s,box-shadow .28s!important}
+.card:hover,.decision-card:hover,.rationale-item:hover,.design-system-card:hover,.product-screen-card:hover{transform:translateY(-4px)!important;border-color:#ff765866!important;box-shadow:0 22px 55px #0005!important}
+.card b,.card strong{color:var(--sig-ink)!important}
+.notice,.bridge-note,.artifact-note,.callout{background:#211b19!important;border-left:3px solid var(--sig-accent)!important;color:#d0c9c4!important;border-radius:0 10px 10px 0!important}
+.case-index{background:#15191d!important;border:1px solid var(--sig-line)!important;border-radius:14px!important;box-shadow:0 15px 45px #0004!important}
+.case-index-label,.chapter-marker,.section-index{color:var(--sig-accent)!important}.case-index a{color:#d6d6d2!important}.case-index a[aria-current=location]{background:var(--sig-accent)!important;color:#111!important}
+.toc{background:transparent!important;border-color:var(--sig-line)!important}.toc-heading,.section-heading,.chapter-marker{border-color:var(--sig-line)!important}
+.toc a{color:#aeb0b2!important}.toc a:hover,.toc a[aria-current=location]{color:var(--sig-accent)!important;border-left-color:var(--sig-accent)!important;background:var(--sig-soft)!important}
+.reading-progress{background:#292d31!important}.reading-progress i{background:var(--sig-accent)!important}
+.pill,.tag,.hero-tags .tag,.artifact-tag{background:var(--sig-soft)!important;color:#ffb09b!important;border:1px solid #ff765844!important;border-radius:999px!important;padding:5px 10px!important}
+table,.table{border-collapse:collapse!important;color:var(--sig-ink)!important}th,.table th{background:#252a30!important;color:#f2f0eb!important;border:1px solid #ffffff28!important}td,.table td{border:1px solid #ffffff24!important;color:#c5c6c6!important}
+footer,.foot{border-color:var(--sig-line)!important;color:#8e9295!important}footer a,.foot a{color:#ff987f!important}
+/* Keep diagrams and prototype canvases light for legibility. */
+.ux-wire-canvas,.ux-product-screen,.health-ui,.crm-ui,.responsive-screen,.device-sample,.screen-device,.bpmn,.diagram-scroll,.table-wrap,.artifact-table-wrap,.trace-table-wrap,.research-worksheet,.ux-annotation-board{background:#e9e7df!important;color:#17191b!important;border:1px solid #ffffff28!important;border-radius:12px!important}
+.ux-wire-heading,.ux-product-kicker,.health-ui h3,.crm-ui h3,.wf-caption,.wf-box,.bpmn .lane-label{color:#17191b!important}
+.ux-feature-card,.ux-product-row,.health-row,.crm-task,.crm-metrics>div,.process-node,.journey-step,.journey-detail,.journey-demo,.artifact-step,.evidence-metric,.node,.lane,.task,.flow-step{background:#fffdf7!important;color:#17191b!important;border-color:#c9c7bf!important}
+.ux-product-action,.health-ui button,.crm-ui button{background:#ff7658!important;color:#111!important}
+@media(max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero,.editorial-hero{padding:68px 0 45px!important}.case-index{max-width:100%}}
+@media(max-width:520px){.meta{grid-template-columns:1fr 1fr!important}.hero h1,.editorial-hero h1{font-size:clamp(2.8rem,14vw,4.5rem)!important}.card,.panel{border-radius:11px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.decision-card,.rationale-item,.design-system-card,.product-screen-card,.bt{transition:none!important}}
