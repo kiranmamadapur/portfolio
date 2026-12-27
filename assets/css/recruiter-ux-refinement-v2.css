@@ -1,0 +1,69 @@
+/* Recruiter UX refinement v2 — consistent case-study reading, mobile navigation and evidence presentation. */
+:root{--portfolio-accent:var(--sig-accent,var(--accent,#ff7658))}
+html{scroll-behavior:smooth;scroll-padding-top:104px;overflow-x:clip}
+body{overflow-x:clip}
+img,video,svg{max-width:100%;height:auto}
+:where(a,button,[role=button],[tabindex]):focus-visible{outline:2px solid var(--portfolio-accent)!important;outline-offset:4px!important}
+:where(.wrap,.container,.shell){min-width:0}
+:where(.case-hero,.hero) :where(h1,h2){text-wrap:balance}
+:where(.case-hero,.hero) :where(p,.lead,.sub){text-wrap:pretty}
+:where(.case-hero,.case-snapshot,.project-experience,.recruiter-snapshot,.recruiter-proof,.evidence-panel,.journey-explorer){scroll-margin-top:104px}
+:where(.case-hero-visual,.offgrid-visuals,.shots,.screen-gallery,.product-screen-gallery) img{max-width:100%}
+:where(.shots,.screen-gallery,.product-screen-gallery,.diagram-scroll,.table-wrap){overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--portfolio-accent) transparent}
+:where(.shots,.screen-gallery,.product-screen-gallery){scroll-snap-type:x mandatory}
+:where(.shots figure,.screen-gallery figure,.product-screen-gallery figure){scroll-snap-align:start}
+:where(.cards,.grid,.proof-grid,.snapshot-grid,.tool-grid,.project-experience-grid,.evidence-metrics){min-width:0}
+:where(.card,.proof-card,.snapshot-grid article,.tool,.project-experience-item,.evidence-metric){min-width:0}
+:where(.card,.proof-card,.project-experience-item) :where(h3,p){overflow-wrap:anywhere}
+:where(.actions,.case-hero-actions){gap:10px;flex-wrap:wrap}
+:where(.actions,.case-hero-actions) a{min-height:44px}
+:where(.project-experience,.recruiter-snapshot,.recruiter-proof,.evidence-panel){scroll-margin-top:104px}
+.project-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evidence-panel,.journey-explorer{max-width:100%;overflow:hidden}
+.evidence-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.evidence-metric b{overflow-wrap:anywhere}
+:where(.case-index,.toc){z-index:40}
+.case-index{max-width:min(220px,calc(100vw - 24px));max-height:min(68vh,540px);overflow:auto}
+:where(.case-index,.toc) a{line-height:1.4}
+:where(.case-index,.toc) a:focus-visible{outline-offset:2px}
+.career-page .links{min-width:0}
+.career-page .links a{white-space:nowrap}
+@media(max-width:900px){
+ .evidence-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ :where(.wrap,.container,.shell){width:min(100% - 32px,680px)}
+ .career-page .nav{gap:12px}
+ .career-page .links{display:flex;max-width:calc(100vw - 110px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:14px;padding:8px 2px}
+ .career-page .links::-webkit-scrollbar{display:none}
+ .career-page .links a:nth-child(2){display:inline}
+ .case-index{left:10px;right:10px;bottom:10px;top:auto;transform:none;max-width:none;max-height:none;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:3px;padding:6px;border-radius:999px;box-shadow:0 10px 34px #0005}
+ .case-index-label{display:none}
+ .case-index a{flex:0 0 auto;white-space:nowrap;border:0;border-radius:999px;padding:9px 11px}
+ body:has(.case-index){padding-bottom:76px}
+ .project-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .evidence-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .evidence-metric{padding:13px 11px}
+ .project-experience{padding:20px;border-radius:14px}
+ :where(.actions,.case-hero-actions){align-items:stretch}
+ :where(.actions,.case-hero-actions) a{width:100%;justify-content:center}
+ :where(.case-hero-visual) img{max-height:420px;object-fit:cover}
+ .journey-explorer-head,.journey-demo{grid-template-columns:1fr}
+ .journey-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .journey-step{min-width:0;padding:11px 9px;gap:7px}
+ .trace-selectors,.trace-detail{grid-template-columns:1fr}
+ .trace-explorer-head{display:block}
+ .career-page .nav{height:auto;min-height:66px;align-items:center}
+ .career-page .links{max-width:calc(100vw - 94px);gap:12px;font-size:10px}
+}
+@media(max-width:380px){
+ .project-experience-grid{grid-template-columns:1fr}
+ .evidence-metrics{grid-template-columns:1fr 1fr}
+ .case-index a{font-size:9px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
