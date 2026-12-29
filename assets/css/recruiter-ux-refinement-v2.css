@@ -88,3 +88,41 @@ img,video,svg{max-width:100%;height:auto}
  html{scroll-behavior:auto}
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* FINAL READABILITY OVERRIDE — keep body copy legible across every portfolio track. */
+.career-page{
+  color:#f4f3ef;
+  color-scheme:dark;
+}
+.career-page :where(p,li,dd,dt,figcaption,label,small,.lead,.hero-note p,.section-head p,.body p,.tool span,.step p,.principle p,.next span,.proof-card p,.proof-note span,.footer){
+  color:#c5c8cd!important;
+}
+.career-page :where(h1,h2,h3,h4,h5,h6,strong,b,.body h3,.tool b,.step h3,.principle b,.next b,.proof-card h3){
+  color:#f5f4f1!important;
+}
+.career-page :where(a:not(.btn):not(.card-link):not(.contact)){color:#e1e3e6}
+.career-page :where(.kicker,.eyebrow,.meta,.card-link,.text-link,.proof-index){color:#ff947b!important}
+.career-page :where(.card,.principle,.next a,.tool,.step,.hero-note,.proof-card){
+  color:#f4f3ef;
+}
+.career-page :where(.tags span,.tag){color:#e4e5e7!important;border-color:#ffffff35!important}
+.career-page :where(.hero-note,.proof-note,.notice,.callout){color:#e1e2e4!important}
+.career-page :where(input,select,textarea){color:#f4f3ef!important;background:#171a1f!important;border-color:#747982!important}
+.career-page :where(input,select,textarea)::placeholder{color:#b5bac2!important;opacity:1}
+body:not(.career-page) :where(.case-section p,.case-section li,.case-section dd,.case-section dt,.decision-story p,.decision-story small,.evidence-gaps p,.evidence-gaps small,.project-experience p,.project-experience-foot,.chart-note,.artifact-note,.process-caption,.toc a,.muted){
+  color:#c5c8cd!important;
+}
+body:not(.career-page) :where(.case-section h2,.case-section h3,.decision-story h2,.decision-story h3,.evidence-gaps h2,.evidence-gaps h3,.project-experience h2,.project-experience h3){
+  color:#f4f3ef!important;
+}
+body:not(.career-page) :where(.case-section a,.toc a:hover,.toc a[aria-current=location]){
+  color:#ff9a82;
+}
+body:not(.career-page) :where(.case-section table, .case-section td, .case-section th){
+  color:#e0e2e4;
+}
+@media(prefers-contrast:more){
+ .career-page :where(p,li,small,.lead,.section-head p,.body p,.tool span,.step p,.principle p,.next span){color:#f0f1f2!important}
+ body:not(.career-page) :where(.case-section p,.case-section li,.muted,.chart-note,.artifact-note){color:#f0f1f2!important}
+}
