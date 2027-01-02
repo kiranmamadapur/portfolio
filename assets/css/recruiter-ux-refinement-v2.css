@@ -224,3 +224,69 @@ body:not(.career-page) :where(.case-section table, .case-section td, .case-secti
 @media(max-width:390px){
   .business-analysis-page .tool-grid{grid-template-columns:1fr!important}
 }
+
+
+/* FINAL MOBILE PASS — authoritative page-wide overrides for Business Analysis. */
+html:has(body.business-analysis-page){background:#f3f0e7!important}
+body.business-analysis-page{
+  background:#f3f0e7!important;
+  background-image:none!important;
+  color:#242321!important;
+  font-size:16px!important;
+}
+body.business-analysis-page:before{display:none!important}
+.business-analysis-page main{background:#f3f0e7!important;color:#242321!important}
+.business-analysis-page .hero{background:#f3f0e7!important}
+.business-analysis-page :where(p,li,dd,dt,figcaption,label,small,span:not(.kicker):not(.eyebrow):not(.meta),.lead){
+  color:#45433e!important;
+  opacity:1!important;
+}
+.business-analysis-page :where(h1,h2,h3,h4,h5,h6,strong,b){color:#242321!important}
+.business-analysis-page .hero h1{font-size:clamp(48px,10vw,82px)!important;line-height:1.02!important}
+.business-analysis-page .hero .lead{font-size:17px!important;line-height:1.8!important;max-width:62ch}
+.business-analysis-page .hero-note{background:#fffdf8!important;border:1px solid #d8d2c6!important}
+.business-analysis-page .hero-note :where(strong,p,b,span){color:#35332f!important}
+.business-analysis-page .metric{background:#f4f0e7!important;border-color:#d8d2c6!important}
+.business-analysis-page .metric b{color:#b94d35!important}
+.business-analysis-page .metric span{color:#45433e!important}
+.business-analysis-page .section-head{grid-template-columns:1fr 1fr!important}
+.business-analysis-page .section-head p{font-size:16px!important;line-height:1.75!important}
+.business-analysis-page .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+.business-analysis-page .card{background:#fffdf8!important}
+.business-analysis-page .body{padding:24px!important}
+.business-analysis-page .body h3{font-size:clamp(22px,2.4vw,28px)!important}
+.business-analysis-page .body p{font-size:15px!important;line-height:1.8!important;color:#45433e!important}
+.business-analysis-page .meta{font-size:10px!important;line-height:1.5!important;color:#a4432f!important}
+.business-analysis-page .tags span{font-size:11px!important;color:#383630!important}
+.business-analysis-page .card-link{font-size:13px!important;color:#a4432f!important}
+.business-analysis-page .tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.business-analysis-page .tool b{color:#242321!important}
+.business-analysis-page .tool span{font-size:14px!important;color:#45433e!important;line-height:1.6!important}
+.business-analysis-page .proof-card p,.business-analysis-page .proof-note span{font-size:15px!important;color:#45433e!important;line-height:1.75!important}
+.business-analysis-page .next span{font-size:14px!important;color:#45433e!important}
+.business-analysis-page .eyebrow,.business-analysis-page .kicker,.business-analysis-page .proof-index,.business-analysis-page .meta,.business-analysis-page .card-link{color:#a4432f!important}
+.business-analysis-page .recruiter-snapshot :where(strong,p,span){color:#f3f0e8!important}
+.business-analysis-page .recruiter-snapshot .snapshot-grid p{color:#ded9cf!important}
+.business-analysis-page .top{background:#171717!important}
+.business-analysis-page .footer{background:#242321!important}
+@media(max-width:760px){
+ .business-analysis-page .wrap{width:calc(100% - 36px)!important}
+ .business-analysis-page .hero{padding:56px 0 42px!important}
+ .business-analysis-page .hero-grid{grid-template-columns:1fr!important;gap:24px!important}
+ .business-analysis-page .section-head{display:block!important}
+ .business-analysis-page .section-head p{margin-top:14px!important}
+ .business-analysis-page .cards{grid-template-columns:1fr!important;gap:18px!important}
+ .business-analysis-page .card{width:100%!important}
+ .business-analysis-page .visual{height:220px!important;min-height:220px!important}
+ .business-analysis-page .body{padding:22px!important}
+ .business-analysis-page .body p{font-size:16px!important;line-height:1.8!important}
+ .business-analysis-page .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .business-analysis-page .proof-grid{grid-template-columns:1fr!important}
+ .business-analysis-page .section{padding:52px 0!important}
+ .business-analysis-page .section-head h2{font-size:clamp(32px,9vw,44px)!important}
+}
+@media(max-width:420px){
+ .business-analysis-page .tool-grid{grid-template-columns:1fr!important}
+ .business-analysis-page .meta{font-size:9px!important}
+ .business-analysis-page .tags span{font-size:10px!important}
+}
