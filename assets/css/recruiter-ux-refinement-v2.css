@@ -126,3 +126,101 @@ body:not(.career-page) :where(.case-section table, .case-section td, .case-secti
  .career-page :where(p,li,small,.lead,.section-head p,.body p,.tool span,.step p,.principle p,.next span){color:#f0f1f2!important}
  body:not(.career-page) :where(.case-section p,.case-section li,.muted,.chart-note,.artifact-note){color:#f0f1f2!important}
 }
+
+
+/* BUSINESS ANALYSIS — MOBILE LEGIBILITY PASS (2027-01-02)
+   Keep the warm editorial canvas visible in the supplied mobile reference,
+   but restore readable ink contrast and a single-column reading flow. */
+.business-analysis-page{
+  background:#f3f0e7!important;
+  color:#242321!important;
+  color-scheme:light!important;
+}
+.business-analysis-page :where(main,.section,.hero){color:#242321}
+.business-analysis-page .section-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  align-items:end;
+  gap:clamp(22px,5vw,64px);
+}
+.business-analysis-page .section-head h2,
+.business-analysis-page .section-head h2 em{color:#242321!important}
+.business-analysis-page .section-head p,
+.business-analysis-page .body p,
+.business-analysis-page .proof-card p,
+.business-analysis-page .proof-note span,
+.business-analysis-page .tool span,
+.business-analysis-page .next span,
+.business-analysis-page .footer,
+.business-analysis-page .lead{
+  color:#45433e!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+.business-analysis-page .card{
+  background:#fffdf8!important;
+  border:1px solid #d8d2c6!important;
+  box-shadow:0 12px 32px rgba(35,31,24,.10)!important;
+}
+.business-analysis-page .body h3,
+.business-analysis-page .card h3,
+.business-analysis-page .proof-card h3,
+.business-analysis-page .tool b,
+.business-analysis-page .next b{
+  color:#242321!important;
+}
+.business-analysis-page .meta,
+.business-analysis-page .eyebrow,
+.business-analysis-page .kicker,
+.business-analysis-page .proof-index,
+.business-analysis-page .card-link{color:#b94d35!important}
+.business-analysis-page .tags span{
+  color:#383630!important;
+  border-color:#bdb6a9!important;
+  background:#f8f5ed!important;
+}
+.business-analysis-page .proof-card,
+.business-analysis-page .tool,
+.business-analysis-page .next a{
+  background:#fffdf8!important;
+  border:1px solid #d8d2c6!important;
+}
+.business-analysis-page .proof-note{
+  background:#f8e9e1!important;
+  border-color:#d7a18f!important;
+}
+.business-analysis-page .recruiter-snapshot{
+  background:#252321!important;
+  border-color:#45413b!important;
+}
+.business-analysis-page .recruiter-snapshot :where(strong,p,span){color:#f3f0e8}
+.business-analysis-page .recruiter-snapshot .snapshot-grid p{color:#d2cec5!important}
+.business-analysis-page .top{
+  background:#171717!important;
+  border-color:#333!important;
+}
+.business-analysis-page .brand,
+.business-analysis-page .links a{color:#f4f1ea!important}
+.business-analysis-page .links a[aria-current=page]{color:#ff947b!important}
+.business-analysis-page .footer{
+  background:#242321!important;
+  color:#e8e3d9!important;
+}
+@media(max-width:700px){
+  .business-analysis-page .section-head{display:block}
+  .business-analysis-page .section-head p{margin-top:16px}
+  .business-analysis-page .cards{grid-template-columns:minmax(0,1fr)!important}
+  .business-analysis-page .card{width:100%}
+  .business-analysis-page .body{padding:22px!important}
+  .business-analysis-page .body p{font-size:16px!important;line-height:1.75!important}
+  .business-analysis-page .meta{font-size:10px!important;line-height:1.5!important}
+  .business-analysis-page .tags span{font-size:11px!important}
+  .business-analysis-page .card-link{font-size:13px!important}
+  .business-analysis-page .visual{height:220px!important;min-height:220px!important}
+  .business-analysis-page .section{padding:54px 0!important}
+  .business-analysis-page .proof-grid{grid-template-columns:1fr!important}
+  .business-analysis-page .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+  .business-analysis-page .tool-grid{grid-template-columns:1fr!important}
+}
